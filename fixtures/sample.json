@@ -1,0 +1,40 @@
+{
+  "topic": "Neutron star density compared with a teaspoon",
+  "format": "size_shock",
+  "title": "Ek chammach neutron star ka wajan kitna hoga?",
+  "description": "Neutron star itna dense hota hai ki ek chammach bhi pahaad jaisa bhaari hai.\nDekhiye yeh number asal mein kitna bada hai.",
+  "tags": ["science", "space", "neutron star", "facts", "hinglish science"],
+  "sources": ["https://science.nasa.gov/universe/stars/", "https://imagine.gsfc.nasa.gov/science/objects/neutron_stars1.html"],
+  "scenes": [
+    {
+      "voice_text": "सोचिए, एक छोटी सी चम्मच में इतना वज़न कि पूरा पहाड़ हल्का लगे।",
+      "caption": "Sochiye, ek chhoti si chammach mein itna wazan ki poora pahaad halka lage.",
+      "visual": {"kind": "particles", "headline": "Ek chammach, itna wazan?", "value": "", "unit": "", "items": []}
+    },
+    {
+      "voice_text": "यह चम्मच भरा है न्यूट्रॉन स्टार के मटीरियल से। एक चम्मच का वज़न करीब एक अरब टन होता है।",
+      "caption": "Yeh chammach bhara hai neutron star ke material se. Ek chammach ka wazan kareeb ek arab ton hota hai.",
+      "visual": {"kind": "big_number", "headline": "Ek teaspoon ka wazan", "value": "1,000,000,000", "unit": "ton (lagbhag)", "items": []}
+    },
+    {
+      "voice_text": "ऐसा कैसे? जब कोई बहुत बड़ा तारा मरता है, तो उसका केंद्र अपने ही गुरुत्व से दब जाता है।",
+      "caption": "Aisa kaise? Jab koi bahut bada taara marta hai, to uska kendra apne hi gravity se dab jaata hai.",
+      "visual": {"kind": "flow", "headline": "Yeh banta kaise hai", "value": "", "unit": "", "items": [{"label": "Bada taara", "amount": 0}, {"label": "Supernova dhamaka", "amount": 0}, {"label": "Core collapse", "amount": 0}, {"label": "Neutron star", "amount": 0}]}
+    },
+    {
+      "voice_text": "नतीजा? सूरज से भी ज़्यादा द्रव्यमान, लेकिन चौड़ाई सिर्फ़ बीस किलोमीटर के आसपास।",
+      "caption": "Nateeja? Sooraj se bhi zyada mass, lekin chaudai sirf bees kilometer ke aas paas.",
+      "visual": {"kind": "scale", "headline": "Size mein kitna chhota", "value": "", "unit": "", "items": [{"label": "Neutron star km", "amount": 20}, {"label": "Dharti km", "amount": 12742}]}
+    },
+    {
+      "voice_text": "यानी समझिए, मुंबई शहर जितनी जगह में सूरज से भारी चीज़ समा गई हो।",
+      "caption": "Yaani samajhiye, Mumbai shehar jitni jagah mein Sooraj se bhaari cheez sama gayi ho.",
+      "visual": {"kind": "orbit", "headline": "Mumbai jitna size", "value": "", "unit": "", "items": [{"label": "20 km", "amount": 0}, {"label": "Sooraj se bhaari", "amount": 0}, {"label": "Tez ghoomta", "amount": 0}]}
+    },
+    {
+      "voice_text": "तो क्या सच में ब्रह्मांड में ऐसी चीज़ें मौजूद हैं? जवाब है, हाँ। वैज्ञानिक इन्हें रोज़ देखते हैं।",
+      "caption": "To kya sach mein brahmand mein aisi cheezein maujood hain? Jawab hai, haan. Scientist inhe roz dekhte hain.",
+      "visual": {"kind": "verdict", "headline": "Kya yeh sach hai?", "value": "TRUE", "unit": "", "items": []}
+    }
+  ]
+}

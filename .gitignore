@@ -1,0 +1,11 @@
+# Never commit credentials
+secrets/
+.env
+client_secret*.json
+token*.json
+
+# Generated videos and caches
+output/
+__pycache__/
+*.pyc
+.venv/

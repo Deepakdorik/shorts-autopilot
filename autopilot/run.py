@@ -1,0 +1,113 @@
+"""Makes and uploads one Short. Anything that fails a check is never published."""
+import argparse
+import json
+import sys
+from pathlib import Path
+
+from . import config, history, quality, render, voice
+
+USER_AGENT = "ShortsAutopilot/1.0"
+
+
+def create_short(session, youtube, entries: list[dict]) -> dict:
+    from . import brain, sources, trends
+
+    format_name = history.next_format(entries)
+    trending = trends.popular_titles(youtube)
+    news = sources.headlines(session)
+    if not news:
+        raise RuntimeError("No science news could be read")
+    past_topics = [entry["topic"] for entry in entries]
+    print(f"Format: {format_name}; {len(trending)} popular titles, {len(news)} science stories")
+
+    feedback = ""
+    for attempt in range(1, config.MAX_ATTEMPTS + 1):
+        print(f"Attempt {attempt}: choosing and writing")
+        try:
+            pick = brain.pick_topic(session, news, trending, past_topics, format_name, feedback)
+            if not 0 <= pick["headline_index"] < len(news):
+                raise brain.BadAnswer("headline_index is out of range")
+            headline = news[pick["headline_index"]]
+            pack = sources.build_pack(session, headline, pick["wikipedia_terms"])
+            if len(pack) < 2:
+                feedback = f"Not enough source material for: {headline['title']}. Choose another story."
+                print(f"Rejected: {feedback}")
+                continue
+
+            short = brain.write_short(session, pack, format_name, feedback)
+            issues = quality.problems(short)
+            if issues:
+                feedback = "; ".join(issues)
+                print(f"Rejected by quality check: {feedback}")
+                continue
+
+            verdict = brain.fact_check(session, short, pack)
+        except brain.BadAnswer as error:
+            feedback = f"The last answer was unusable: {error}"
+            print(f"Rejected: {feedback}")
+            continue
+
+        if verdict["approved"] and len(verdict["supporting_urls"]) >= 2:
+            short["format"] = format_name
+            short["sources"] = verdict["supporting_urls"]
+            return short
+        feedback = "; ".join(verdict["problems"]) or "Not enough sources support the script."
+        print(f"Rejected by fact-check: {feedback}")
+    raise RuntimeError(f"No Short passed the checks after {config.MAX_ATTEMPTS} attempts")
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description="Make and upload one Short")
+    parser.add_argument("--fixture", type=Path, help="render this saved script instead of calling Gemini")
+    parser.add_argument("--no-upload", action="store_true", help="make the video but do not publish it")
+    args = parser.parse_args(argv)
+    if args.fixture:
+        args.no_upload = True  # A saved test script must never reach the channel
+
+    moment = history.now()
+    entries = history.load()
+    if not args.no_upload:
+        allowed, reason = history.can_upload(entries, moment)
+        if not allowed:
+            print(f"Nothing to do: {reason}")
+            return 0
+
+    youtube = None
+    if args.fixture:
+        short = json.loads(args.fixture.read_text(encoding="utf-8"))
+        issues = quality.problems(short)
+        if issues:
+            print("Fixture failed checks: " + "; ".join(issues))
+            return 1
+    else:
+        import requests
+
+        from . import youtube as youtube_api
+
+        session = requests.Session()
+        session.headers["User-Agent"] = USER_AGENT
+        youtube = youtube_api.service()
+        youtube_api.check_channel(youtube)
+        short = create_short(session, youtube, entries)
+
+    stamp = moment.strftime("%Y%m%d-%H%M")
+    video_path = config.OUTPUT_DIR / f"short-{stamp}.mp4"
+    clips = voice.synthesize(short)
+    seconds = render.render(short, clips, video_path)
+    (video_path.with_suffix(".json")).write_text(json.dumps(short, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"Rendered {video_path} ({seconds:.1f}s): {short['title']}")
+
+    if args.no_upload:
+        return 0
+
+    from . import youtube as youtube_api
+
+    youtube = youtube or youtube_api.service()
+    video_id = youtube_api.upload(youtube, short, video_path)
+    history.record(entries, moment, short, video_id)
+    print(f"Uploaded: https://www.youtube.com/shorts/{video_id}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

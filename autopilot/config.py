@@ -1,0 +1,59 @@
+"""Channel settings. Change the values here; secrets stay in environment variables."""
+import os
+from datetime import timedelta, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+OUTPUT_DIR = ROOT / "output"
+HISTORY_FILE = ROOT / "state" / "history.json"
+
+# Channel
+CHANNEL_NAME = "Sach Mein Science"
+CHANNEL_HANDLE = "@sachmeinscience"  # Uploads are refused on any other channel
+NICHE = "science and amazing facts"
+LANGUAGE = "Hinglish"
+REGION = "IN"
+TIMEZONE = timezone(timedelta(hours=5, minutes=30))
+MAX_UPLOADS_PER_DAY = 2
+PRIVACY_STATUS = os.getenv("PRIVACY_STATUS", "public")
+YOUTUBE_CATEGORY_ID = "27"  # Education
+TREND_CATEGORY_IDS = ("28", "27")  # Science & Technology, Education
+
+# Free Gemini models, tried in this order if one hits its free limit
+TEXT_MODELS = ("gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite")
+TTS_MODELS = ("gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts")
+MAX_ATTEMPTS = 3
+
+# Voice: "gemini" for real uploads, "dry" for silent local test renders
+TTS_PROVIDER = os.getenv("TTS_PROVIDER", "gemini")
+TTS_VOICE = "Charon"
+TTS_STYLE = "a curious, warm Indian science explainer speaking natural Hinglish at a lively pace"
+TTS_SAMPLE_RATE = 24000
+
+# Free public science sources
+FEEDS = (
+    "https://www.nasa.gov/feed/",
+    "https://www.sciencedaily.com/rss/top/science.xml",
+    "https://www.livescience.com/feeds.xml",
+    "https://www.sciencenews.org/feed",
+)
+
+# Video
+WIDTH = 1080
+HEIGHT = 1920
+FPS = 30
+MIN_SECONDS = 25
+MAX_SECONDS = 58
+
+# Rotated so that consecutive videos do not feel interchangeable
+FORMATS = {
+    "myth_buster": "Start with a belief most people hold, then prove what is actually true.",
+    "what_if": "Ask a vivid what-if question and walk through the real physics or biology.",
+    "size_shock": "Make an unimaginable number or scale feel real with a comparison from daily Indian life.",
+    "how_it_works": "Explain the surprising mechanism behind something the viewer uses or sees every day.",
+    "true_or_false": "Pose a claim, let the viewer guess, then reveal the answer and why.",
+    "discovery": "Tell the story of a recent, verified scientific discovery and why it matters.",
+    "countdown": "Give three connected facts, each more surprising than the last.",
+}
+
+VISUAL_KINDS = ("big_number", "bars", "scale", "timeline", "flow", "orbit", "verdict", "particles")
