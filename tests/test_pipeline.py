@@ -14,7 +14,7 @@ import numpy as np
 from googleapiclient.discovery import build
 from googleapiclient.http import HttpMockSequence
 
-from autopilot import brain, config, history, quality, run, sources, voice, youtube
+from autopilot import brain, config, errors, history, quality, run, sources, voice, youtube
 
 SAMPLE = json.loads((config.ROOT / "fixtures" / "sample.json").read_text(encoding="utf-8"))
 MORNING = datetime(2026, 11, 23, 9, 17, tzinfo=config.TIMEZONE)
@@ -131,6 +131,13 @@ class Flow(unittest.TestCase):
         fake = FakeGemini([BAD] * config.MAX_ATTEMPTS)
         with self.assertRaises(RuntimeError):
             run.create_short(fake, self.chart(), [])
+
+    def test_error_message_is_useful_and_hides_the_key(self):
+        payload = {"error": {"status": "INVALID_ARGUMENT", "message": "Bad key test-key",
+                             "details": [{"reason": "API_KEY_INVALID"}]}}
+        message = errors.describe(FakeResponse(payload, 400))
+        self.assertIn("API_KEY_INVALID", message)
+        self.assertNotIn("test-key", message)
 
     def test_malformed_answer_is_rejected(self):
         with self.assertRaises(brain.BadAnswer):

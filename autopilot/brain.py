@@ -2,7 +2,7 @@
 import json
 import os
 
-from . import config
+from . import config, errors
 
 API_URL = "https://generativelanguage.googleapis.com/v1beta/interactions"
 TRY_NEXT_MODEL = {404, 429, 500, 503}
@@ -137,7 +137,7 @@ def ask(session, prompt: str, schema: dict) -> dict:
             print(f"{model} unavailable ({last_status}), trying the next free model")
             continue
         if response.status_code >= 400:
-            raise RuntimeError(f"Gemini request failed with status {response.status_code}")
+            raise RuntimeError(f"Gemini request failed: {errors.describe(response)}")
         try:
             answer = json.loads(_text(response.json()))
         except ValueError as error:

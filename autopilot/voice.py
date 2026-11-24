@@ -7,7 +7,7 @@ import wave
 import numpy as np
 import requests
 
-from . import config
+from . import config, errors
 
 TTS_URL = "https://generativelanguage.googleapis.com/v1beta/interactions"
 TRY_NEXT_MODEL = {404, 429, 500, 503}
@@ -55,7 +55,7 @@ def _gemini(text: str) -> np.ndarray:
             print(f"{model} unavailable ({last_status}), trying the next free voice")
             continue
         if response.status_code >= 400:
-            raise RuntimeError(f"Voice request failed with status {response.status_code}")
+            raise RuntimeError(f"Voice request failed: {errors.describe(response)}")
         return decode_audio(_audio_from(response.json()))
     raise RuntimeError(f"All free voice models are unavailable (last status {last_status})")
 
