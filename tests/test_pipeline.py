@@ -139,6 +139,17 @@ class Flow(unittest.TestCase):
         self.assertIn("API_KEY_INVALID", message)
         self.assertNotIn("test-key", message)
 
+    def test_error_message_handles_other_reply_shapes(self):
+        new_style = errors.describe(FakeResponse({"error": {"code": "invalid_request", "message": "bad field"}}, 400))
+        self.assertIn("invalid_request", new_style)
+        self.assertIn("bad field", new_style)
+        as_list = errors.describe(FakeResponse([{"error": {"message": "listed"}}], 400))
+        self.assertIn("listed", as_list)
+        with mock.patch.dict(os.environ, {"GEMINI_API_KEY": "test-key"}):
+            unknown = errors.describe(FakeResponse({"oops": "test-key here"}, 400))
+        self.assertIn("raw reply", unknown)
+        self.assertNotIn("test-key", unknown)
+
     def test_malformed_answer_is_rejected(self):
         with self.assertRaises(brain.BadAnswer):
             brain._matches({"approved": "yes", "problems": [], "supporting_urls": []}, brain.VERDICT_SCHEMA)
