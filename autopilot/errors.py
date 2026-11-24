@@ -1,6 +1,38 @@
-"""Turns a failed Gemini response into a short message that is safe to log."""
+"""Turns a failed Gemini response into a short message that is safe to log,
+and tries the free models in turn, waiting and retrying while they are busy."""
 import json
 import os
+import time
+
+from . import config
+
+BUSY = {429, 500, 503}  # try another model, then wait and retry
+MISSING = {404}  # model not offered: skip it for the rest of the run
+
+
+def call_models(post, models, label: str):
+    """Calls post(model) for each model until one works. label names the step in error messages."""
+    missing, last = set(), "no response"
+    for wait in config.RETRY_WAITS:
+        if len(missing) == len(models):
+            break
+        if wait:
+            print(f"All free {label} models are busy, waiting {wait}s and trying again")
+            time.sleep(wait)
+        for model in models:
+            if model in missing:
+                continue
+            response = post(model)
+            if response.status_code in BUSY | MISSING:
+                last = describe(response)
+                print(f"{model} unavailable ({last}), trying the next free model")
+                if response.status_code in MISSING:
+                    missing.add(model)
+                continue
+            if response.status_code >= 400:
+                raise RuntimeError(f"{label} request failed: {describe(response)}")
+            return response
+    raise RuntimeError(f"All free {label} models are unavailable (last: {last})")
 
 
 def _error_part(body):

@@ -139,6 +139,32 @@ class Flow(unittest.TestCase):
         self.assertIn("API_KEY_INVALID", message)
         self.assertNotIn("test-key", message)
 
+    def test_waits_and_retries_when_every_model_is_busy(self):
+        replies = [FakeResponse({}, 503)] * len(config.TEXT_MODELS) + [FakeResponse({"ok": True})]
+        calls = []
+
+        def post(model):
+            calls.append(model)
+            return replies[len(calls) - 1]
+
+        with mock.patch("autopilot.errors.time.sleep") as sleep:
+            response = errors.call_models(post, config.TEXT_MODELS, "Gemini")
+        self.assertEqual(response.json(), {"ok": True})
+        sleep.assert_called_once_with(config.RETRY_WAITS[1])
+        self.assertEqual(calls[-1], config.TEXT_MODELS[0])
+
+    def test_gives_up_after_all_retries_and_skips_missing_models(self):
+        calls = []
+
+        def post(model):
+            calls.append(model)
+            return FakeResponse({}, 404 if model == "gone" else 503)
+
+        with mock.patch("autopilot.errors.time.sleep"), self.assertRaises(RuntimeError):
+            errors.call_models(post, ("gone", "busy"), "Gemini")
+        self.assertEqual(calls.count("gone"), 1)
+        self.assertEqual(calls.count("busy"), len(config.RETRY_WAITS))
+
     def test_error_message_handles_other_reply_shapes(self):
         new_style = errors.describe(FakeResponse({"error": {"code": "invalid_request", "message": "bad field"}}, 400))
         self.assertIn("invalid_request", new_style)

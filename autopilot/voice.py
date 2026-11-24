@@ -10,7 +10,6 @@ import requests
 from . import config, errors
 
 TTS_URL = "https://generativelanguage.googleapis.com/v1beta/interactions"
-TRY_NEXT_MODEL = {404, 429, 500, 503}
 
 
 def decode_audio(data: bytes) -> np.ndarray:
@@ -35,29 +34,20 @@ def _audio_from(response: dict) -> bytes:
 
 def _gemini(text: str) -> np.ndarray:
     headers = {"x-goog-api-key": os.environ["GEMINI_API_KEY"], "Content-Type": "application/json"}
-    last_status = None
-    for model in config.TTS_MODELS:
-        response = requests.post(TTS_URL, headers=headers, timeout=240, json={
-            "model": model,
-            "input": [{
-                "type": "user_input",
-                "content": [{
-                    "type": "text",
-                    "text": text,
-                    "annotations": [{"type": "speech_metadata", "style": config.TTS_STYLE}],
-                }],
+    response = errors.call_models(lambda model: requests.post(TTS_URL, headers=headers, timeout=240, json={
+        "model": model,
+        "input": [{
+            "type": "user_input",
+            "content": [{
+                "type": "text",
+                "text": text,
+                "annotations": [{"type": "speech_metadata", "style": config.TTS_STYLE}],
             }],
-            "response_format": {"type": "audio", "sample_rate": config.TTS_SAMPLE_RATE},
-            "generation_config": {"speech_config": [{"voice": config.TTS_VOICE}]},
-        })
-        if response.status_code in TRY_NEXT_MODEL:
-            last_status = response.status_code
-            print(f"{model} unavailable ({last_status}), trying the next free voice")
-            continue
-        if response.status_code >= 400:
-            raise RuntimeError(f"Voice request failed: {errors.describe(response)}")
-        return decode_audio(_audio_from(response.json()))
-    raise RuntimeError(f"All free voice models are unavailable (last status {last_status})")
+        }],
+        "response_format": {"type": "audio", "sample_rate": config.TTS_SAMPLE_RATE},
+        "generation_config": {"speech_config": [{"voice": config.TTS_VOICE}]},
+    }), config.TTS_MODELS, "Voice")
+    return decode_audio(_audio_from(response.json()))
 
 
 def split_scenes(audio: np.ndarray, weights: list[int], rate: int = config.TTS_SAMPLE_RATE) -> list[np.ndarray]:

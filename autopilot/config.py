@@ -19,9 +19,11 @@ PRIVACY_STATUS = os.getenv("PRIVACY_STATUS", "public")
 YOUTUBE_CATEGORY_ID = "27"  # Education
 TREND_CATEGORY_IDS = ("28", "27")  # Science & Technology, Education
 
-# Free Gemini models, tried in this order if one hits its free limit
-TEXT_MODELS = ("gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite")
+# Free Gemini models, tried in this order if one is busy or hits its free limit
+TEXT_MODELS = ("gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-2.5-flash")
 TTS_MODELS = ("gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts")
+# If every model is busy (429/500/503), wait this many seconds and try them all again
+RETRY_WAITS = (0, 30, 90, 180)
 MAX_ATTEMPTS = 3
 
 # Voice: "gemini" for real uploads, "dry" for silent local test renders

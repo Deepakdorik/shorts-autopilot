@@ -5,7 +5,6 @@ import os
 from . import config, errors
 
 API_URL = "https://generativelanguage.googleapis.com/v1beta/interactions"
-TRY_NEXT_MODEL = {404, 429, 500, 503}
 
 SYSTEM = f"""You run a YouTube Shorts channel about {config.NICHE} for Indian viewers, in natural {config.LANGUAGE}.
 Every video must teach one specific, verifiable idea and have its own angle, so that no two videos feel interchangeable.
@@ -123,28 +122,19 @@ def ask(session, prompt: str, schema: dict) -> dict:
         "Content-Type": "application/json",
         "Api-Revision": "2026-05-20",
     }
-    last_status = None
-    for model in config.TEXT_MODELS:
-        response = session.post(API_URL, headers=headers, timeout=180, json={
-            "model": model,
-            "system_instruction": SYSTEM,
-            "input": prompt,
-            "response_format": {"type": "text", "mime_type": "application/json", "schema": schema},
-            "generation_config": {"max_output_tokens": 8000},
-        })
-        if response.status_code in TRY_NEXT_MODEL:
-            last_status = response.status_code
-            print(f"{model} unavailable ({last_status}), trying the next free model")
-            continue
-        if response.status_code >= 400:
-            raise RuntimeError(f"Gemini request failed: {errors.describe(response)}")
-        try:
-            answer = json.loads(_text(response.json()))
-        except ValueError as error:
-            raise BadAnswer("Gemini did not return valid JSON") from error
-        _matches(answer, schema)
-        return answer
-    raise RuntimeError(f"All free Gemini models are unavailable (last status {last_status})")
+    response = errors.call_models(lambda model: session.post(API_URL, headers=headers, timeout=180, json={
+        "model": model,
+        "system_instruction": SYSTEM,
+        "input": prompt,
+        "response_format": {"type": "text", "mime_type": "application/json", "schema": schema},
+        "generation_config": {"max_output_tokens": 8000},
+    }), config.TEXT_MODELS, "Gemini")
+    try:
+        answer = json.loads(_text(response.json()))
+    except ValueError as error:
+        raise BadAnswer("Gemini did not return valid JSON") from error
+    _matches(answer, schema)
+    return answer
 
 
 def _pack_text(pack: list[dict]) -> str:
