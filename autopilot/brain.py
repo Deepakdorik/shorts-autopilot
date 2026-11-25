@@ -5,6 +5,7 @@ import os
 from . import config, errors
 
 API_URL = "https://generativelanguage.googleapis.com/v1beta/interactions"
+FALLBACK_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 
 SYSTEM = f"""You run a YouTube Shorts channel about {config.NICHE} for Indian viewers, in natural {config.LANGUAGE}.
 Every video must teach one specific, verifiable idea and have its own angle, so that no two videos feel interchangeable.
@@ -113,22 +114,41 @@ def _text(data: dict) -> str:
     for step in data.get("steps", []):
         if step.get("type") == "model_output":
             parts.extend(part["text"] for part in step.get("content", []) if "text" in part)
+    # Reply shape of the older generateContent endpoint
+    for candidate in data.get("candidates", [])[:1]:
+        parts.extend(part["text"] for part in candidate.get("content", {}).get("parts", []) if "text" in part)
     return "".join(parts).strip()
 
 
 def ask(session, prompt: str, schema: dict) -> dict:
-    headers = {
-        "x-goog-api-key": os.environ["GEMINI_API_KEY"],
-        "Content-Type": "application/json",
-        "Api-Revision": "2026-05-20",
-    }
-    response = errors.call_models(lambda model: session.post(API_URL, headers=headers, timeout=180, json={
-        "model": model,
-        "system_instruction": SYSTEM,
-        "input": prompt,
-        "response_format": {"type": "text", "mime_type": "application/json", "schema": schema},
-        "generation_config": {"max_output_tokens": 8000},
-    }), config.TEXT_MODELS, "Gemini")
+    key = os.environ["GEMINI_API_KEY"]
+    headers = {"x-goog-api-key": key, "Content-Type": "application/json", "Api-Revision": "2026-05-20"}
+
+    def post(model):
+        response = session.post(API_URL, headers=headers, timeout=180, json={
+            "model": model,
+            "system_instruction": SYSTEM,
+            "input": prompt,
+            "response_format": {"type": "text", "mime_type": "application/json", "schema": schema},
+            "generation_config": {"max_output_tokens": 8000},
+        })
+        if response.status_code != 503:
+            return response
+        # Overloaded: the older generateContent endpoint is served separately and may still have room
+        print(f"{model} busy on the interactions endpoint, trying generateContent")
+        fallback = session.post(FALLBACK_URL.format(model=model), timeout=180,
+                                headers={"x-goog-api-key": key, "Content-Type": "application/json"}, json={
+            "systemInstruction": {"parts": [{"text": SYSTEM}]},
+            "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+            "generationConfig": {"responseMimeType": "application/json", "responseJsonSchema": schema,
+                                 "maxOutputTokens": 8000},
+        })
+        if fallback.status_code < 400:
+            return fallback
+        print(f"generateContent also failed: {errors.describe(fallback)}")
+        return response  # keep the original 503 so the model is retried later, never marked missing
+
+    response = errors.call_models(post, config.TEXT_MODELS, "Gemini")
     try:
         answer = json.loads(_text(response.json()))
     except ValueError as error:

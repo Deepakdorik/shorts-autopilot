@@ -1,8 +1,8 @@
 # Sach Mein Science: Start Here
 
-**Last updated:** 22 Nov 2026
+**Last updated:** 25 Nov 2026
 
-**Current status: setup is almost done, but no Short has been made or uploaded yet.** The first private test stopped at the Gemini script step with error 400.
+**Current status: setup is done, but no Short has been made or uploaded yet.** Private test run #8 (commit `b559e19`) reached Google fine, but every free Gemini model answered **503 "high demand"** for about 5 minutes, so nothing was made. `gemini-2.5-flash` also answered 404 (retired for new users). Your key and request were accepted; Google was just overloaded.
 
 ## How to restart with Claude
 
@@ -16,13 +16,12 @@ Read START-HERE.md and continue from "Resume here". Keep uploads private until I
 
 ### Step 1: Push the pending fix
 
-These changes are on this PC but **not on GitHub yet**. They make the log show Google's exact error, with the key hidden.
+These changes are on this PC but **not on GitHub yet** (all 18 tests pass):
 
-- `autopilot/errors.py` (new)
-- `autopilot/brain.py`
-- `autopilot/voice.py`
-- `tests/test_pipeline.py`
-- `START-HERE.md` (new)
+- `autopilot/config.py`: removed retired `gemini-2.5-flash`; busy retries now wait 1, 3 and 7 minutes (about 11 minutes in all)
+- `autopilot/brain.py`: when a model answers 503 busy, the same model is tried on Google's older `generateContent` endpoint before moving on
+- `tests/test_pipeline.py`: tests for that fallback
+- `START-HERE.md`
 
 Run these in the project folder:
 
@@ -31,11 +30,11 @@ Run these in the project folder:
 ```
 
 ```powershell
-git add autopilot/errors.py autopilot/brain.py autopilot/voice.py tests/test_pipeline.py START-HERE.md
+git add autopilot/config.py autopilot/brain.py tests/test_pipeline.py START-HERE.md
 ```
 
 ```powershell
-git commit -m "Show safe Gemini error details"
+git commit -m "Fall back to generateContent when Gemini is busy"
 ```
 
 ```powershell
@@ -58,6 +57,8 @@ If GitHub asks you to sign in, use **Deepakdorik**, not Deepakd008-a11y.
 | `INVALID_ARGUMENT` naming a field | The request format is wrong | Fix the request in `ask()` in `autopilot/brain.py`, test, push, rerun |
 | `PERMISSION_DENIED` | The key's project cannot use the model | Check the key's project in AI Studio. Do not enable billing |
 | 404 or 429 on every model | Model not available or free limit reached | Update `TEXT_MODELS` in `autopilot/config.py`, or wait for the limit to reset |
+| 503 "high demand" on every model, and `generateContent also failed` | Google's free models are overloaded | Not a code bug. Rerun later (early morning India time is usually quieter). If it lasts more than a day, check [AI Studio](https://aistudio.google.com) for newer free models |
+| `generateContent also failed: 400 ...` | The fallback request format is wrong | Fix the fallback in `ask()` in `autopilot/brain.py` using the logged reason |
 | `Voice request failed` | Script worked, voice failed | Fix `_gemini()` in `autopilot/voice.py` using the logged reason |
 | `Rejected by fact-check` 3 times | Safety check blocked the script | Rerun. If it repeats, review the rejection reasons |
 | `Uploaded: https://www.youtube.com/shorts/...` | **It worked** | Go to Step 4 |
@@ -74,7 +75,7 @@ After that, Shorts post publicly at about **9:17 AM and 7:17 PM India time**.
 
 - **Scheduled runs are already on.** Until the error is fixed, they will fail and GitHub may email you. They cannot post publicly while `PRIVACY_STATUS` is `private`.
 - **To pause them:** open [Daily Shorts](https://github.com/Deepakdorik/shorts-autopilot/actions/workflows/daily-shorts.yml), click `...`, then **Disable workflow**.
-- **Last failed run:** [45045222096](https://github.com/Deepakdorik/shorts-autopilot/actions/runs/45045222096).
+- **Last failed run:** [#8, 45444952782](https://github.com/Deepakdorik/shorts-autopilot/actions/runs/45444952782): all models 503 busy.
 
 ## Progress
 
@@ -87,7 +88,7 @@ After that, Shorts post publicly at about **9:17 AM and 7:17 PM India time**.
 - [x] Google sign-in app published to **In production**
 - [x] Home, privacy and terms pages live
 - [x] YouTube connected and checked live against `@sachmeinscience`
-- [x] Code pushed to the private GitHub repo (commit `c5f88c7`)
+- [x] Code pushed to the private GitHub repo (latest on GitHub: `b559e19`)
 - [x] `GEMINI_API_KEY` and `YOUTUBE_TOKEN_JSON` saved in GitHub Secrets
 - [x] `PRIVACY_STATUS=private` set on GitHub
 

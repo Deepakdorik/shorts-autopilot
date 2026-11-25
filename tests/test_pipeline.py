@@ -176,6 +176,24 @@ class Flow(unittest.TestCase):
         self.assertIn("raw reply", unknown)
         self.assertNotIn("test-key", unknown)
 
+    def test_busy_model_falls_back_to_generate_content(self):
+        answer = {"approved": True, "problems": [], "supporting_urls": []}
+        classic = FakeResponse({"candidates": [{"content": {"parts": [{"text": json.dumps(answer)}]}}]})
+        session = mock.Mock()
+        session.post.side_effect = [FakeResponse({}, 503), classic]
+        self.assertEqual(brain.ask(session, "check", brain.VERDICT_SCHEMA), answer)
+        fallback_url = session.post.call_args_list[1].args[0]
+        self.assertTrue(fallback_url.endswith(f"/models/{config.TEXT_MODELS[0]}:generateContent"))
+        self.assertNotIn("key=", fallback_url)
+
+    def test_failed_fallback_keeps_model_for_retry(self):
+        session = mock.Mock()
+        session.post.side_effect = [FakeResponse({}, 503), FakeResponse({}, 404)] * len(config.TEXT_MODELS) + [
+            text_response(GOOD)]
+        with mock.patch("autopilot.errors.time.sleep"):
+            self.assertTrue(brain.ask(session, "check", brain.VERDICT_SCHEMA)["approved"])
+        self.assertEqual(session.post.call_args_list[-1].kwargs["json"]["model"], config.TEXT_MODELS[0])
+
     def test_malformed_answer_is_rejected(self):
         with self.assertRaises(brain.BadAnswer):
             brain._matches({"approved": "yes", "problems": [], "supporting_urls": []}, brain.VERDICT_SCHEMA)
