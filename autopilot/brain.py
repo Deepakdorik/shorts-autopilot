@@ -30,12 +30,13 @@ PICK_SCHEMA = {
 
 SHORT_SCHEMA = {
     "type": "object",
-    "required": ["topic", "title", "description", "tags", "scenes"],
+    "required": ["topic", "title", "description", "tags", "hashtags", "scenes"],
     "properties": {
         "topic": {"type": "string"},
         "title": {"type": "string"},
         "description": {"type": "string"},
         "tags": {"type": "array", "items": {"type": "string"}},
+        "hashtags": {"type": "array", "items": {"type": "string"}},
         "scenes": {
             "type": "array",
             "items": {
@@ -163,15 +164,25 @@ def _pack_text(pack: list[dict]) -> str:
     )
 
 
+def _strategy_block(plan: str) -> str:
+    if not plan:
+        return ""
+    return f"""This week's channel strategy, written from our own videos' view counts. Follow it unless it conflicts with a rule:
+<weekly_strategy>
+{plan}
+</weekly_strategy>
+"""
+
+
 def pick_topic(session, news: list[dict], trending: list[str], past_topics: list[str],
-               format_name: str, feedback: str = "") -> dict:
+               format_name: str, feedback: str = "", plan: str = "") -> dict:
     news_block = "\n".join(f"{i}. {item['title']}: {item['summary'][:180]}" for i, item in enumerate(news))
     trend_block = "\n".join(f"- {title}" for title in trending) or "(chart unavailable)"
-    past_block = "\n".join(f"- {topic}" for topic in past_topics[-120:]) or "(none yet)"
+    past_block = "\n".join(f"- {topic}" for topic in past_topics[-400:]) or "(none yet)"
     return ask(session, f"""Pick the science story for today's Short.
 
 Format: {format_name}: {config.FORMATS[format_name]}
-
+{_strategy_block(plan)}
 <science_news>
 {news_block}
 </science_news>
@@ -181,7 +192,7 @@ Popular on YouTube in India right now. Use these only to sense what people are c
 {trend_block}
 </trending_titles>
 
-Already covered, do not repeat:
+Already covered. Never repeat any of these, not even from a new angle or with a new headline:
 <past_topics>
 {past_block}
 </past_topics>
@@ -192,13 +203,14 @@ Return headline_index (the number of the chosen story), a short specific topic, 
 for the core science concept.""", PICK_SCHEMA)
 
 
-def write_short(session, pack: list[dict], format_name: str, feedback: str = "") -> dict:
+def write_short(session, pack: list[dict], format_name: str, feedback: str = "", plan: str = "") -> dict:
     kinds = ", ".join(config.VISUAL_KINDS)
     return ask(session, f"""Write a 35 to 50 second YouTube Short using only facts from these sources.
 
 {_pack_text(pack)}
 
 Format: {format_name}: {config.FORMATS[format_name]}
+{_strategy_block(plan)}
 {f'Fix this problem from the last attempt: {feedback}' if feedback else ''}
 
 Rules:
@@ -211,9 +223,15 @@ Rules:
   timeline and flow need 3 to 4 items with short labels (amount 0). orbit needs 3 to 5 labels (amount 0).
   verdict needs value "TRUE" or "FALSE". particles is for mood scenes. Leave unused fields empty.
 - visual.headline: at most 5 words, in Roman script. Item labels: at most 3 words.
-- title: at most 70 characters, honest and specific, in Roman Hinglish.
-- description: 2 short lines in Roman Hinglish. Do not put links in it.
-- tags: 5 to 8 relevant tags.""", SHORT_SCHEMA)
+- title: 35 to 60 characters in Roman Hinglish, so it is not cut off on phones. Put the most surprising concrete
+  detail (a number, a size, a bold true claim) in the first 4 words, and the main search keyword early
+  (for example "Black hole", "Moon", "Bijli"). A curiosity question or a surprising true statement works best.
+  It must be honest: the video has to fully deliver what the title promises. No ALL CAPS words, no emoji,
+  no hashtags in the title, and no words like "shocking", "100%" or "you won't believe".
+- description: 2 short lines in Roman Hinglish that add a reason to watch till the end. Do not put links in it.
+- tags: 6 to 10 search phrases people would type, mixing English and Hinglish (for example "black hole facts", "black hole kya hai").
+- hashtags: 2 or 3 specific hashtags about this exact topic, CamelCase, no spaces (for example "#BlackHole", "#SpaceFacts").
+  Do not use #Shorts or the channel name; those are added automatically.""", SHORT_SCHEMA)
 
 
 def fact_check(session, short: dict, pack: list[dict]) -> dict:

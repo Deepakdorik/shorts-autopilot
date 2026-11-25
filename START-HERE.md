@@ -2,27 +2,44 @@
 
 **Last updated:** 25 Nov 2026
 
-**Current status: it works.** The first private Short was made and uploaded on 25 Nov 2026 (commit `90a1512`): [Atom jitna chota black hole poore taare ko kaise phaad sakta hai?](https://www.youtube.com/shorts/2KbrQXezD8s) (video `2KbrQXezD8s`). Scheduled runs now upload **privately** twice a day until you approve going public.
+**Current status: it works.** The first private Short was made and uploaded on 25 Nov 2026 (commit `90a1512`): [Atom jitna chota black hole poore taare ko kaise phaad sakta hai?](https://www.youtube.com/shorts/2KbrQXezD8s) (video `2KbrQXezD8s`). On 25 Nov 2026 you decided to go **public** directly.
 
 ## How to restart with Claude
 
 Open Claude Code in `C:\Users\Admin\Documents\shorts-autopilot` and paste:
 
 ```text
-Read START-HERE.md and continue from "Resume here". Keep uploads private until I approve going public. Do not ask me to paste keys or tokens in chat.
+Read START-HERE.md and continue from "Resume here". Do not ask me to paste keys or tokens in chat.
 ```
 
 ## Resume here
 
-### Step 1: Review the private Short
+### Step 1: Go public
 
-1. Open the Short in [YouTube Studio](https://studio.youtube.com) (it is private, so only you can see it).
-2. Check the Hindi voice, caption timing, animation, facts, title and the sources in the description.
-3. Let the next scheduled runs (about **9:17 AM and 7:17 PM India time**) add one or two more private Shorts, and review those too.
+1. Delete the `PRIVACY_STATUS` variable in [GitHub variables](https://github.com/Deepakdorik/shorts-autopilot/settings/variables/actions). From the next run, Shorts post publicly at about **9:17 AM and 7:17 PM India time**.
+2. The first Short is still private: in [YouTube Studio](https://studio.youtube.com), open it, set **Visibility** to **Public** and save.
+3. To go back to private uploads at any time, add the variable again: name `PRIVACY_STATUS`, value `private`.
 
-### Step 2: Go public, only when happy
+### Step 2: Read the weekly review
 
-Delete the `PRIVACY_STATUS` variable in [GitHub variables](https://github.com/Deepakdorik/shorts-autopilot/settings/variables/actions). From the next scheduled run, Shorts post publicly. Already-uploaded private Shorts stay private; make them public yourself in YouTube Studio if you want.
+Every 7 days a run reads each Short's views, likes and comments, works out what the best ones share, and writes a plan for the next 7 days. Open [`state/weekly-report.md` on GitHub](https://github.com/Deepakdorik/shorts-autopilot/blob/main/state/weekly-report.md) to read it. The first one appears about **2 Dec 2026**, once at least 3 Shorts are 2 days old.
+
+How the plan is used, and what it can never change:
+
+- It steers topic areas, hooks and title style, and shows the best formats more often (at most every other video).
+- Weak formats still appear about once in 10 videos, so the channel never looks repetitive.
+- It cannot switch off the fact-check, the blocked topics, the honest-title rule or the no-repeat check.
+
+### What stops repeats
+
+- A news story used once is never used again.
+- A topic or title sharing 60% or more of its key words with any earlier Short is rejected (`REPEAT_SIMILARITY` in `autopilot/config.py`).
+- Gemini sees every past topic and title, not just recent ones.
+
+### Titles and hashtags
+
+- Titles: 35 to 60 characters, surprising detail and keyword first, honest, no hashtags or ALL CAPS.
+- The description starts with 2 or 3 topic hashtags (for example `#BlackHole`), then `#Shorts #ScienceInHindi #SachMeinScience`. YouTube shows the first 3 above the title.
 
 ### If a run fails
 
@@ -72,6 +89,7 @@ Open the run, then **make-and-upload**, then **Make and upload one Short**, and 
 - [ ] Your review of voice, captions and facts
 - [ ] Two scheduled runs in one day
 - [ ] Public posting
+- [ ] First weekly review (about 2 Dec 2026)
 
 ## What this project does
 
@@ -126,6 +144,8 @@ Views and monetization are not guaranteed. Free Gemini limits can change, and a 
 | `autopilot/youtube.py` | Channel lock and upload |
 | `autopilot/connect.py` | One-time YouTube sign-in |
 | `autopilot/history.py` | Stops repeats and double posts |
+| `autopilot/strategy.py` | Weekly views review and next week's plan |
+| `state/` | Upload history, weekly strategy and report (saved by each run) |
 | `.github/workflows/daily-shorts.yml` | Twice-daily schedule |
 | `site/` | Copy of the public pages |
 | `secrets/` | Local keys, never uploaded |

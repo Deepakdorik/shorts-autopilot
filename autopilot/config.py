@@ -6,6 +6,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUTPUT_DIR = ROOT / "output"
 HISTORY_FILE = ROOT / "state" / "history.json"
+STRATEGY_FILE = ROOT / "state" / "strategy.json"
+REPORT_FILE = ROOT / "state" / "weekly-report.md"
 
 # Channel
 CHANNEL_NAME = "Sach Mein Science"
@@ -18,6 +20,16 @@ MAX_UPLOADS_PER_DAY = 2
 PRIVACY_STATUS = os.getenv("PRIVACY_STATUS", "public")
 YOUTUBE_CATEGORY_ID = "27"  # Education
 TREND_CATEGORY_IDS = ("28", "27")  # Science & Technology, Education
+# Always added to the description; YouTube shows the first 3 hashtags above the title
+BASE_HASHTAGS = ("#Shorts", "#ScienceInHindi", "#SachMeinScience")
+
+# Never repeat: a topic or title sharing this share of its key words with an earlier one is rejected
+REPEAT_SIMILARITY = 0.6
+
+# Weekly review: every 7 days, read view counts and set the next week's strategy
+STRATEGY_DAYS = 7
+MIN_REVIEW_AGE_HOURS = 48  # judge a Short only after it has had 2 days to be shown
+MIN_REVIEW_VIDEOS = 3
 
 # Free Gemini models, tried in this order if one is busy or hits its free limit
 TEXT_MODELS = ("gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite")

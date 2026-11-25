@@ -44,8 +44,8 @@ jobs:
         run: |
           git config user.name "shorts-autopilot"
           git config user.email "shorts-autopilot@users.noreply.github.com"
-          git add state/history.json 2>/dev/null || exit 0
+          git add state/ 2>/dev/null || exit 0
           git diff --cached --quiet && exit 0
-          git commit -m "Record uploaded Short"
+          git commit -m "Record uploaded Short and weekly stats"
           git pull --rebase
           git push

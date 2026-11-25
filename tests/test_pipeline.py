@@ -34,7 +34,7 @@ CHART = json.dumps({"items": [{
 
 
 def script() -> dict:
-    return {key: SAMPLE[key] for key in ("topic", "title", "description", "tags", "scenes")}
+    return {key: SAMPLE[key] for key in ("topic", "title", "description", "tags", "hashtags", "scenes")}
 
 
 class FakeResponse:
@@ -93,6 +93,36 @@ class Rules(unittest.TestCase):
         entries = [{"format": name} for name in config.FORMATS]
         self.assertEqual(history.next_format(entries), next(iter(config.FORMATS)))
 
+    def test_strategy_favours_winners_but_keeps_variety(self):
+        entries = [{"format": name} for name in config.FORMATS if name != "size_shock"] + [{"format": "size_shock"}]
+        entries += [{"format": "what_if"}, {"format": "discovery"}]
+        plan = {"favour_formats": ["size_shock"], "avoid_formats": ["countdown"]}
+        self.assertEqual(history.next_format(entries, plan), "size_shock")
+        entries.append({"format": "size_shock"})
+        self.assertNotEqual(history.next_format(entries, plan), "size_shock")  # never twice in a row
+        recent_countdown = entries + [{"format": "countdown"}]
+        for _ in range(4):
+            recent_countdown.append({"format": history.next_format(recent_countdown, plan)})
+        self.assertEqual([e["format"] for e in recent_countdown[-4:]].count("countdown"), 0)
+
+    def test_repeated_topic_title_or_story_is_rejected(self):
+        entries = [{"topic": "Atom Sized Primordial Black Hole Destroying Stars",
+                    "title": "Atom jitna chota black hole poore taare ko kaise phaad sakta hai?",
+                    "sources": ["https://news.test/a"], "news_url": "https://news.test/a"}]
+        self.assertTrue(history.repeat_problem(entries, "Primordial black holes destroying stars"))
+        self.assertTrue(history.repeat_problem(entries, "Chota black hole taare kaise phaad sakta?"))
+        self.assertTrue(history.repeat_problem(entries, "", "https://news.test/a"))
+        self.assertEqual(history.repeat_problem(entries, "Why the Moon has no air", "https://news.test/b"), "")
+
+    def test_title_rules(self):
+        short = script()
+        short["title"] = "Shocking black hole fact"
+        self.assertTrue(any("clickbait" in issue for issue in quality.problems(short)))
+        short["title"] = "Neutron star ka wajan #Shorts"
+        self.assertTrue(any("hashtags" in issue for issue in quality.problems(short)))
+        short["title"] = "Neutron star " * 7
+        self.assertTrue(any("characters" in issue for issue in quality.problems(short)))
+
     def test_fixture_is_never_uploaded(self):
         with tempfile.TemporaryDirectory() as folder, \
                 mock.patch.object(config, "OUTPUT_DIR", Path(folder)), \
@@ -120,6 +150,18 @@ class Flow(unittest.TestCase):
             self.assertEqual(headers["x-goog-api-key"], "test-key")
             self.assertNotIn("key=", url)
             self.assertNotIn("tools", body)  # Search grounding is not free
+
+    def test_used_news_story_is_never_reused(self):
+        entries = [{"topic": "Old", "title": "Old title", "format": "what_if", "sources": [],
+                    "news_url": NEWS[0]["url"]}]
+        with self.assertRaisesRegex(RuntimeError, "No new science news"):
+            run.create_short(FakeGemini([GOOD]), self.chart(), entries)
+
+    def test_weekly_plan_reaches_the_prompts(self):
+        fake = FakeGemini([GOOD])
+        run.create_short(fake, self.chart(), [], {"plan": "Lean into space size comparisons"})
+        self.assertIn("Lean into space size comparisons", fake.requests[0][2]["input"])
+        self.assertIn("Lean into space size comparisons", fake.requests[1][2]["input"])
 
     def test_next_free_model_used_on_quota_limit(self):
         fake = FakeGemini([GOOD], first_status=429)
@@ -235,6 +277,8 @@ class Upload(unittest.TestCase):
         self.assertFalse(body["status"]["selfDeclaredMadeForKids"])
         self.assertIn(PACK[0]["url"], body["snippet"]["description"])
         self.assertIn("AI tools", body["snippet"]["description"])
+        self.assertTrue(body["snippet"]["description"].startswith("#NeutronStar #SpaceFacts #Shorts"))
+        self.assertIn("NeutronStar", body["snippet"]["tags"])
         service = fake_youtube([
             ({"status": "200", "location": "http://upload.test/resume"}, ""),
             ({"status": "200"}, json.dumps({"id": "abc123"})),
@@ -243,6 +287,64 @@ class Upload(unittest.TestCase):
             video = Path(folder) / "test.mp4"
             video.write_bytes(b"0" * 2048)
             self.assertEqual(youtube.upload(service, short, video), "abc123")
+
+
+class WeeklyReview(unittest.TestCase):
+    MOMENT = datetime(2026, 11, 25, 9, 17, tzinfo=config.TIMEZONE)
+    ENTRIES = [
+        {"date": f"2026-11-1{day}", "slot": "morning", "format": fmt, "topic": f"Topic {day}",
+         "title": f"Title {day}", "video_id": f"vid{day}", "sources": []}
+        for day, fmt in ((0, "size_shock"), (1, "what_if"), (2, "myth_buster"))
+    ]
+    STATS = json.dumps({"items": [
+        {"id": f"vid{day}", "statistics": {"viewCount": str(views), "likeCount": "5", "commentCount": "1"}}
+        for day, views in ((0, 900), (1, 40), (2, 120))
+    ]})
+    REVIEW = {"diagnosis": ["Size comparisons won"], "plan": "More size comparisons",
+              "favour_formats": ["size_shock"], "avoid_formats": []}
+
+    def run_review(self, strategy, service, review=None):
+        entries = json.loads(json.dumps(self.ENTRIES))
+        with tempfile.TemporaryDirectory() as folder:
+            files = Path(folder) / "strategy.json", Path(folder) / "report.md"
+            if strategy:
+                files[0].write_text(json.dumps(strategy), encoding="utf-8")
+            with mock.patch.object(config, "STRATEGY_FILE", files[0]), \
+                    mock.patch.object(config, "REPORT_FILE", files[1]), \
+                    mock.patch.object(history, "save") as save, \
+                    mock.patch.object(brain, "ask", return_value=review or self.REVIEW) as ask:
+                with mock.patch.object(run_strategy(), "load", lambda: strategy):
+                    result = run_strategy().review_if_due(None, service, entries, self.MOMENT)
+                report = files[1].read_text(encoding="utf-8") if files[1].exists() else ""
+        return result, report, entries, ask, save
+
+    def test_review_reads_views_and_sets_plan(self):
+        result, report, entries, ask, save = self.run_review({}, fake_youtube([({"status": "200"}, self.STATS)]))
+        self.assertEqual(result["plan"], "More size comparisons")
+        self.assertEqual(result["updated"], "2026-11-25")
+        self.assertEqual(entries[0]["stats"]["views"], 900)
+        self.assertIn("900", ask.call_args.args[1])
+        self.assertLess(ask.call_args.args[1].index("Title 0"), ask.call_args.args[1].index("Title 1"))
+        self.assertIn("| 2026-11-10 | 900 |", report)
+        save.assert_called_once()
+
+    def test_review_waits_for_seven_days(self):
+        recent = {"updated": "2026-11-20", "plan": "Keep going"}
+        result, report, _, ask, _ = self.run_review(recent, None)
+        self.assertEqual(result, recent)
+        ask.assert_not_called()
+
+    def test_failed_review_never_blocks_the_upload(self):
+        old = {"updated": "2026-11-01", "plan": "Old plan"}
+        broken = fake_youtube([({"status": "500"}, "{}")])
+        result, report, _, _, _ = self.run_review(old, broken)
+        self.assertEqual(result, old)
+        self.assertEqual(report, "")
+
+
+def run_strategy():
+    from autopilot import strategy
+    return strategy
 
 
 if __name__ == "__main__":

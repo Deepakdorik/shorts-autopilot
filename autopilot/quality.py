@@ -9,7 +9,7 @@ BLOCKED_TOPICS = re.compile(
     r"earthquake victims|crash victims)\b",
     re.IGNORECASE,
 )
-CLICKBAIT = re.compile(r"(you won'?t believe|shocking truth|100% real|guaranteed|must watch)", re.IGNORECASE)
+CLICKBAIT = re.compile(r"(you won'?t believe|shocking|100% real|guaranteed|must watch)", re.IGNORECASE)
 
 
 def problems(short: dict) -> list[str]:
@@ -19,8 +19,10 @@ def problems(short: dict) -> list[str]:
 
     if not 5 <= len(scenes) <= 8:
         issues.append(f"needs 5 to 8 scenes, got {len(scenes)}")
-    if not 10 <= len(title) <= 100:
-        issues.append("title must be 10 to 100 characters")
+    if not 20 <= len(title) <= 70:
+        issues.append(f"title must be 35 to 60 characters, got {len(title)}")
+    if "#" in title:
+        issues.append("no hashtags in the title")
     if CLICKBAIT.search(title):
         issues.append("title reads as clickbait")
 

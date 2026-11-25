@@ -9,33 +9,47 @@ from . import config, history, quality, render, voice
 USER_AGENT = "ShortsAutopilot/1.0"
 
 
-def create_short(session, youtube, entries: list[dict]) -> dict:
+def create_short(session, youtube, entries: list[dict], strategy: dict | None = None) -> dict:
     from . import brain, sources, trends
 
-    format_name = history.next_format(entries)
+    strategy = strategy or {}
+    plan = strategy.get("plan", "")
+    format_name = history.next_format(entries, strategy)
     trending = trends.popular_titles(youtube)
     news = sources.headlines(session)
+    # Drop news stories that an earlier Short already used
+    news = [item for item in news if not history.repeat_problem(entries, "", item.get("url", ""))]
     if not news:
-        raise RuntimeError("No science news could be read")
-    past_topics = [entry["topic"] for entry in entries]
-    print(f"Format: {format_name}; {len(trending)} popular titles, {len(news)} science stories")
+        raise RuntimeError("No new science news could be read")
+    past_topics = [f"{entry['topic']} ({entry.get('title', '')})" for entry in entries]
+    print(f"Format: {format_name}; {len(trending)} popular titles, {len(news)} new science stories"
+          + ("; following this week's strategy" if plan else ""))
 
     feedback = ""
     for attempt in range(1, config.MAX_ATTEMPTS + 1):
         print(f"Attempt {attempt}: choosing and writing")
         try:
-            pick = brain.pick_topic(session, news, trending, past_topics, format_name, feedback)
+            pick = brain.pick_topic(session, news, trending, past_topics, format_name, feedback, plan)
             if not 0 <= pick["headline_index"] < len(news):
                 raise brain.BadAnswer("headline_index is out of range")
             headline = news[pick["headline_index"]]
+            repeat = history.repeat_problem(entries, pick["topic"])
+            if repeat:
+                feedback = f"Topic rejected because {repeat}. Choose a completely different subject."
+                print(f"Rejected as a repeat: {feedback}")
+                continue
             pack = sources.build_pack(session, headline, pick["wikipedia_terms"])
             if len(pack) < 2:
                 feedback = f"Not enough source material for: {headline['title']}. Choose another story."
                 print(f"Rejected: {feedback}")
                 continue
 
-            short = brain.write_short(session, pack, format_name, feedback)
+            short = brain.write_short(session, pack, format_name, feedback, plan)
+            short["news_url"] = headline.get("url", "")
             issues = quality.problems(short)
+            repeat = history.repeat_problem(entries, short["title"])
+            if repeat:
+                issues.append(f"title {repeat}")
             if issues:
                 feedback = "; ".join(issues)
                 print(f"Rejected by quality check: {feedback}")
@@ -88,7 +102,9 @@ def main(argv=None) -> int:
         session.headers["User-Agent"] = USER_AGENT
         youtube = youtube_api.service()
         youtube_api.check_channel(youtube)
-        short = create_short(session, youtube, entries)
+        from . import strategy as weekly
+
+        short = create_short(session, youtube, entries, weekly.review_if_due(session, youtube, entries, moment))
 
     stamp = moment.strftime("%Y%m%d-%H%M")
     video_path = config.OUTPUT_DIR / f"short-{stamp}.mp4"

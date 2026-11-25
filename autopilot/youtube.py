@@ -1,6 +1,7 @@
 """Connects to the channel and uploads the finished Short."""
 import json
 import os
+import re
 import time
 from pathlib import Path
 
@@ -41,19 +42,32 @@ def check_channel(youtube) -> None:
         raise RuntimeError(f"Wrong YouTube channel: expected {config.CHANNEL_HANDLE}, signed in to {found}")
 
 
+def hashtags(short: dict) -> list[str]:
+    """Topic hashtags first (YouTube shows the first 3 above the title), then the channel's own."""
+    found, seen = [], set()
+    for raw in [*short.get("hashtags", [])[:3], *config.BASE_HASHTAGS]:
+        tag = "#" + re.sub(r"[^0-9A-Za-z]", "", raw)
+        if len(tag) > 2 and tag.lower() not in seen:
+            seen.add(tag.lower())
+            found.append(tag)
+    return found
+
+
 def build_body(short: dict) -> dict:
     sources = "\n".join(short["sources"][:4])
+    tags = hashtags(short)
     description = (
+        f"{' '.join(tags)}\n\n"
         f"{short['description'].strip()}\n\n"
         f"Sources:\n{sources}\n\n"
-        "Script, narration and animation are made with AI tools and fact-checked against the sources above.\n"
-        "#Shorts #Science #Facts"
+        "Script, narration and animation are made with AI tools and fact-checked against the sources above."
     )
+    keywords = list(dict.fromkeys([*short["tags"], *(t[1:] for t in tags[:3])]))
     return {
         "snippet": {
             "title": short["title"].strip()[:100],
             "description": description[:4900],
-            "tags": short["tags"][:10],
+            "tags": keywords[:15],
             "categoryId": config.YOUTUBE_CATEGORY_ID,
             "defaultLanguage": "hi",
             "defaultAudioLanguage": "hi",
