@@ -2,7 +2,7 @@
 
 **Last updated:** 25 Nov 2026
 
-**Current status: setup is done, but no Short has been made or uploaded yet.** Private test run #8 (commit `b559e19`) reached Google fine, but every free Gemini model answered **503 "high demand"** for about 5 minutes, so nothing was made. `gemini-2.5-flash` also answered 404 (retired for new users). Your key and request were accepted; Google was just overloaded.
+**Current status: it works.** The first private Short was made and uploaded on 25 Nov 2026 (commit `90a1512`): [Atom jitna chota black hole poore taare ko kaise phaad sakta hai?](https://www.youtube.com/shorts/2KbrQXezD8s) (video `2KbrQXezD8s`). Scheduled runs now upload **privately** twice a day until you approve going public.
 
 ## How to restart with Claude
 
@@ -14,68 +14,34 @@ Read START-HERE.md and continue from "Resume here". Keep uploads private until I
 
 ## Resume here
 
-### Step 1: Push the pending fix
+### Step 1: Review the private Short
 
-These changes are on this PC but **not on GitHub yet** (all 18 tests pass):
+1. Open the Short in [YouTube Studio](https://studio.youtube.com) (it is private, so only you can see it).
+2. Check the Hindi voice, caption timing, animation, facts, title and the sources in the description.
+3. Let the next scheduled runs (about **9:17 AM and 7:17 PM India time**) add one or two more private Shorts, and review those too.
 
-- `autopilot/config.py`: removed retired `gemini-2.5-flash`; busy retries now wait 1, 3 and 7 minutes (about 11 minutes in all)
-- `autopilot/brain.py`: when a model answers 503 busy, the same model is tried on Google's older `generateContent` endpoint before moving on
-- `tests/test_pipeline.py`: tests for that fallback
-- `START-HERE.md`
+### Step 2: Go public, only when happy
 
-Run these in the project folder:
+Delete the `PRIVACY_STATUS` variable in [GitHub variables](https://github.com/Deepakdorik/shorts-autopilot/settings/variables/actions). From the next scheduled run, Shorts post publicly. Already-uploaded private Shorts stay private; make them public yourself in YouTube Studio if you want.
 
-```powershell
-.venv\Scripts\python -m unittest discover -s tests -t .
-```
+### If a run fails
 
-```powershell
-git add autopilot/config.py autopilot/brain.py tests/test_pipeline.py START-HERE.md
-```
-
-```powershell
-git commit -m "Fall back to generateContent when Gemini is busy"
-```
-
-```powershell
-git -c credential.gitHubAuthModes=browser push
-```
-
-If GitHub asks you to sign in, use **Deepakdorik**, not Deepakd008-a11y.
-
-### Step 2: Run the private test again
-
-1. Open [Daily Shorts on GitHub](https://github.com/Deepakdorik/shorts-autopilot/actions/workflows/daily-shorts.yml).
-2. Click **Run workflow**, keep `main`, and click **Run workflow** again.
-3. Open the new run, then **make-and-upload**, then **Make and upload one Short**.
-
-### Step 3: Act on the result
+Open the run, then **make-and-upload**, then **Make and upload one Short**, and read the last lines:
 
 | Log shows | Meaning | What to do |
 |---|---|---|
 | `API_KEY_INVALID` or "API key not valid" | The saved key is wrong | Create a new key in [AI Studio](https://aistudio.google.com/apikey) and update the `GEMINI_API_KEY` secret |
 | `INVALID_ARGUMENT` naming a field | The request format is wrong | Fix the request in `ask()` in `autopilot/brain.py`, test, push, rerun |
 | `PERMISSION_DENIED` | The key's project cannot use the model | Check the key's project in AI Studio. Do not enable billing |
-| 404 or 429 on every model | Model not available or free limit reached | Update `TEXT_MODELS` in `autopilot/config.py`, or wait for the limit to reset |
-| 503 "high demand" on every model, and `generateContent also failed` | Google's free models are overloaded | Not a code bug. Rerun later (early morning India time is usually quieter). If it lasts more than a day, check [AI Studio](https://aistudio.google.com) for newer free models |
+| 404 or 429 on every model | Model retired or free limit reached | Update `TEXT_MODELS` in `autopilot/config.py`, or wait for the limit to reset |
+| 503 "high demand" on every model, and `generateContent also failed` | Google's free models are overloaded | Not a code bug. The next scheduled run usually works. If it lasts more than a day, check [AI Studio](https://aistudio.google.com) for newer free models |
 | `generateContent also failed: 400 ...` | The fallback request format is wrong | Fix the fallback in `ask()` in `autopilot/brain.py` using the logged reason |
 | `Voice request failed` | Script worked, voice failed | Fix `_gemini()` in `autopilot/voice.py` using the logged reason |
-| `Rejected by fact-check` 3 times | Safety check blocked the script | Rerun. If it repeats, review the rejection reasons |
-| `Uploaded: https://www.youtube.com/shorts/...` | **It worked** | Go to Step 4 |
+| `Rejected by fact-check` 3 times | Safety check blocked the script | Nothing is posted. If it repeats, review the rejection reasons |
+| YouTube `invalid_grant` or token error | YouTube sign-in expired | Run `autopilot.connect` (below) and update the `YOUTUBE_TOKEN_JSON` secret |
 
-### Step 4: Review, then go public
-
-1. Watch the private Short in [YouTube Studio](https://studio.youtube.com).
-2. Check the Hindi voice, caption timing, animation, facts, title and sources.
-3. Only when you are happy, delete the `PRIVACY_STATUS` variable in [GitHub variables](https://github.com/Deepakdorik/shorts-autopilot/settings/variables/actions).
-
-After that, Shorts post publicly at about **9:17 AM and 7:17 PM India time**.
-
-## Important right now
-
-- **Scheduled runs are already on.** Until the error is fixed, they will fail and GitHub may email you. They cannot post publicly while `PRIVACY_STATUS` is `private`.
-- **To pause them:** open [Daily Shorts](https://github.com/Deepakdorik/shorts-autopilot/actions/workflows/daily-shorts.yml), click `...`, then **Disable workflow**.
-- **Last failed run:** [#8, 45444952782](https://github.com/Deepakdorik/shorts-autopilot/actions/runs/45444952782): all models 503 busy.
+- **To pause all runs:** open [Daily Shorts](https://github.com/Deepakdorik/shorts-autopilot/actions/workflows/daily-shorts.yml), click `...`, then **Disable workflow**.
+- Each run commits `Record uploaded Short` to GitHub. Run `git pull` before changing code on this PC.
 
 ## Progress
 
@@ -88,23 +54,24 @@ After that, Shorts post publicly at about **9:17 AM and 7:17 PM India time**.
 - [x] Google sign-in app published to **In production**
 - [x] Home, privacy and terms pages live
 - [x] YouTube connected and checked live against `@sachmeinscience`
-- [x] Code pushed to the private GitHub repo (latest on GitHub: `b559e19`)
+- [x] Code pushed to the private GitHub repo
 - [x] `GEMINI_API_KEY` and `YOUTUBE_TOKEN_JSON` saved in GitHub Secrets
 - [x] `PRIVACY_STATUS=private` set on GitHub
 
-**Worked in the real GitHub run**
+**Worked in the real GitHub run (25 Nov 2026)**
 
 - [x] Install, YouTube sign-in and channel lock
 - [x] Popular YouTube titles and science news
+- [x] Gemini topic, script and fact-check (after Google's 503 busy spell; fallback added in `90a1512`)
+- [x] Gemini Hindi voice
+- [x] Full video render and private YouTube upload
+- [x] Upload history saved back to GitHub (`state/history.json`)
 
 **Not proven yet**
 
-- [ ] Gemini topic, script and fact-check
-- [ ] Gemini Hindi voice
-- [ ] Full video render on GitHub
-- [ ] Real YouTube upload
-- [ ] Upload history saved back to GitHub
+- [ ] Your review of voice, captions and facts
 - [ ] Two scheduled runs in one day
+- [ ] Public posting
 
 ## What this project does
 
