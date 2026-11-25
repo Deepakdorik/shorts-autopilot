@@ -5,6 +5,11 @@ from . import config
 
 BLOCKED_TOPICS = re.compile(
     r"\b(cure|treatment|remedy|vaccine|cancer|diabetes|diet|weight loss|invest|stock market|crypto|loan|"
+    # Medical and health topics, in English and Hinglish (health advice is never made)
+    r"diseases?|illness(es)?|infections?|infectious|virus(es)?|coronavirus|covid|pandemic|epidemic|"
+    r"medicines?|medications?|medical|drugs?|pills?|therap(y|ies)|symptoms?|surgery|hospital|patients?|"
+    r"heart attack|blood pressure|cholesterol|obesity|pregnan(t|cy)|"
+    r"dawai|dawa|ilaaj|ilaj|bimari|beemari|nuskha|nuske|"
     r"election|modi|bjp|congress|hindu|muslim|christian|caste|war|terror|murder|suicide|rape|"
     r"earthquake victims|crash victims)\b",
     re.IGNORECASE,
