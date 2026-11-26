@@ -42,7 +42,7 @@ def _rays(draw, color):
 def _arrow(draw, start, end, color, width=30):
     """A thick curved arrow from the words toward the badge."""
     (x1, y1), (x2, y2) = start, end
-    cx, cy = (x1 + x2) / 2, min(y1, y2) - 120
+    cx, cy = (x1 + x2) / 2, max(y1, y2) + 90  # curves underneath, away from the words
     points = [((1 - t) ** 2 * x1 + 2 * (1 - t) * t * cx + t ** 2 * x2,
                (1 - t) ** 2 * y1 + 2 * (1 - t) * t * cy + t ** 2 * y2) for t in np.linspace(0, .86, 30)]
     draw.line(points, fill=INK, width=width + 14, joint="curve")
@@ -68,14 +68,22 @@ def make(video: dict, path: Path) -> Path:
     circle(image, BADGE_X, BADGE_Y, BADGE_R + 8, WHITE)
     circle(image, BADGE_X, BADGE_Y, BADGE_R, palette["accent"])
     if badge:
+        # Try the badge on one line and on two lines, and keep whichever allows the bigger letters
         words = badge.split()
-        lines = [" ".join(words[:len(words) // 2 or 1]), " ".join(words[len(words) // 2 or 1:])] if len(words) > 1 else [badge]
-        lines = [line for line in lines if line]
-        font = heavy(10)
-        for size in range(150, 40, -4):
-            font = heavy(size)
-            if max(font.getlength(line) for line in lines) <= BADGE_R * 1.6 and size * 1.05 * len(lines) <= BADGE_R * 1.5:
-                break
+        layouts = [[badge]]
+        if len(words) > 1:
+            cut = max(1, len(words) // 2)
+            layouts.append([" ".join(words[:cut]), " ".join(words[cut:])])
+        best = None
+        for candidate in layouts:
+            for size in range(170, 40, -4):
+                font = heavy(size)
+                if (max(font.getlength(line) for line in candidate) <= BADGE_R * 1.7
+                        and size * 1.05 * len(candidate) <= BADGE_R * 1.45):
+                    if best is None or size > best[1].size:
+                        best = (candidate, font)
+                    break
+        lines, font = best or (layouts[0], heavy(40))
         top = BADGE_Y - (len(lines) - 1) * font.size * 1.05 / 2
         for number, line in enumerate(lines):
             draw.text((BADGE_X, top + number * font.size * 1.05), line, font=font, fill=INK, anchor="mm")
@@ -84,21 +92,22 @@ def make(video: dict, path: Path) -> Path:
 
     # Big words on the left: yellow and white with a thick outline
     text = video["thumbnail_text"].strip().upper()
-    width = 620
-    font = fit(text, width * 3, 170, heavy, 70)
-    lines = wrap(text, font, width)
-    while len(lines) > 3 and font.size > 70:
-        font = heavy(font.size - 6)
+    width = BADGE_X - BADGE_R - 60 - 70  # everything stays left of the badge
+    for size in range(170, 60, -4):
+        font = heavy(size)
         lines = wrap(text, font, width)
-    top = TH / 2 - (len(lines) - 1) * font.size * 1.02 / 2 - 20
+        if len(lines) <= 3 and all(font.getlength(line) <= width for line in lines):
+            break
+    top = TH / 2 - (len(lines) - 1) * font.size * 1.02 / 2 - 40
     colours = [(255, 226, 60), WHITE, (255, 226, 60)]
     for number, line in enumerate(lines[:3]):
         draw.text((60, top + number * font.size * 1.02), line, font=font, fill=colours[number], anchor="lm",
                   stroke_width=max(6, font.size // 11), stroke_fill=INK)
 
-    last_line_y = top + (min(3, len(lines)) - 1) * font.size * 1.02
-    _arrow(draw, (min(640, 80 + font.getlength(lines[min(2, len(lines) - 1)])), last_line_y + font.size * .55),
-           (BADGE_X - BADGE_R - 10, BADGE_Y + 60), (255, 70, 70))
+    # Arrow starts below the words and curves into the badge's lower left, so it never covers a letter
+    below = top + (min(3, len(lines)) - .4) * font.size * 1.02 + 20
+    _arrow(draw, (min(420, 60 + font.getlength(lines[-1]) * .6), below),
+           (BADGE_X - BADGE_R * .78, BADGE_Y + BADGE_R * .62), (255, 70, 70))
 
     # Channel name, small, bottom left
     name_font = bold(34)
