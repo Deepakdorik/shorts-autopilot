@@ -1,0 +1,57 @@
+{
+  "topic": "Neutron star density, formation and pulsars explained",
+  "title": "Neutron star ki ek chammach ka wajan ek arab ton kyun?",
+  "thumbnail_text": "EK CHAMMACH KA WAJAN",
+  "thumbnail_badge": "1 ARAB TON",
+  "description": "Ek chammach jiska wajan pahaad se bhi zyada ho, kya yeh sach hai?\nNeutron star kaise bante hain, itne bhaari kyun hote hain, aur pulsar kya hai.\nSab kuch aasaan Hinglish mein, step by step.",
+  "tags": ["neutron star", "neutron star kya hai", "pulsar kya hai", "space facts hindi", "supernova kya hai", "science in hindi", "taare kaise marte hain", "black hole aur neutron star"],
+  "hashtags": ["#NeutronStar", "#SpaceFacts", "#Pulsar"],
+  "sections": [
+    {
+      "heading": "Ek chammach, arab ton",
+      "scenes": [
+        {"voice_text": "Sochiye aapke haath mein ek chhoti si chammach hai, lekin uska wajan poore pahaad se bhi zyada hai. Aur yeh kahani bilkul sach hai.", "caption": "Sochiye aapke haath mein ek chhoti si chammach hai, lekin uska wajan poore pahaad se bhi zyada hai. Aur yeh kahani bilkul sach hai.", "visual": {"kind": "particles", "headline": "Ek chammach ka raaz", "value": "", "unit": "", "items": []}},
+        {"voice_text": "Yeh chammach bhari hai neutron star ke material se. NASA ke mutabik iski ek chammach ka wajan lagbhag ek arab ton hota hai.", "caption": "Yeh chammach bhari hai neutron star ke material se. NASA ke mutabik iski ek chammach ka wajan lagbhag ek arab ton hota hai.", "visual": {"kind": "big_number", "headline": "Ek chammach ka wajan", "value": "1,000,000,000", "unit": "ton (lagbhag)", "items": []}},
+        {"voice_text": "Aaj hum samjhenge ki aisa taara banta kaise hai, itna bhaari kyun hota hai, aur scientist ise itni door se kaise pehchaante hain.", "caption": "Aaj hum samjhenge ki aisa taara banta kaise hai, itna bhaari kyun hota hai, aur scientist ise itni door se kaise pehchaante hain.", "visual": {"kind": "flow", "headline": "Aaj ka safar", "value": "", "unit": "", "items": [{"label": "Banta kaise", "amount": 0}, {"label": "Itna bhaari kyun", "amount": 0}, {"label": "Kaise dikhta", "amount": 0}]}},
+        {"voice_text": "Toh chaliye shuru karte hain ek aise taare se jo humare Sooraj se kai guna bada hota hai.", "caption": "Toh chaliye shuru karte hain ek aise taare se jo humare Sooraj se kai guna bada hota hai.", "visual": {"kind": "particles", "headline": "Ek bada taara", "value": "", "unit": "", "items": []}}
+      ]
+    },
+    {
+      "heading": "Neutron star banta kaise",
+      "scenes": [
+        {"voice_text": "Bahut bade taare apni poori zindagi andar fusion se energy banate hain. Yahi energy unhe apni hi gravity se girne se rokti hai.", "caption": "Bahut bade taare apni poori zindagi andar fusion se energy banate hain. Yahi energy unhe apni hi gravity se girne se rokti hai.", "visual": {"kind": "flow", "headline": "Taare ka balance", "value": "", "unit": "", "items": [{"label": "Fusion", "amount": 0}, {"label": "Energy bahar", "amount": 0}, {"label": "Gravity andar", "amount": 0}]}},
+        {"voice_text": "Jab yeh fuel khatam ho jaata hai, toh gravity jeet jaati hai aur taare ka kendra pal bhar mein andar ki taraf dab jaata hai.", "caption": "Jab yeh fuel khatam ho jaata hai, toh gravity jeet jaati hai aur taare ka kendra pal bhar mein andar ki taraf dab jaata hai.", "visual": {"kind": "timeline", "headline": "Ant ki shuruaat", "value": "", "unit": "", "items": [{"label": "Fuel khatam", "amount": 0}, {"label": "Gravity jeeti", "amount": 0}, {"label": "Core daba", "amount": 0}]}},
+        {"voice_text": "Is zabardast visphot ko supernova kehte hain. Taare ki baahri parten antariksh mein ud jaati hain aur peeche bachta hai ek chhota, ghana kendra.", "caption": "Is zabardast visphot ko supernova kehte hain. Taare ki baahri parten antariksh mein ud jaati hain aur peeche bachta hai ek chhota, ghana kendra.", "visual": {"kind": "particles", "headline": "Supernova", "value": "", "unit": "", "items": []}},
+        {"voice_text": "Yahi kendra neutron star banta hai. Iska mass Sooraj se bhi zyada ho sakta hai, lekin iska size sirf ek shehar jitna hota hai.", "caption": "Yahi kendra neutron star banta hai. Iska mass Sooraj se bhi zyada ho sakta hai, lekin iska size sirf ek shehar jitna hota hai.", "visual": {"kind": "scale", "headline": "Size ki tulna", "value": "", "unit": "", "items": [{"label": "Neutron star km", "amount": 20}, {"label": "Dharti km", "amount": 12742}]}},
+        {"voice_text": "Sochiye, Sooraj se bhaari cheez sirf bees kilometer ke ek gole mein band ho jaaye. Yahi hai neutron star.", "caption": "Sochiye, Sooraj se bhaari cheez sirf bees kilometer ke ek gole mein band ho jaaye. Yahi hai neutron star.", "visual": {"kind": "big_number", "headline": "Chaudai", "value": "20", "unit": "km lagbhag", "items": []}}
+      ]
+    },
+    {
+      "heading": "Itna bhaari kyun",
+      "scenes": [
+        {"voice_text": "Ek normal atom mein zyada tar jagah khaali hoti hai. Beech mein chhota sa nucleus hota hai aur kaafi door electron ghoomte hain.", "caption": "Ek normal atom mein zyada tar jagah khaali hoti hai. Beech mein chhota sa nucleus hota hai aur kaafi door electron ghoomte hain.", "visual": {"kind": "orbit", "headline": "Normal atom", "value": "", "unit": "", "items": [{"label": "Nucleus", "amount": 0}, {"label": "Electron", "amount": 0}, {"label": "Khaali jagah", "amount": 0}]}},
+        {"voice_text": "Neutron star mein gravity itni zyada hoti hai ki electron aur proton aapas mein dabkar neutron ban jaate hain.", "caption": "Neutron star mein gravity itni zyada hoti hai ki electron aur proton aapas mein dabkar neutron ban jaate hain.", "visual": {"kind": "flow", "headline": "Gravity ka asar", "value": "", "unit": "", "items": [{"label": "Electron", "amount": 0}, {"label": "Proton", "amount": 0}, {"label": "Neutron", "amount": 0}]}},
+        {"voice_text": "Khaali jagah lagbhag khatam ho jaati hai. Isliye material itna ghana ho jaata hai ki ek chammach ka wajan bhi ek arab ton ho jaata hai.", "caption": "Khaali jagah lagbhag khatam ho jaati hai. Isliye material itna ghana ho jaata hai ki ek chammach ka wajan bhi ek arab ton ho jaata hai.", "visual": {"kind": "verdict", "headline": "Ek arab ton sach?", "value": "TRUE", "unit": "", "items": []}},
+        {"voice_text": "Agar humari poori Dharti ko itna dabaya jaaye, toh woh sirf kuch sau meter ke gole jitni reh jaayegi.", "caption": "Agar humari poori Dharti ko itna dabaya jaaye, toh woh sirf kuch sau meter ke gole jitni reh jaayegi.", "visual": {"kind": "big_number", "headline": "Dabi hui Dharti", "value": "300", "unit": "meter (lagbhag)", "items": []}}
+      ]
+    },
+    {
+      "heading": "Ghoomta hua lighthouse",
+      "scenes": [
+        {"voice_text": "Jab taara dabta hai, toh uski ghoomne ki speed badh jaati hai, jaise koi skater apne haath sikodkar aur tezi se ghoomta hai.", "caption": "Jab taara dabta hai, toh uski ghoomne ki speed badh jaati hai, jaise koi skater apne haath sikodkar aur tezi se ghoomta hai.", "visual": {"kind": "particles", "headline": "Tez ghoomna", "value": "", "unit": "", "items": []}},
+        {"voice_text": "Kuch neutron star ek second mein sau se zyada baar ghoom jaate hain. Aise taaron ko pulsar kehte hain.", "caption": "Kuch neutron star ek second mein sau se zyada baar ghoom jaate hain. Aise taaron ko pulsar kehte hain.", "visual": {"kind": "big_number", "headline": "Ek second mein", "value": "100+", "unit": "chakkar", "items": []}},
+        {"voice_text": "Pulsar apne dhruvon se radio tarangon ki patli dhaar chhodte hain. Taara ghoomta hai toh yeh dhaar lighthouse ki roshni ki tarah ghoomti hai.", "caption": "Pulsar apne dhruvon se radio tarangon ki patli dhaar chhodte hain. Taara ghoomta hai toh yeh dhaar lighthouse ki roshni ki tarah ghoomti hai.", "visual": {"kind": "orbit", "headline": "Lighthouse jaisa", "value": "", "unit": "", "items": [{"label": "Dhruv", "amount": 0}, {"label": "Radio dhaar", "amount": 0}, {"label": "Ghoomna", "amount": 0}]}},
+        {"voice_text": "Jab yeh dhaar Dharti ki taraf aati hai, toh telescope ko ek pulse milti hai. Isi wajah se inka naam pulsar pada.", "caption": "Jab yeh dhaar Dharti ki taraf aati hai, toh telescope ko ek pulse milti hai. Isi wajah se inka naam pulsar pada.", "visual": {"kind": "timeline", "headline": "Pulse kaise milti", "value": "", "unit": "", "items": [{"label": "Dhaar ghoomi", "amount": 0}, {"label": "Dharti tak aayi", "amount": 0}, {"label": "Pulse record", "amount": 0}]}}
+      ]
+    },
+    {
+      "heading": "Hum inhe kaise dekhte",
+      "scenes": [
+        {"voice_text": "Pehla pulsar 1967 mein ek radio telescope ke data mein mila tha. Uske signal itne niyamit the ki sab hairaan reh gaye.", "caption": "Pehla pulsar 1967 mein ek radio telescope ke data mein mila tha. Uske signal itne niyamit the ki sab hairaan reh gaye.", "visual": {"kind": "timeline", "headline": "Khoj ki kahani", "value": "", "unit": "", "items": [{"label": "1967 signal", "amount": 0}, {"label": "Niyamit pulse", "amount": 0}, {"label": "Pulsar naam", "amount": 0}]}},
+        {"voice_text": "Aaj scientist hazaaron pulsar jaante hain. Inki ghadi jaisi niyamit pulse se brahmand ke kai raaz samjhe jaate hain.", "caption": "Aaj scientist hazaaron pulsar jaante hain. Inki ghadi jaisi niyamit pulse se brahmand ke kai raaz samjhe jaate hain.", "visual": {"kind": "flow", "headline": "Pulsar se seekh", "value": "", "unit": "", "items": [{"label": "Gravity", "amount": 0}, {"label": "Taare ka ant", "amount": 0}, {"label": "Brahmand", "amount": 0}]}},
+        {"voice_text": "Toh agli baar jab aap chammach se chai hilayein, yaad rakhiye, antariksh mein ek chammach ka wajan ek arab ton bhi ho sakta hai.", "caption": "Toh agli baar jab aap chammach se chai hilayein, yaad rakhiye, antariksh mein ek chammach ka wajan ek arab ton bhi ho sakta hai.", "visual": {"kind": "verdict", "headline": "Kya yeh sach hai?", "value": "TRUE", "unit": "", "items": []}},
+        {"voice_text": "Aapko neutron star ki kaunsi baat sabse zyada hairaan karne wali lagi? Comment mein zaroor batayein.", "caption": "Aapko neutron star ki kaunsi baat sabse zyada hairaan karne wali lagi? Comment mein zaroor batayein.", "visual": {"kind": "particles", "headline": "Aapki raay", "value": "", "unit": "", "items": []}}
+      ]
+    }
+  ]
+}
