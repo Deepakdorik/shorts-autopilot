@@ -2,8 +2,8 @@ name: Daily Long Video
 
 on:
   schedule:
-    # GitHub uses UTC. This is 5:30 PM India time, once a day.
-    - cron: "0 12 * * *"
+    # GitHub uses UTC. This is 5:37 PM India time, once a day (off the busy top of the hour).
+    - cron: "7 12 * * *"
   workflow_dispatch:
 
 concurrency:
