@@ -61,6 +61,8 @@ def create_short(session, youtube, entries: list[dict], strategy: dict | None = 
             print(f"Rejected: {feedback}")
             continue
 
+        print(f"Fact-check: {'approved' if verdict['approved'] else 'not approved'}, "
+              f"{len(verdict['problems'])} problems, {len(verdict['supporting_urls'])} matching sources")
         if verdict["approved"] and len(verdict["supporting_urls"]) >= 2:
             short["format"] = format_name
             short["sources"] = verdict["supporting_urls"]

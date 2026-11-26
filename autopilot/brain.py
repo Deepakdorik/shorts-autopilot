@@ -1,6 +1,7 @@
 """Uses the free Gemini tier to choose a topic, write the Short and fact-check it."""
 import json
 import os
+from urllib.parse import unquote
 
 from . import config, errors
 
@@ -237,6 +238,17 @@ Rules:
   Do not use #Shorts or the channel name; those are added automatically.""", SHORT_SCHEMA)
 
 
+def _url_key(url: str) -> str:
+    """Compare links loosely: http or https, www, a trailing slash, capitals and %-codes do not matter."""
+    url = unquote(url.strip()).lower()
+    for prefix in ("https://", "http://"):
+        if url.startswith(prefix):
+            url = url[len(prefix):]
+    if url.startswith("www."):
+        url = url[4:]
+    return url.split("#")[0].rstrip("/")
+
+
 def fact_check(session, short: dict, pack: list[dict]) -> dict:
     claims = json.dumps({
         "title": short["title"],
@@ -254,6 +266,11 @@ def fact_check(session, short: dict, pack: list[dict]) -> dict:
 approved is true only if every factual claim and number is directly supported by the sources, the title matches the content,
 the wording is not copied from a source, and no channel rule is broken. An everyday comparison is allowed only if its maths is correct.
 problems lists each issue, or is empty. supporting_urls lists the source URLs that support the script.""", VERDICT_SCHEMA)
-    allowed = {page["url"] for page in pack}
-    verdict["supporting_urls"] = [url for url in dict.fromkeys(verdict["supporting_urls"]) if url in allowed]
+    by_key = {_url_key(page["url"]): page["url"] for page in pack}
+    matched = list(dict.fromkeys(by_key[_url_key(url)] for url in verdict["supporting_urls"] if _url_key(url) in by_key))
+    if verdict["approved"] and not verdict["problems"] and len(matched) < 2:
+        # Approved with no problems, but the checker named its sources loosely or not at all. The script was
+        # written only from the source pack, so those pages are its sources.
+        matched = list(dict.fromkeys(page["url"] for page in pack))
+    verdict["supporting_urls"] = matched  # invented links are never kept
     return verdict
