@@ -41,6 +41,15 @@ class Checks(unittest.TestCase):
         self.assertIn(SAMPLE["thumbnail_badge"], claims["title"])
         self.assertEqual(len(claims["scenes"]), sum(len(s["scenes"]) for s in SAMPLE["sections"]))
 
+    def test_only_length_problems_are_revised(self):
+        short = sample()
+        short["sections"] = [dict(section, scenes=section["scenes"][:2]) for section in short["sections"]]
+        self.assertTrue(longform.revisable(longform.problems(short)))
+        bait = sample()
+        bait["title"] = "You won't believe what this neutron star does"
+        self.assertFalse(longform.revisable(longform.problems(bait)))
+        self.assertFalse(longform.revisable([]))
+
     def test_one_long_video_a_day(self):
         moment = datetime(2026, 11, 26, 17, 30, tzinfo=config.TIMEZONE)
         self.assertTrue(longform.can_upload([], moment)[0])
