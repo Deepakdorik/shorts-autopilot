@@ -4,6 +4,9 @@ on:
   schedule:
     # GitHub uses UTC. This is 5:37 PM India time, once a day (off the busy top of the hour).
     - cron: "7 12 * * *"
+    # Backup at 9:07 PM India time, in case GitHub skips the first run or the AI is overloaded.
+    # It does nothing if today's long video is already uploaded.
+    - cron: "37 15 * * *"
   workflow_dispatch:
 
 concurrency:
