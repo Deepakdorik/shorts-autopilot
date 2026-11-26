@@ -4,6 +4,8 @@ import json
 import os
 import time
 
+import requests
+
 from . import config
 
 BUSY = {429, 500, 503}  # try another model, then wait and retry
@@ -22,11 +24,18 @@ def call_models(post, models, label: str):
         for model in models:
             if model in missing:
                 continue
-            response = post(model)
+            try:
+                response = post(model)
+            except requests.RequestException as error:
+                # A model that is too slow to answer or drops the connection counts as busy
+                last = f"no answer ({type(error).__name__})"
+                print(f"{model} {last}, trying the next free model")
+                continue
             if response.status_code in BUSY | MISSING:
                 last = describe(response)
                 print(f"{model} unavailable ({last}), trying the next free model")
-                if response.status_code in MISSING:
+                # Daily free limit used up: waiting will not help today, so skip it for this run
+                if response.status_code in MISSING or (response.status_code == 429 and "per day" in last.lower()):
                     missing.add(model)
                 continue
             if response.status_code >= 400:

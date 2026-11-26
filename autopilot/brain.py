@@ -146,7 +146,10 @@ def ask(session, prompt: str, schema: dict) -> dict:
         })
         if fallback.status_code < 400:
             return fallback
-        print(f"generateContent also failed: {errors.describe(fallback)}")
+        reason = errors.describe(fallback)
+        print(f"generateContent also failed: {reason}")
+        if fallback.status_code == 429 and "per day" in reason.lower():
+            return fallback  # the model's free daily limit is used up: let call_models skip it for this run
         return response  # keep the original 503 so the model is retried later, never marked missing
 
     response = errors.call_models(post, config.TEXT_MODELS, "Gemini")
