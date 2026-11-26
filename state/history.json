@@ -24,5 +24,19 @@
       "https://en.wikipedia.org/wiki/Gravity"
     ],
     "news_url": "https://www.sciencedaily.com/releases/2026/11/261123005343.htm"
+  },
+  {
+    "date": "2026-11-27",
+    "slot": "morning",
+    "topic": "Oldest male orca identified using atomic bomb testing",
+    "format": "size_shock",
+    "title": "65 saal ka orca whale atomic bomb tests se mila",
+    "video_id": "3bYjpnzJ3_A",
+    "sources": [
+      "https://www.livescience.com/animals/orcas/oldest-male-orca-on-record-may-have-been-identified-thanks-to-historical-atomic-bomb-testing",
+      "https://en.wikipedia.org/wiki/Radiocarbon_dating",
+      "https://en.wikipedia.org/wiki/Orca"
+    ],
+    "news_url": "https://www.livescience.com/animals/orcas/oldest-male-orca-on-record-may-have-been-identified-thanks-to-historical-atomic-bomb-testing"
   }
 ]
