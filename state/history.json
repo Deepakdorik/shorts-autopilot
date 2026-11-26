@@ -10,5 +10,19 @@
       "https://www.sciencedaily.com/releases/2026/11/261122060332.htm",
       "https://en.wikipedia.org/wiki/Primordial_black_hole"
     ]
+  },
+  {
+    "date": "2026-11-26",
+    "slot": "evening",
+    "topic": "Gravity communication experiment through brick walls",
+    "format": "what_if",
+    "title": "Gravity message sent straight through a solid wall",
+    "video_id": "xBjpulX2vIQ",
+    "sources": [
+      "https://www.sciencedaily.com/releases/2026/11/261123005343.htm",
+      "https://en.wikipedia.org/wiki/Gravity_(2013_film)",
+      "https://en.wikipedia.org/wiki/Gravity"
+    ],
+    "news_url": "https://www.sciencedaily.com/releases/2026/11/261123005343.htm"
   }
 ]
