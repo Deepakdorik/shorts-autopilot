@@ -149,6 +149,8 @@ def _write(session, pack: list[dict], feedback: str) -> dict:
 
 Rules:
 - 4 to 6 sections. Each section has a heading (2 to 5 words, Roman Hinglish) used as a YouTube chapter, and 3 to 6 scenes.
+  LENGTH MATTERS: aim for 5 sections x 4 scenes = 20 scenes, each scene's voice_text 24 to 30 words.
+  Fewer than 16 scenes or fewer than 450 words in total is rejected.
 - Section 1 opens with a hook in the first 10 seconds: a surprising true fact or question the video pays off later.
   Then each section answers one step (what, how, why, what it means). The last section sums up and ends with an easy
   question for viewers to answer in the comments. Do not ask for likes or subscribers.
@@ -170,6 +172,36 @@ Rules:
 - tags: 8 to 12 search phrases people type, mixing English and Hinglish.
 - hashtags: 3 specific CamelCase hashtags about this exact topic (for example "#NeutronStar"). Do not use #Shorts.""",
                      LONG_SCHEMA)
+
+
+# Problems a second pass over the same draft can fix (length, scene counts, chart items).
+# Blocked topics, clickbait and repeats are never "fixed": that draft is dropped.
+REVISABLE = ("needs ", "voice script should be", "section ", "scene ", "use at least", "thumbnail_text", "thumbnail_badge",
+             "title must be")
+MAX_REVISIONS = 2
+
+
+def revisable(issues: list[str]) -> bool:
+    return bool(issues) and all(issue.startswith(REVISABLE) for issue in issues)
+
+
+def _revise(session, pack: list[dict], video: dict, issues: list[str]) -> dict:
+    from . import brain
+
+    draft = {key: video[key] for key in LONG_SCHEMA["required"] if key in video}
+    return brain.ask(session, f"""This draft of a 3 to 4 minute YouTube video failed these checks:
+{chr(10).join('- ' + issue for issue in issues)}
+
+Return the full corrected video. Keep the same topic and title idea. Fix every listed problem:
+if it is too short, add scenes and words that explain the how and why more clearly. Use only facts found in the
+sources below or already in the draft. Aim for 5 sections x 4 scenes = 20 scenes, each voice_text 24 to 30 words.
+Keep every other rule the draft already follows (Devanagari voice_text, Roman captions, honest title and thumbnail).
+
+<draft>
+{json.dumps(draft, ensure_ascii=False)}
+</draft>
+
+{brain._pack_text(pack)}""", LONG_SCHEMA)
 
 
 def create_video(session, entries: list[dict], used_urls: set[str]) -> dict:
@@ -198,9 +230,15 @@ def create_video(session, entries: list[dict], used_urls: set[str]) -> dict:
                 print(f"Rejected: {feedback}")
                 continue
             video = _write(session, pack, feedback)
-            video["news_url"] = headline.get("url", "")
             issues = problems(video)
-            repeat = history.repeat_problem(entries, video["title"])
+            for revision in range(1, MAX_REVISIONS + 1):
+                if not revisable(issues):
+                    break
+                print(f"Revising draft ({revision}): {'; '.join(issues)}")
+                video = _revise(session, pack, video, issues)
+                issues = problems(video)
+            video["news_url"] = headline.get("url", "")
+            repeat = history.repeat_problem(entries, video.get("title", ""))
             if repeat:
                 issues.append(f"title {repeat}")
             if issues:
