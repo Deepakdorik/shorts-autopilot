@@ -151,6 +151,17 @@ class Flow(unittest.TestCase):
             self.assertNotIn("key=", url)
             self.assertNotIn("tools", body)  # Search grounding is not free
 
+    def test_loosely_written_source_links_still_count(self):
+        loose = {"approved": True, "problems": [],
+                 "supporting_urls": ["http://NEWS.test/a/", "https://www.en.wikipedia.org/wiki/Neutron%5Fstar"]}
+        short = run.create_short(FakeGemini([loose]), self.chart(), [])
+        self.assertEqual(short["sources"], [p["url"] for p in PACK])
+
+    def test_approved_script_without_listed_links_uses_its_source_pack(self):
+        bare = {"approved": True, "problems": [], "supporting_urls": []}
+        short = run.create_short(FakeGemini([bare]), self.chart(), [])
+        self.assertEqual(short["sources"], [p["url"] for p in PACK])
+
     def test_used_news_story_is_never_reused(self):
         entries = [{"topic": "Old", "title": "Old title", "format": "what_if", "sources": [],
                     "news_url": NEWS[0]["url"]}]
