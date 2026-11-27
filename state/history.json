@@ -51,5 +51,18 @@
       "https://en.wikipedia.org/wiki/Gerridae"
     ],
     "news_url": "https://www.sciencenews.org/article/extinct-grasshoppers-walked-on-water"
+  },
+  {
+    "date": "2026-11-28",
+    "slot": "morning",
+    "topic": "Narwhal tusk structural engineering secret",
+    "format": "true_or_false",
+    "title": "2 meter Narwhal tusk ka chhipa spiral secret kya hai?",
+    "video_id": "Qc7UOMgJob4",
+    "sources": [
+      "https://www.sciencedaily.com/releases/2026/11/261126063316.htm",
+      "https://en.wikipedia.org/wiki/Narwhal"
+    ],
+    "news_url": "https://www.sciencedaily.com/releases/2026/11/261126063316.htm"
   }
 ]
