@@ -38,5 +38,18 @@
       "https://en.wikipedia.org/wiki/Orca"
     ],
     "news_url": "https://www.livescience.com/animals/orcas/oldest-male-orca-on-record-may-have-been-identified-thanks-to-historical-atomic-bomb-testing"
+  },
+  {
+    "date": "2026-11-27",
+    "slot": "evening",
+    "topic": "How insects walk on water using surface tension",
+    "format": "how_it_works",
+    "title": "72.8 mN/m tension keeps water striders floating",
+    "video_id": "OyhFbRdJCtc",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Surface_tension",
+      "https://en.wikipedia.org/wiki/Gerridae"
+    ],
+    "news_url": "https://www.sciencenews.org/article/extinct-grasshoppers-walked-on-water"
   }
 ]
