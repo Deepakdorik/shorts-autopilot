@@ -64,5 +64,18 @@
       "https://en.wikipedia.org/wiki/Narwhal"
     ],
     "news_url": "https://www.sciencedaily.com/releases/2026/11/261126063316.htm"
+  },
+  {
+    "date": "2026-11-28",
+    "slot": "evening",
+    "topic": "Red Sea Brine Pools Discovery",
+    "format": "discovery",
+    "title": "1,770m Deep Red Sea Underwater Lakes",
+    "video_id": "ApF67q1Xh0E",
+    "sources": [
+      "https://www.sciencedaily.com/releases/2026/11/261125045259.htm",
+      "https://en.wikipedia.org/wiki/Brine_pool"
+    ],
+    "news_url": "https://www.sciencedaily.com/releases/2026/11/261125045259.htm"
   }
 ]
