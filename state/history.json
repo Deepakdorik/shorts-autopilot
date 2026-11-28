@@ -77,5 +77,18 @@
       "https://en.wikipedia.org/wiki/Brine_pool"
     ],
     "news_url": "https://www.sciencedaily.com/releases/2026/11/261125045259.htm"
+  },
+  {
+    "date": "2026-11-29",
+    "slot": "morning",
+    "topic": "Legless Geckos of Australia",
+    "format": "countdown",
+    "title": "400 percent tail legless gecko facts",
+    "video_id": "5bhVOlXeV4w",
+    "sources": [
+      "https://www.sciencenews.org/article/legless-geckos-evolved-like-snakes",
+      "https://en.wikipedia.org/wiki/Pygopodidae"
+    ],
+    "news_url": "https://www.sciencenews.org/article/legless-geckos-evolved-like-snakes"
   }
 ]
