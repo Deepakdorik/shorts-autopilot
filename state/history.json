@@ -90,5 +90,18 @@
       "https://en.wikipedia.org/wiki/Pygopodidae"
     ],
     "news_url": "https://www.sciencenews.org/article/legless-geckos-evolved-like-snakes"
+  },
+  {
+    "date": "2026-11-29",
+    "slot": "evening",
+    "topic": "Magnet effect on candle flame",
+    "format": "myth_buster",
+    "title": "Magnet candle flame ko door dhakelta hai",
+    "video_id": "GPr_6jwlvJY",
+    "sources": [
+      "https://www.livescience.com/physics-mathematics/why-does-holding-a-magnet-near-a-candle-make-the-flame-move",
+      "https://en.wikipedia.org/wiki/Paramagnetism"
+    ],
+    "news_url": "https://www.livescience.com/physics-mathematics/why-does-holding-a-magnet-near-a-candle-make-the-flame-move"
   }
 ]
