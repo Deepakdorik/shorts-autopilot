@@ -40,5 +40,19 @@
       "https://en.wikipedia.org/wiki/Lubricant"
     ],
     "news_url": "https://www.sciencedaily.com/releases/2026/11/261126033501.htm"
+  },
+  {
+    "date": "2026-11-30",
+    "slot": "long",
+    "topic": "Earth tectonic plates origin history science",
+    "format": "long",
+    "title": "Earth Ka Tectonic Engine Kab Chalu Hua Tha",
+    "video_id": "W9lVd02MnL0",
+    "sources": [
+      "https://www.sciencedaily.com/releases/2026/11/261128193114.htm",
+      "https://en.wikipedia.org/wiki/Plate_tectonics",
+      "https://en.wikipedia.org/wiki/Geological_history_of_Earth"
+    ],
+    "news_url": "https://www.sciencedaily.com/releases/2026/11/261128193114.htm"
   }
 ]
