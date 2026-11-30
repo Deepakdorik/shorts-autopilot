@@ -9,7 +9,13 @@
     "sources": [
       "https://www.sciencedaily.com/releases/2026/11/261122060332.htm",
       "https://en.wikipedia.org/wiki/Primordial_black_hole"
-    ]
+    ],
+    "stats": {
+      "views": 35,
+      "likes": 2,
+      "comments": 0,
+      "checked": "2026-11-30T19:54+05:30"
+    }
   },
   {
     "date": "2026-11-26",
@@ -23,7 +29,13 @@
       "https://en.wikipedia.org/wiki/Gravity_(2013_film)",
       "https://en.wikipedia.org/wiki/Gravity"
     ],
-    "news_url": "https://www.sciencedaily.com/releases/2026/11/261123005343.htm"
+    "news_url": "https://www.sciencedaily.com/releases/2026/11/261123005343.htm",
+    "stats": {
+      "views": 20,
+      "likes": 1,
+      "comments": 0,
+      "checked": "2026-11-30T19:54+05:30"
+    }
   },
   {
     "date": "2026-11-27",
@@ -37,7 +49,13 @@
       "https://en.wikipedia.org/wiki/Radiocarbon_dating",
       "https://en.wikipedia.org/wiki/Orca"
     ],
-    "news_url": "https://www.livescience.com/animals/orcas/oldest-male-orca-on-record-may-have-been-identified-thanks-to-historical-atomic-bomb-testing"
+    "news_url": "https://www.livescience.com/animals/orcas/oldest-male-orca-on-record-may-have-been-identified-thanks-to-historical-atomic-bomb-testing",
+    "stats": {
+      "views": 72,
+      "likes": 3,
+      "comments": 0,
+      "checked": "2026-11-30T19:54+05:30"
+    }
   },
   {
     "date": "2026-11-27",
@@ -50,7 +68,13 @@
       "https://en.wikipedia.org/wiki/Surface_tension",
       "https://en.wikipedia.org/wiki/Gerridae"
     ],
-    "news_url": "https://www.sciencenews.org/article/extinct-grasshoppers-walked-on-water"
+    "news_url": "https://www.sciencenews.org/article/extinct-grasshoppers-walked-on-water",
+    "stats": {
+      "views": 25,
+      "likes": 0,
+      "comments": 0,
+      "checked": "2026-11-30T19:54+05:30"
+    }
   },
   {
     "date": "2026-11-28",
@@ -63,7 +87,13 @@
       "https://www.sciencedaily.com/releases/2026/11/261126063316.htm",
       "https://en.wikipedia.org/wiki/Narwhal"
     ],
-    "news_url": "https://www.sciencedaily.com/releases/2026/11/261126063316.htm"
+    "news_url": "https://www.sciencedaily.com/releases/2026/11/261126063316.htm",
+    "stats": {
+      "views": 21,
+      "likes": 0,
+      "comments": 0,
+      "checked": "2026-11-30T19:54+05:30"
+    }
   },
   {
     "date": "2026-11-28",
@@ -76,7 +106,13 @@
       "https://www.sciencedaily.com/releases/2026/11/261125045259.htm",
       "https://en.wikipedia.org/wiki/Brine_pool"
     ],
-    "news_url": "https://www.sciencedaily.com/releases/2026/11/261125045259.htm"
+    "news_url": "https://www.sciencedaily.com/releases/2026/11/261125045259.htm",
+    "stats": {
+      "views": 22,
+      "likes": 0,
+      "comments": 0,
+      "checked": "2026-11-30T19:54+05:30"
+    }
   },
   {
     "date": "2026-11-29",
@@ -89,7 +125,13 @@
       "https://www.sciencenews.org/article/legless-geckos-evolved-like-snakes",
       "https://en.wikipedia.org/wiki/Pygopodidae"
     ],
-    "news_url": "https://www.sciencenews.org/article/legless-geckos-evolved-like-snakes"
+    "news_url": "https://www.sciencenews.org/article/legless-geckos-evolved-like-snakes",
+    "stats": {
+      "views": 27,
+      "likes": 1,
+      "comments": 0,
+      "checked": "2026-11-30T19:54+05:30"
+    }
   },
   {
     "date": "2026-11-29",
@@ -102,6 +144,12 @@
       "https://www.livescience.com/physics-mathematics/why-does-holding-a-magnet-near-a-candle-make-the-flame-move",
       "https://en.wikipedia.org/wiki/Paramagnetism"
     ],
-    "news_url": "https://www.livescience.com/physics-mathematics/why-does-holding-a-magnet-near-a-candle-make-the-flame-move"
+    "news_url": "https://www.livescience.com/physics-mathematics/why-does-holding-a-magnet-near-a-candle-make-the-flame-move",
+    "stats": {
+      "views": 102,
+      "likes": 1,
+      "comments": 0,
+      "checked": "2026-11-30T19:54+05:30"
+    }
   }
 ]

@@ -1,0 +1,16 @@
+{
+  "updated": "2026-11-30",
+  "diagnosis": [
+    "Myth buster and size shock formats got the highest average views, with the top video hitting 102 views.",
+    "Titles using clear Hindi-English mixing and direct curiosity about physical phenomena performed better than abstract or technical phrasing.",
+    "Formats like what_if, discovery, and true_or_false had lower initial views, but there is still limited data overall to form a permanent rule."
+  ],
+  "plan": "For the next 7 days, we will lean into myth buster and size shock formats since they brought the highest average views. We will open hooks by directly challenging common assumptions using natural Hinglish. Title patterns should stay direct and clear without any misleading claims. For our ONE new thing to test this week, we will introduce a quick visual scale comparison in the first 3 seconds of every video to see if retention improves. We will maintain variety across all permitted formats.",
+  "favour_formats": [
+    "myth_buster",
+    "size_shock"
+  ],
+  "avoid_formats": [
+    "what_if"
+  ]
+}
