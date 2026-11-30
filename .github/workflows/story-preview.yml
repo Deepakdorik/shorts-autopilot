@@ -1,0 +1,74 @@
+name: Preview story Short
+
+# Run by hand to see the cartoon "kyun / kaise" story Shorts. It NEVER uploads anything to YouTube.
+#   sample: the saved sample story, silent (no AI used)
+#   voice:  the saved sample story with the real AI voice
+#   new:    a brand-new story: question, sources, script, fact-check, voice and animation, exactly like a real run
+# The video, its script and text copies for viewing are saved to the "story-preview" branch.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "sample = saved story, silent; voice = saved story with voice; new = brand-new AI story with voice"
+        type: choice
+        options: [sample, voice, new]
+        default: sample
+
+permissions:
+  contents: write
+
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-liberation
+          pip install -r requirements.txt
+
+      - name: Run tests
+        run: python -m unittest discover -s tests -t .
+
+      - name: Make the preview story (never uploaded)
+        env:
+          MODE: ${{ inputs.mode || 'sample' }}
+          SHORT_STYLE: story
+          TTS_PROVIDER: ${{ (inputs.mode == 'voice' || inputs.mode == 'new') && 'gemini' || 'dry' }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          YOUTUBE_TOKEN_JSON: ${{ inputs.mode == 'new' && secrets.YOUTUBE_TOKEN_JSON || '' }}
+        run: |
+          if [ "$MODE" = "new" ]; then
+            time python -m autopilot.run --no-upload
+          else
+            time python -m autopilot.run --fixture fixtures/story-sample.json
+          fi
+
+      - name: Save preview
+        run: |
+          mkdir -p preview/b64
+          video=$(ls output/short-*.mp4 | head -n 1)
+          cp "$video" preview/story.mp4
+          cp "${video%.mp4}.json" preview/script.json
+          for t in 0.5 4 9 15 21 27 33; do
+            ffmpeg -y -loglevel error -ss "$t" -i "$video" -frames:v 1 -vf "scale=540:-1" "preview/frame-$t.png" || true
+          done
+          # Text copies (base64 chunks) of a small video, readable from GitHub's normal file pages
+          ffmpeg -y -loglevel error -i "$video" -vf "scale=540:-2" -c:v libx264 -crf 28 -preset veryfast -c:a aac -b:a 96k preview/small.mp4
+          base64 -w 76 preview/small.mp4 | split -l 3000 -d -a 2 - preview/b64/small.mp4.part
+          ls preview/b64 > preview/b64-index.txt
+          git config user.name "shorts-autopilot"
+          git config user.email "shorts-autopilot@users.noreply.github.com"
+          git checkout --orphan story-preview
+          git rm -rf --cached . > /dev/null
+          git add -f preview
+          git commit -m "Story preview"
+          git push -f origin HEAD:story-preview
