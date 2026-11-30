@@ -71,3 +71,9 @@ FORMATS = {
 }
 
 VISUAL_KINDS = ("big_number", "bars", "scale", "timeline", "flow", "orbit", "verdict", "particles")
+
+# "story": a real "kyun / kaise" science answer told as a tiny cartoon story with characters (the style of the
+# biggest curiosity Shorts channels). "facts": the older charts-and-numbers Short. Set by the workflow.
+SHORT_STYLE = os.getenv("SHORT_STYLE", "facts")
+STORY_TTS_STYLE = ("an expressive Indian storyteller speaking natural Hinglish: curious and playful, a clearly "
+                   "different voice for each character, and a satisfying 'aha' when the answer is revealed")

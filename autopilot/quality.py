@@ -17,7 +17,72 @@ BLOCKED_TOPICS = re.compile(
 CLICKBAIT = re.compile(r"(you won'?t believe|shocking|100% real|guaranteed|must watch)", re.IGNORECASE)
 
 
+DEVANAGARI = re.compile(r"[ऀ-ॿ]")
+CARD_LINES = {"tip": (1, 2), "steps": (2, 3), "number": (1, 2), "wrong_right": (2, 2), "word": (2, 2)}
+
+
+def story_problems(short: dict) -> list[str]:
+    """Checks for a cartoon story Short (style "story")."""
+    issues = []
+    scenes = short.get("scenes", [])
+    title = short.get("title", "").strip()
+    cast = short.get("cast", [])
+    if not 6 <= len(scenes) <= 10:
+        issues.append(f"needs 6 to 9 scenes, got {len(scenes)}")
+    if not 20 <= len(title) <= 70:
+        issues.append(f"title must be 35 to 58 characters, got {len(title)}")
+    if "#" in title or CLICKBAIT.search(title):
+        issues.append("title reads as clickbait or contains a hashtag")
+    if not 2 <= len(set(cast)) <= 3 or not {"learner", "guide"} <= set(cast):
+        issues.append("cast must be learner and guide, and optionally friend")
+    cards = [scene.get("card", {}) for scene in scenes]
+    on_screen = [short.get("topic", ""), title, short.get("description", "")] + [s["caption"] for s in scenes]
+    on_screen += [" ".join([card.get("heading", ""), *card.get("lines", [])]) for card in cards]
+    blocked = BLOCKED_TOPICS.search(" ".join(on_screen))
+    if blocked:
+        issues.append(f"blocked topic word: {blocked.group(0)}")
+    words = sum(len(s["voice_text"].split()) for s in scenes)
+    if not 75 <= words <= 145:
+        issues.append(f"voice script should be 95 to 130 words, got {words}")
+    places = {s["setting"] for s in scenes if s["setting"] != "black"}
+    if len(places) > 2:
+        issues.append("use at most 2 places (black scenes do not count)")
+    if not places:
+        issues.append("the characters must appear: only the opening or ending can be black")
+    if sum(s["setting"] == "black" for s in scenes) > 2:
+        issues.append("use at most 2 black scenes")
+    if sum(card.get("kind", "none") != "none" for card in cards) > 2:
+        issues.append("use at most 2 cards")
+    if cards and cards[0].get("kind", "none") != "none":
+        issues.append("scene 1 must use card kind none (the title shows there)")
+    if sum(s["speaker"] != "narrator" for s in scenes) < 2:
+        issues.append("the characters need at least 2 lines of their own")
+    for number, scene in enumerate(scenes, 1):
+        card = scene.get("card", {})
+        kind = card.get("kind", "none")
+        if not scene["voice_text"].strip() or not scene["caption"].strip():
+            issues.append(f"scene {number} has no speech or caption")
+        if scene["speaker"] != "narrator" and scene["speaker"] not in cast:
+            issues.append(f"scene {number}: {scene['speaker']} speaks but is not in the cast")
+        if DEVANAGARI.search(" ".join([scene["caption"], card.get("heading", ""), *card.get("lines", [])])):
+            issues.append(f"scene {number}: caption and card must be in Roman script")
+        if scene["setting"] == "black" and (scene["speaker"] != "narrator" or kind != "none"):
+            issues.append(f"scene {number}: a black scene is the narrator only, with no card")
+        if kind != "none":
+            lines = [line for line in card.get("lines", []) if line.strip()]
+            low, high = CARD_LINES[kind]
+            if not low <= len(lines) <= high:
+                issues.append(f"scene {number}: a {kind} card needs {low} to {high} lines, got {len(lines)}")
+            if any(len(line) > 60 for line in lines) or len(card.get("heading", "")) > 34:
+                issues.append(f"scene {number}: card text is too long")
+            if kind == "number" and lines and len(lines[0]) > 12:
+                issues.append(f"scene {number}: the number card's first line must be at most 12 characters")
+    return issues
+
+
 def problems(short: dict) -> list[str]:
+    if short.get("style") == "story":
+        return story_problems(short)
     issues = []
     scenes = short.get("scenes", [])
     title = short.get("title", "").strip()

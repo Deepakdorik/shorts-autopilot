@@ -244,6 +244,144 @@ Rules:
   Do not use #Shorts or the channel name; those are added automatically.""", SHORT_SCHEMA)
 
 
+# ---------- story Shorts: a real "kyun / kaise" answer told as a tiny cartoon story ----------
+
+QUESTION_SCHEMA = {
+    "type": "object",
+    "required": ["question", "topic", "wikipedia_terms"],
+    "properties": {
+        "question": {"type": "string"},
+        "topic": {"type": "string"},
+        "wikipedia_terms": {"type": "array", "items": {"type": "string"}},
+    },
+}
+
+
+def _story_schema():
+    from .toon import config as toon
+
+    card = {
+        "type": "object",
+        "required": ["kind", "heading", "lines"],
+        "properties": {
+            "kind": {"type": "string", "enum": list(toon.CARD_KINDS)},
+            "heading": {"type": "string"},
+            "lines": {"type": "array", "items": {"type": "string"}},
+        },
+    }
+    return {
+        "type": "object",
+        "required": ["topic", "title", "description", "tags", "hashtags", "cast", "scenes"],
+        "properties": {
+            "topic": {"type": "string"},
+            "title": {"type": "string"},
+            "description": {"type": "string"},
+            "tags": {"type": "array", "items": {"type": "string"}},
+            "hashtags": {"type": "array", "items": {"type": "string"}},
+            "cast": {"type": "array", "items": {"type": "string", "enum": list(toon.ROLES)}},
+            "scenes": {
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "required": ["speaker", "voice_text", "caption", "emotion", "action", "setting", "card"],
+                    "properties": {
+                        "speaker": {"type": "string", "enum": list(toon.SPEAKERS)},
+                        "voice_text": {"type": "string"},
+                        "caption": {"type": "string"},
+                        "emotion": {"type": "string", "enum": list(toon.EMOTIONS)},
+                        "action": {"type": "string", "enum": list(toon.ACTIONS)},
+                        "setting": {"type": "string", "enum": list(toon.SETTINGS)},
+                        "card": card,
+                    },
+                },
+            },
+        },
+    }
+
+
+def pick_question(session, trending: list[str], past_topics: list[str], feedback: str = "", plan: str = "") -> dict:
+    trend_block = "\n".join(f"- {title}" for title in trending) or "(chart unavailable)"
+    past_block = "\n".join(f"- {topic}" for topic in past_topics[-400:]) or "(none yet)"
+    return ask(session, f"""Pick today's "kyun / kaise" question for a cartoon story Short about real science.
+
+The best questions are about something ordinary people in India see or use but never thought about, with a
+surprising real answer: why a pressure cooker whistles, why the sky turns red at sunset, how an elevator knows
+when to stop, why we get goosebumps, why onions make us cry, why a ceiling fan's blades are tilted, why dosa
+batter rises overnight. Engineering, physics, nature, animals, the human body (how it works, never health
+advice), inventions and true history all work. Pick our own angle: never reuse a question another channel is
+known for.
+{_strategy_block(plan)}
+Popular on YouTube in India right now. Use these only to sense what people are curious about; never copy a title:
+<trending_titles>
+{trend_block}
+</trending_titles>
+
+Already covered. Never repeat any of these, not even reworded:
+<past_topics>
+{past_block}
+</past_topics>
+
+{f'A previous attempt was rejected. Avoid this problem: {feedback}' if feedback else ''}
+
+Return question (in Roman Hinglish, how a curious teenager would ask it), topic (one specific English sentence
+naming the real answer), and 3 English Wikipedia search terms for pages that explain the answer well.""",
+               QUESTION_SCHEMA)
+
+
+def write_story_short(session, pack: list[dict], question: str, cast: dict, feedback: str = "",
+                      plan: str = "") -> dict:
+    from .toon import cast as casting
+    from .toon import config as toon
+
+    settings, emotions, actions = (", ".join(v) for v in (toon.SETTINGS, toon.EMOTIONS, toon.ACTIONS))
+    return ask(session, f"""Write a 40 to 55 second cartoon story Short that answers this question with real science:
+"{question}"
+
+Use only facts found in these sources:
+{_pack_text(pack)}
+
+{_strategy_block(plan)}
+Today's characters (original, drawn fresh for this episode). Use their names and get Hindi grammar right for
+each one's gender:
+{casting.describe(cast)}
+
+{f'Fix this problem from the last attempt: {feedback}' if feedback else ''}
+
+How the story works (this is what makes curiosity Shorts go viral):
+- Tell the answer as a tiny story, not a lecture: a character runs into the mystery in a real situation (a young
+  engineer, a cook, a curious kid brother, a shopkeeper), tries the obvious idea, it goes wrong,
+  and then the real reason is revealed in a satisfying "aha" moment.
+- Scene 1 stops the scroll within 2 seconds: the narrator asks the question or a character does something
+  that looks wrong (for example "Mummy, cooker itna chillata kyun hai?"). It may be a "black" scene.
+- Every fact, number and claim must come from the sources. The story situation may be imagined, but it must not
+  change any fact; never invent dates, names of real people, studies or numbers.
+- The last scene lands the answer in one crisp line that makes people want to replay or share it. Do not ask for
+  likes or subscribers.
+
+Rules:
+- topic: one English sentence naming the real answer.
+- cast: always learner and guide; friend is optional.
+- 6 to 9 scenes. speaker: learner, guide, friend (only if in the cast) or narrator; a "black" scene always uses the
+  narrator. Never start a line with the speaker's name and a colon.
+- voice_text: spoken Hinglish in Devanagari script, 95 to 130 words across all scenes. One storyteller voices
+  everyone, so each line must make clear who is talking. caption: the same words in Roman-script Hinglish.
+- emotion: one of {emotions}. action: one of {actions}. Big reactions on the turning points.
+- setting: one of {settings}. One or two places in total (plus at most 2 "black" scenes: a plain black screen
+  with only the narrator's line in big white text).
+- card: at most 2 cards in the whole story, only where a number or a before/after really helps; scene 1 and
+  "black" scenes use kind "none". Card text in Roman script: headings at most 5 words, lines at most 8 words.
+  "number": 1 line with a short number (at most 12 characters) and optionally 1 explaining line. "tip": 1 or 2
+  lines. "steps": 2 or 3 steps. "wrong_right": exactly 2 lines, wrong first. "word": exactly 2 lines.
+- title: 35 to 58 characters in Roman Hinglish, the question itself or a curious sentence, for example
+  "Pressure cooker seeti kyun maarta hai?". Simple everyday words; never stuff numbers or units. No ALL
+  CAPS words, no emoji, no hashtags, no "shocking", "100%" or "you won't believe". It must be fully answered.
+- description: 2 short lines in Roman Hinglish that make people want to watch till the end, then one easy
+  question for the comments. No links.
+- tags: 6 to 10 search phrases people type, mixing English and Hinglish.
+- hashtags: 2 or 3 specific CamelCase hashtags about this exact topic. Do not use #Shorts or the channel name.""",
+               _story_schema())
+
+
 def _url_key(url: str) -> str:
     """Compare links loosely: http or https, www, a trailing slash, capitals and %-codes do not matter."""
     url = unquote(url.strip()).lower()
@@ -259,7 +397,8 @@ def fact_check(session, short: dict, pack: list[dict]) -> dict:
     claims = json.dumps({
         "title": short["title"],
         "captions": [scene["caption"] for scene in short["scenes"]],
-        "visuals": [scene["visual"] for scene in short["scenes"]],
+        # Fact Shorts show charts; story Shorts show cards. The checker sees whatever is on screen.
+        "visuals": [scene.get("visual") or scene.get("card") for scene in short["scenes"]],
     }, ensure_ascii=False)
     verdict = ask(session, f"""You are an independent, strict fact-checker. Check this script against the sources only.
 

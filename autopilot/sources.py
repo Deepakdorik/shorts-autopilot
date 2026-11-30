@@ -116,3 +116,14 @@ def build_pack(session, headline: dict, terms: list[str]) -> list[dict]:
         if page and len(page["text"]) >= MIN_SOURCE_CHARS and all(page["url"] != p["url"] for p in pack):
             pack.append(page)
     return pack
+
+
+def wiki_pack(session, terms: list[str]) -> list[dict]:
+    """Sources for an evergreen "kyun / kaise" question: up to 3 Wikipedia pages (no news article needed)."""
+    pack = []
+    for term in terms[:3]:
+        page = wikipedia(session, term)
+        if (page and len(page["text"]) >= MIN_SOURCE_CHARS and not BLOCKED_TOPICS.search(page["title"])
+                and all(page["url"] != p["url"] for p in pack)):
+            pack.append(page)
+    return pack

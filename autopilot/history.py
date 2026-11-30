@@ -93,6 +93,7 @@ def record(entries: list[dict], moment: datetime, short: dict, video_id: str,
         "video_id": video_id,
         "sources": short["sources"],
         "news_url": short.get("news_url", ""),
+        "style": short.get("style", "facts"),
     })
     save(entries, path)
 

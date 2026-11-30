@@ -72,6 +72,72 @@ def create_short(session, youtube, entries: list[dict], strategy: dict | None = 
     raise RuntimeError(f"No Short passed the checks after {config.MAX_ATTEMPTS} attempts")
 
 
+def create_story_short(session, youtube, entries: list[dict], strategy: dict | None = None) -> dict:
+    """A real "kyun / kaise" answer told as a cartoon story. Same safety as every Short: facts only from the
+    sources, the plain-code checks, and the independent fact-check."""
+    import random
+
+    from . import brain, sources, trends
+    from .toon import cast as casting
+
+    strategy = strategy or {}
+    plan = strategy.get("plan", "")
+    trending = trends.popular_titles(youtube)
+    past_topics = [f"{entry['topic']} ({entry.get('title', '')})" for entry in entries]
+    feedback = ""
+    for attempt in range(1, config.MAX_ATTEMPTS + 1):
+        seed = random.SystemRandom().randrange(1, 2**31)
+        cast = casting.generate(seed, "why")
+        print(f"Attempt {attempt}: choosing the question; cast: "
+              + ", ".join(look["name"] for look in cast["looks"].values()))
+        try:
+            pick = brain.pick_question(session, trending, past_topics, feedback, plan)
+            repeat = history.repeat_problem(entries, pick["topic"]) or history.repeat_problem(entries, pick["question"])
+            if repeat:
+                feedback = f"Question rejected because {repeat}. Choose a completely different subject."
+                print(f"Rejected as a repeat: {feedback}")
+                continue
+            pack = sources.wiki_pack(session, pick["wikipedia_terms"])
+            if len(pack) < 2:
+                feedback = f"Not enough source material for: {pick['question']}. Choose another question."
+                print(f"Rejected: {feedback}")
+                continue
+            print(f"Question: {pick['question']} ({len(pack)} sources)")
+            short = brain.write_story_short(session, pack, pick["question"], cast, feedback, plan)
+            short.update(style="story", cast_seed=seed, pillar="why",
+                         episode=1 + sum(1 for entry in entries if entry.get("style") == "story"))
+            issues = quality.problems(short)
+            repeat = history.repeat_problem(entries, short["title"])
+            if repeat:
+                issues.append(f"title {repeat}")
+            if issues:
+                feedback = "; ".join(issues)
+                print(f"Rejected by quality check: {feedback}")
+                continue
+            verdict = brain.fact_check(session, short, pack)
+        except brain.BadAnswer as error:
+            feedback = f"The last answer was unusable: {error}"
+            print(f"Rejected: {feedback}")
+            continue
+        print(f"Fact-check: {'approved' if verdict['approved'] else 'not approved'}, "
+              f"{len(verdict['problems'])} problems, {len(verdict['supporting_urls'])} matching sources")
+        if verdict["approved"] and len(verdict["supporting_urls"]) >= 2:
+            short["format"] = "story"
+            short["sources"] = verdict["supporting_urls"]
+            return short
+        feedback = "; ".join(verdict["problems"]) or "Not enough sources support the script."
+        print(f"Rejected by fact-check: {feedback}")
+    raise RuntimeError(f"No story Short passed the checks after {config.MAX_ATTEMPTS} attempts")
+
+
+def render_short(short: dict, clips, video_path: Path) -> float:
+    if short.get("style") == "story":
+        from .toon import render as toon_render
+
+        return toon_render.render(short, clips, video_path)
+    return render.render(short, clips, video_path)
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="Make and upload one Short")
     parser.add_argument("--fixture", type=Path, help="render this saved script instead of calling Gemini")
@@ -106,12 +172,13 @@ def main(argv=None) -> int:
         youtube_api.check_channel(youtube)
         from . import strategy as weekly
 
-        short = create_short(session, youtube, entries, weekly.review_if_due(session, youtube, entries, moment))
+        make = create_story_short if config.SHORT_STYLE == "story" else create_short
+        short = make(session, youtube, entries, weekly.review_if_due(session, youtube, entries, moment))
 
     stamp = moment.strftime("%Y%m%d-%H%M")
     video_path = config.OUTPUT_DIR / f"short-{stamp}.mp4"
     clips = voice.synthesize(short)
-    seconds = render.render(short, clips, video_path)
+    seconds = render_short(short, clips, video_path)
     (video_path.with_suffix(".json")).write_text(json.dumps(short, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"Rendered {video_path} ({seconds:.1f}s): {short['title']}")
 

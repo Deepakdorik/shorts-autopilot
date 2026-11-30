@@ -32,7 +32,8 @@ def _audio_from(response: dict) -> bytes:
     raise RuntimeError("Gemini returned no voice audio")
 
 
-def _gemini(text: str) -> np.ndarray:
+def _gemini(text: str, style: str = "") -> np.ndarray:
+    style = style or config.TTS_STYLE
     headers = {"x-goog-api-key": os.environ["GEMINI_API_KEY"], "Content-Type": "application/json"}
     response = errors.call_models(lambda model: requests.post(TTS_URL, headers=headers, timeout=240, json={
         "model": model,
@@ -41,7 +42,7 @@ def _gemini(text: str) -> np.ndarray:
             "content": [{
                 "type": "text",
                 "text": text,
-                "annotations": [{"type": "speech_metadata", "style": config.TTS_STYLE}],
+                "annotations": [{"type": "speech_metadata", "style": style}],
             }],
         }],
         "response_format": {"type": "audio", "sample_rate": config.TTS_SAMPLE_RATE},
@@ -79,5 +80,6 @@ def synthesize(short: dict) -> list[np.ndarray]:
     if config.TTS_PROVIDER != "gemini":
         raise ValueError(f"Unknown TTS_PROVIDER: {config.TTS_PROVIDER}")
     # One request per video keeps daily use far inside the free limit
-    narration = _gemini("\n".join(scene["voice_text"].strip() for scene in scenes))
+    style = config.STORY_TTS_STYLE if short.get("style") == "story" else config.TTS_STYLE
+    narration = _gemini("\n".join(scene["voice_text"].strip() for scene in scenes), style)
     return split_scenes(narration, [len(scene["voice_text"]) for scene in scenes])
