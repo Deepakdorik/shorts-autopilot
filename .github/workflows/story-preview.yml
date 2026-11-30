@@ -64,6 +64,9 @@ jobs:
           # Text copies (base64 chunks) of a small video, readable from GitHub's normal file pages
           ffmpeg -y -loglevel error -i "$video" -vf "scale=540:-2" -c:v libx264 -crf 28 -preset veryfast -c:a aac -b:a 96k preview/small.mp4
           base64 -w 76 preview/small.mp4 | split -l 3000 -d -a 2 - preview/b64/small.mp4.part
+          cp "${video%.mp4}-thumb.jpg" preview/thumb.jpg
+          python -c "from PIL import Image; Image.open('preview/thumb.jpg').resize((540, 960)).save('preview/thumb-small.jpg', quality=85)"
+          base64 -w 76 preview/thumb-small.jpg | split -l 3000 -d -a 2 - preview/b64/thumb.jpg.part
           ls preview/b64 > preview/b64-index.txt
           git config user.name "shorts-autopilot"
           git config user.email "shorts-autopilot@users.noreply.github.com"
