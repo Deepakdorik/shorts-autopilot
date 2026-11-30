@@ -12,7 +12,12 @@ PILLARS = {"why": {"label": "Kyun? Kaise?"}}
 # What the story writer may use; the renderer draws each of these
 ROLES = ("learner", "guide", "friend")
 SPEAKERS = (*ROLES, "narrator")
-SETTINGS = ("studio", "home", "kitchen", "street", "office", "park", "night_terrace", "market", "railway", "black")
+SETTINGS = ("studio", "home", "kitchen", "street", "office", "park", "night_terrace", "market", "railway",
+            "lift", "lab", "space", "sea", "sky", "factory", "black")
+
+# Fast, big captions: 2 words at a time in large letters, like the biggest curiosity Shorts
+CAPTION_WORDS = 2
+CAPTION_SIZE = 96
 EMOTIONS = ("happy", "smug", "angry", "shocked", "sad", "laughing", "confused", "neutral")
 ACTIONS = ("idle", "jump", "shake", "walk_in", "squash", "facepalm", "wave")
 CARD_KINDS = ("none", "tip", "steps", "number", "wrong_right", "word")

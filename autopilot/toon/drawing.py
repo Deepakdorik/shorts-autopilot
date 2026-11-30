@@ -121,7 +121,7 @@ def caption_chunks(caption: str, size: int = 4) -> list[list[str]]:
 
 
 def draw_caption(img, draw, stage, caption: str, progress: float):
-    chunks = caption_chunks(caption)
+    chunks = caption_chunks(caption, getattr(config, "CAPTION_WORDS", 4))
     weights = [sum(len(word) + 1 for word in chunk) for chunk in chunks]
     total = sum(weights) or 1
     marker, position, active = progress * total, 0, len(chunks) - 1
@@ -136,7 +136,7 @@ def draw_caption(img, draw, stage, caption: str, progress: float):
     inside = (marker - position) / max(1, weights[active])
     highlight = min(len(chunk) - 1, int(inside * len(chunk)))
     width = SAFE_RIGHT - SAFE_LEFT
-    font = fit(" ".join(chunk), width * 2 - 80, 74, heavy, 44)
+    font = fit(" ".join(chunk), width * 2 - 80, getattr(config, "CAPTION_SIZE", 74), heavy, 44)
     lines, current = [], []
     for word_index, word in enumerate(chunk):
         trial = " ".join(w for _, w in current + [(word_index, word)])

@@ -83,6 +83,121 @@ def _tree(draw, x, y, s, size=1.0):
                       (x + (dx + r) * size) * s, (y + (dy + r) * size) * s), fill=(60, 170, 90))
 
 
+# ---------- topic scenes: the place the science happens, so the picture shows the story ----------
+
+def _box(d, x0, y0, x1, y1, s, fill, radius=0):
+    if radius:
+        d.rounded_rectangle((x0 * s, y0 * s, x1 * s, y1 * s), radius * s, fill=fill)
+    else:
+        d.rectangle((x0 * s, y0 * s, x1 * s, y1 * s), fill=fill)
+
+
+def _dot(d, x, y, r, s, fill):
+    d.ellipse(((x - r) * s, (y - r) * s, (x + r) * s, (y + r) * s), fill=fill)
+
+
+def _gear(d, cx, cy, r, s, color, hole):
+    for k in range(10):
+        angle = k / 10 * math.tau
+        _dot(d, cx + math.cos(angle) * r, cy + math.sin(angle) * r, r * .24, s, color)
+    _dot(d, cx, cy, r, s, color)
+    _dot(d, cx, cy, r * .35, s, hole)
+
+
+def _scene_lift(d, floor, s):
+    """Inside a lift: steel walls, closed doors, the floor display and the button panel."""
+    _box(d, 0, 0, W, floor, s, (176, 184, 198))
+    for x in range(0, W, 130):
+        _box(d, x, 0, x + 5, floor, s, (150, 158, 174))
+    _box(d, 290, 360, 790, floor, s, (200, 208, 220))
+    _box(d, 536, 360, 544, floor, s, (96, 102, 118))
+    _box(d, 430, 230, 650, 320, s, (28, 28, 38), 14)
+    d.polygon([(540 * s, 250 * s), (575 * s, 300 * s), (505 * s, 300 * s)], fill=(255, 80, 80))
+    _box(d, 870, 540, 970, 880, s, (126, 132, 148), 16)
+    for row in range(5):
+        _dot(d, 920, 590 + row * 60, 18, s, (255, 214, 90) if row == 2 else (226, 230, 238))
+    _box(d, 0, 930, 250, 950, s, (226, 228, 236), 8)
+    d.rectangle((0, floor * s, W * s, H * s), fill=(84, 88, 100))
+
+
+def _scene_lab(d, floor, s):
+    """A science lab: shelves of bottles, a bench with glowing flasks."""
+    _box(d, 0, 0, W, floor, s, (222, 238, 250))
+    for y in (380, 560):
+        _box(d, 60, y, 1020, y + 18, s, (150, 120, 90))
+        for k, x in enumerate(range(100, 1000, 120)):
+            color = [(90, 200, 255), (255, 120, 160), (140, 230, 120), (255, 200, 80)][k % 4]
+            _box(d, x, y - 70, x + 44, y, s, color, 10)
+    _box(d, 0, 880, W, 940, s, (70, 80, 100))
+    for k, x in enumerate((160, 420, 700, 900)):
+        color = [(90, 230, 200), (255, 110, 150), (160, 140, 255), (255, 210, 70)][k]
+        _dot(d, x, 840, 44, s, color)
+        _box(d, x - 12, 760, x + 12, 812, s, (220, 236, 245))
+    d.rectangle((0, floor * s, W * s, H * s), fill=(182, 192, 206))
+
+
+def _scene_space(d, floor, s):
+    """Space: deep sky, stars, a ringed planet; the characters stand on a grey moon."""
+    _sky(d, 0, floor, (6, 8, 30), (46, 22, 90), s)
+    rng = random.Random("space")
+    for _ in range(120):
+        _dot(d, rng.uniform(0, W), rng.uniform(0, floor - 60), rng.uniform(1.5, 4), s, (255, 250, 230))
+    _dot(d, 760, 420, 120, s, (255, 170, 90))
+    d.ellipse((560 * s, 400 * s, 960 * s, 450 * s), outline=(255, 220, 160), width=10 * s)
+    _dot(d, 200, 260, 50, s, (200, 210, 230))
+    d.rectangle((0, floor * s, W * s, H * s), fill=(128, 128, 142))
+    for x, y, r in ((160, floor + 60, 40), (620, floor + 140, 60), (940, floor + 40, 30)):
+        d.ellipse(((x - r) * s, (y - r * .4) * s, (x + r) * s, (y + r * .4) * s), fill=(104, 104, 118))
+
+
+def _scene_sea(d, floor, s):
+    """The sea: sky, sun, waves and a small boat; the characters stand on sand."""
+    _sky(d, 0, floor, (110, 196, 255), (220, 244, 255), s)
+    _dot(d, 860, 240, 80, s, (255, 222, 90))
+    _box(d, 0, 620, W, floor, s, (40, 130, 200))
+    for y in range(650, floor, 60):
+        shift = (y // 60 % 2) * 70
+        for x in range(0, W, 140):
+            d.arc(((x + shift) * s, y * s, (x + 100 + shift) * s, (y + 30) * s), 200, 340,
+                  fill=(200, 236, 255), width=5 * s)
+    d.polygon([(220 * s, 640 * s), (440 * s, 640 * s), (400 * s, 690 * s), (260 * s, 690 * s)], fill=(150, 90, 50))
+    d.polygon([(330 * s, 470 * s), (330 * s, 630 * s), (420 * s, 630 * s)], fill=(250, 250, 250))
+    d.rectangle((0, floor * s, W * s, H * s), fill=(236, 212, 160))
+
+
+def _scene_sky(d, floor, s):
+    """Open nature: blue sky, clouds, birds and green hills."""
+    _sky(d, 0, floor, (100, 180, 255), (210, 240, 255), s)
+    for cx, cy in ((220, 300), (720, 220), (900, 420)):
+        for dx, r in ((-60, 50), (0, 70), (60, 50)):
+            _dot(d, cx + dx, cy, r, s, (255, 255, 255))
+    for x, y in ((420, 360), (470, 330), (520, 370)):
+        d.arc(((x - 20) * s, y * s, (x + 20) * s, (y + 20) * s), 200, 340, fill=(40, 40, 60), width=4 * s)
+    for cx, r, color in ((200, 360, (110, 190, 110)), (760, 420, (90, 170, 100))):
+        d.ellipse(((cx - r) * s, (floor - r * .5) * s, (cx + r) * s, (floor + r * .5) * s), fill=color)
+    d.rectangle((0, floor * s, W * s, H * s), fill=(110, 200, 100))
+
+
+def _scene_factory(d, floor, s):
+    """A factory: big gears, pipes and a conveyor belt."""
+    _box(d, 0, 0, W, floor, s, (84, 92, 108))
+    for y in (200, 260):
+        _box(d, 0, y, W, y + 26, s, (190, 120, 60))
+    _gear(d, 230, 520, 110, s, (150, 156, 170), (84, 92, 108))
+    _gear(d, 400, 400, 70, s, (200, 170, 80), (84, 92, 108))
+    _gear(d, 860, 560, 90, s, (150, 156, 170), (84, 92, 108))
+    _box(d, 60, 860, 1020, 900, s, (40, 40, 48), 20)
+    for x in range(100, 1000, 110):
+        _dot(d, x, 880, 14, s, (120, 126, 140))
+    for x in (300, 600):
+        _box(d, x, 790, x + 90, 860, s, (220, 170, 90), 8)
+    d.rectangle((0, floor * s, W * s, H * s), fill=(62, 66, 78))
+
+
+EXTRA_SCENES = {"lift": _scene_lift, "lab": _scene_lab, "space": _scene_space, "sea": _scene_sea,
+                "sky": _scene_sky, "factory": _scene_factory}
+
+
 def _studio(d, theme, floor, s):
     """A bright show-set backdrop in this episode's colours."""
     top_color, bottom_color = theme["sky"]
@@ -107,7 +222,9 @@ def background(setting: str, theme_name: str = "electric") -> Image.Image:
     img = Image.new("RGB", (W * s, H * s), (255, 255, 255))
     d = ImageDraw.Draw(img)
     floor = BASE_GROUND + 20
-    if setting == "studio":
+    if setting in EXTRA_SCENES:
+        EXTRA_SCENES[setting](d, floor, s)
+    elif setting == "studio":
         _studio(d, next(t for t in casting.THEMES if t["name"] == theme_name), floor, s)
     elif setting in ("home", "kitchen", "office"):
         wall = {"home": (255, 226, 180), "kitchen": (200, 236, 226), "office": (214, 226, 246)}[setting]
