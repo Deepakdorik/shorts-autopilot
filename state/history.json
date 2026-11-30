@@ -151,5 +151,19 @@
       "comments": 0,
       "checked": "2026-11-30T19:54+05:30"
     }
+  },
+  {
+    "date": "2026-11-30",
+    "slot": "evening",
+    "topic": "Glass is transparent because its electrons have no available energy levels in the range of visible light, preventing absorption.",
+    "format": "story",
+    "title": "Kya sabhi glass sach mein transparent hote hain?",
+    "video_id": "7qncGnfTYLU",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Glass",
+      "https://en.wikipedia.org/wiki/Transparency_and_translucency"
+    ],
+    "news_url": "",
+    "style": "story"
   }
 ]
