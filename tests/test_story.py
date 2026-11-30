@@ -85,6 +85,28 @@ class StoryVideo(unittest.TestCase):
                 corners.add(toon_render.background(setting).getpixel((540, 400))[:3])
         self.assertGreater(len(corners), 10)  # each place really looks different
 
+    def test_custom_thumbnail(self):
+        from PIL import Image
+
+        from autopilot.toon import story_thumb
+
+        with tempfile.TemporaryDirectory() as folder:
+            path = story_thumb.make(story(), Path(folder) / "thumb.jpg")
+            self.assertLess(path.stat().st_size, 2_000_000)
+            with Image.open(path) as image:
+                self.assertEqual(image.size, (config.WIDTH, config.HEIGHT))
+        self.assertEqual(story_thumb.hook_text(STORY), "COOKER KYUN CHILLATA?")
+        bad = story()
+        bad["thumbnail_text"] = "SHOCKING SECRET REVEALED NOW"
+        self.assertIn("thumbnail_text", " ".join(quality.problems(bad)))
+
+    def test_fact_check_sees_the_thumbnail_words(self):
+        prompts = []
+        with mock.patch.object(brain, "ask", side_effect=lambda s, prompt, schema: prompts.append(prompt) or
+                               {"approved": True, "problems": [], "supporting_urls": []}):
+            brain.fact_check(None, STORY, PACK)
+        self.assertIn("COOKER KYUN CHILLATA?", prompts[0])
+
     def test_channel_name_and_series_chip(self):
         stage = toon_render.Stage(story())
         self.assertEqual(stage.series_name, "Sach Mein Science")
@@ -103,7 +125,8 @@ class StoryVideo(unittest.TestCase):
 
 class StoryFlow(unittest.TestCase):
     def patches(self, pack):
-        core = {key: STORY[key] for key in ("topic", "title", "description", "tags", "hashtags", "cast", "scenes")}
+        core = {key: STORY[key] for key in ("topic", "title", "thumbnail_text", "description", "tags", "hashtags",
+                                            "cast", "scenes")}
         question = {"question": "Pressure cooker seeti kyun maarta hai?", "topic": STORY["topic"],
                     "wikipedia_terms": ["Pressure cooking", "Boiling point", "Steam"]}
         verdict = {"approved": True, "problems": [], "supporting_urls": [page["url"] for page in PACK]}
