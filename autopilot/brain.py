@@ -271,10 +271,11 @@ def _story_schema():
     }
     return {
         "type": "object",
-        "required": ["topic", "title", "description", "tags", "hashtags", "cast", "scenes"],
+        "required": ["topic", "title", "thumbnail_text", "description", "tags", "hashtags", "cast", "scenes"],
         "properties": {
             "topic": {"type": "string"},
             "title": {"type": "string"},
+            "thumbnail_text": {"type": "string"},
             "description": {"type": "string"},
             "tags": {"type": "array", "items": {"type": "string"}},
             "hashtags": {"type": "array", "items": {"type": "string"}},
@@ -381,6 +382,10 @@ Rules:
 - title: 35 to 58 characters in Roman Hinglish, the question itself or a curious sentence, for example
   "Pressure cooker seeti kyun maarta hai?". Simple everyday words; never stuff numbers or units. No ALL
   CAPS words, no emoji, no hashtags, no "shocking", "100%" or "you won't believe". It must be fully answered.
+- thumbnail_text: 2 to 4 words (at most 22 characters) in Roman Hinglish, shown huge on the thumbnail next to a
+  shocked character. A curiosity hook that is TRUE to the video and answered by it, for example
+  "COOKER KYUN CHILLATA?", "LIFT GIREGI?", "ANDHERE MEIN KAISE?". No "shocking", "100%", emoji or claims the
+  video does not prove.
 - description: 2 short lines in Roman Hinglish that make people want to watch till the end, then one easy
   question for the comments. No links.
 - tags: 6 to 10 search phrases people type, mixing English and Hinglish.
@@ -401,7 +406,9 @@ def _url_key(url: str) -> str:
 
 def fact_check(session, short: dict, pack: list[dict]) -> dict:
     claims = json.dumps({
-        "title": short["title"],
+        # The checker sees the thumbnail words too, so the thumbnail can never promise more than the video
+        "title": short["title"] + (f' (thumbnail says: "{short["thumbnail_text"]}")'
+                                   if short.get("thumbnail_text") else ""),
         "captions": [scene["caption"] for scene in short["scenes"]],
         # Fact Shorts show charts; story Shorts show cards. The checker sees whatever is on screen.
         "visuals": [scene.get("visual") or scene.get("card") for scene in short["scenes"]],

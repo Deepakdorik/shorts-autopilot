@@ -21,6 +21,18 @@ TOKEN_FILE = config.ROOT / "secrets" / "token.json"
 RETRY_STATUSES = {500, 502, 503, 504}
 
 
+def set_thumbnail(youtube, video_id: str, image_path: Path) -> bool:
+    """Sets the custom thumbnail. Never fails the run: the video is already up."""
+    try:
+        youtube.thumbnails().set(videoId=video_id,
+                                 media_body=MediaFileUpload(str(image_path), mimetype="image/jpeg")).execute()
+        print("Custom thumbnail set")
+        return True
+    except Exception as error:  # noqa: BLE001
+        print(f"Custom thumbnail not set: {error}")
+        return False
+
+
 def service():
     raw = os.getenv("YOUTUBE_TOKEN_JSON")
     if not raw and TOKEN_FILE.exists():

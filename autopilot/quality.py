@@ -42,8 +42,11 @@ def story_problems(short: dict) -> list[str]:
             issues.append(f"scene {number}: at most 22 words per scene; split it and add a reaction in between")
     if not 2 <= len(set(cast)) <= 3 or not {"learner", "guide"} <= set(cast):
         issues.append("cast must be learner and guide, and optionally friend")
+    thumb = short.get("thumbnail_text", "").strip()
+    if not thumb or len(thumb.split()) > 4 or len(thumb) > 24 or CLICKBAIT.search(thumb) or "#" in thumb:
+        issues.append("thumbnail_text must be 2 to 4 honest words, at most 22 characters, no clickbait words")
     cards = [scene.get("card", {}) for scene in scenes]
-    on_screen = [short.get("topic", ""), title, short.get("description", "")] + [s["caption"] for s in scenes]
+    on_screen = [short.get("topic", ""), title, thumb, short.get("description", "")] + [s["caption"] for s in scenes]
     on_screen += [" ".join([card.get("heading", ""), *card.get("lines", [])]) for card in cards]
     blocked = BLOCKED_TOPICS.search(" ".join(on_screen))
     if blocked:
