@@ -1,0 +1,119 @@
+"""Cartoon story Shorts: checks, rendering and the safe flow, with fake services (nothing is uploaded)."""
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+from autopilot import brain, config, quality, run, sources, trends, youtube
+from autopilot.toon import render as toon_render
+
+STORY_PATH = config.ROOT / "fixtures" / "story-sample.json"
+STORY = json.loads(STORY_PATH.read_text(encoding="utf-8"))
+PACK = [{"title": "Pressure cooking", "url": "https://en.wikipedia.org/wiki/Pressure_cooking", "text": "x" * 500},
+        {"title": "Boiling point", "url": "https://en.wikipedia.org/wiki/Boiling_point", "text": "y" * 500}]
+
+
+def story() -> dict:
+    return json.loads(json.dumps(STORY))
+
+
+class StoryChecks(unittest.TestCase):
+    def test_sample_passes(self):
+        self.assertEqual(quality.problems(STORY), [])
+
+    def test_daily_runs_stay_on_facts_until_approved(self):
+        self.assertEqual(config.SHORT_STYLE, "facts")
+
+    def test_bad_stories_are_rejected(self):
+        bad = story()
+        bad["scenes"][1]["caption"] = "Ye dawai hai"
+        self.assertTrue(any("blocked" in issue for issue in quality.problems(bad)))
+        bad = story()
+        for scene in bad["scenes"][1:-1]:
+            scene["card"] = {"kind": "tip", "heading": "Tip", "lines": ["Ek line"]}
+        self.assertIn("use at most 2 cards", " ".join(quality.problems(bad)))
+        bad = story()
+        bad["scenes"][0]["speaker"] = "learner"
+        self.assertIn("a black scene is the narrator only", " ".join(quality.problems(bad)))
+        bad = story()
+        bad["cast"] = ["learner", "friend"]
+        self.assertIn("cast must be learner and guide", " ".join(quality.problems(bad)))
+
+    def test_fact_check_sees_the_cards(self):
+        prompts = []
+
+        def fake_ask(session, prompt, schema):
+            prompts.append(prompt)
+            return {"approved": True, "problems": [], "supporting_urls": [page["url"] for page in PACK]}
+
+        with mock.patch.object(brain, "ask", side_effect=fake_ask):
+            verdict = brain.fact_check(None, STORY, PACK)
+        self.assertIn("Seeti ka raaz", prompts[0])
+        self.assertEqual(len(verdict["supporting_urls"]), 2)
+
+
+class StoryVideo(unittest.TestCase):
+    def test_every_scene_draws(self):
+        stage = toon_render.Stage(story())
+        scenes = story()["scenes"]
+        for index, scene in enumerate(scenes):
+            image = toon_render.draw_scene(stage, scene, .6, 2.0, .5, 1.0 + index, 30.0, index == 0,
+                                           scenes[index - 1] if index else None, index == len(scenes) - 1)
+            self.assertEqual(image.size, (config.WIDTH, config.HEIGHT))
+
+    def test_channel_name_and_series_chip(self):
+        stage = toon_render.Stage(story())
+        self.assertEqual(stage.series_name, "Sach Mein Science")
+        self.assertTrue(stage.series_label.startswith("KYUN? KAISE?"))
+
+    def test_fixture_uses_the_story_renderer_and_is_never_uploaded(self):
+        with tempfile.TemporaryDirectory() as folder, \
+                mock.patch.object(config, "OUTPUT_DIR", Path(folder)), \
+                mock.patch.object(config, "TTS_PROVIDER", "dry"), \
+                mock.patch.object(toon_render, "render", return_value=40.0) as story_render, \
+                mock.patch.object(run.render, "render", side_effect=AssertionError("used the fact renderer")), \
+                mock.patch.object(youtube, "upload", side_effect=AssertionError("fixture reached upload")):
+            self.assertEqual(run.main(["--fixture", str(STORY_PATH)]), 0)
+        story_render.assert_called_once()
+
+
+class StoryFlow(unittest.TestCase):
+    def patches(self, pack):
+        core = {key: STORY[key] for key in ("topic", "title", "description", "tags", "hashtags", "cast", "scenes")}
+        question = {"question": "Pressure cooker seeti kyun maarta hai?", "topic": STORY["topic"],
+                    "wikipedia_terms": ["Pressure cooking", "Boiling point", "Steam"]}
+        verdict = {"approved": True, "problems": [], "supporting_urls": [page["url"] for page in PACK]}
+        return [mock.patch.object(trends, "popular_titles", return_value=[]),
+                mock.patch.object(brain, "pick_question", return_value=question),
+                mock.patch.object(sources, "wiki_pack", return_value=pack),
+                mock.patch.object(brain, "write_story_short", return_value=json.loads(json.dumps(core))),
+                mock.patch.object(brain, "fact_check", return_value=verdict)]
+
+    def test_story_passes_checks_and_fact_check(self):
+        patches = self.patches(PACK)
+        for patch in patches:
+            patch.start()
+        try:
+            short = run.create_story_short(None, None, [], {})
+        finally:
+            for patch in patches:
+                patch.stop()
+        self.assertEqual((short["style"], short["pillar"], short["episode"]), ("story", "why", 1))
+        self.assertEqual(len(short["sources"]), 2)
+        self.assertIn("cast_seed", short)
+
+    def test_too_few_sources_is_never_written(self):
+        patches = self.patches(PACK[:1])
+        mocks = [patch.start() for patch in patches]
+        try:
+            with self.assertRaises(RuntimeError):
+                run.create_story_short(None, None, [], {})
+            self.assertFalse(mocks[3].called)  # the script is never written without 2 sources
+        finally:
+            for patch in patches:
+                patch.stop()
+
+
+if __name__ == "__main__":
+    unittest.main()
