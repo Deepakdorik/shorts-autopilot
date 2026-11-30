@@ -27,8 +27,8 @@ BASE_HASHTAGS = ("#Shorts", "#ScienceInHindi", "#SachMeinScience")
 REPEAT_SIMILARITY = 0.6
 
 # Weekly review: every 7 days, read view counts and set the next week's strategy
-STRATEGY_DAYS = 7
-MIN_REVIEW_AGE_HOURS = 48  # judge a Short only after it has had 2 days to be shown
+STRATEGY_DAYS = 1  # reviewed every day, so each new Short learns from yesterday
+MIN_REVIEW_AGE_HOURS = 20  # judge a Short once it has had most of a day to be shown
 MIN_REVIEW_VIDEOS = 3
 
 # Free Gemini models, tried in this order if one is busy or hits its free limit

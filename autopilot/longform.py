@@ -120,6 +120,9 @@ def _pick(session, news: list[dict], past: list[str], feedback: str) -> dict:
     news_block = "\n".join(f"{i}. {item['title']}: {item['summary'][:180]}" for i, item in enumerate(news))
     past_block = "\n".join(f"- {topic}" for topic in past[-300:]) or "(none yet)"
     return brain.ask(session, f"""Pick the science story for today's 3 to 4 minute YouTube video (a normal video, not a Short).
+Choose the story that an ordinary Indian aged 16 to 30 would most want to know about and share: our body,
+daily life, phones and tech, space, animals, food, weather or India. Skip narrow lab results that only experts
+would care about, even if they are new.
 Choose the story with the most depth: one that can be explained step by step in 4 to 6 parts, with a clear "why" and "how".
 
 <science_news>

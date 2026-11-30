@@ -203,6 +203,10 @@ Already covered. Never repeat any of these, not even from a new angle or with a 
 
 {f'A previous attempt was rejected. Avoid this problem: {feedback}' if feedback else ''}
 
+Choose the story that an ordinary Indian aged 16 to 30 would most want to know about and share: our body,
+daily life, phones and tech, space, animals, food, weather or India. Skip narrow lab results that only experts
+would care about, even if they are new.
+
 Return headline_index (the number of the chosen story), a short specific topic, and 2 English Wikipedia search terms
 for the core science concept.""", PICK_SCHEMA)
 
@@ -227,11 +231,13 @@ Rules:
   timeline and flow need 3 to 4 items with short labels (amount 0). orbit needs 3 to 5 labels (amount 0).
   verdict needs value "TRUE" or "FALSE". particles is for mood scenes. Leave unused fields empty.
 - visual.headline: at most 5 words, in Roman script. Item labels: at most 3 words.
-- title: 35 to 60 characters in Roman Hinglish, so it is not cut off on phones. Put the most surprising concrete
-  detail (a number, a size, a bold true claim) in the first 4 words, and the main search keyword early
-  (for example "Black hole", "Moon", "Bijli"). A curiosity question or a surprising true statement works best.
-  It must be honest: the video has to fully deliver what the title promises. No ALL CAPS words, no emoji,
-  no hashtags in the title, and no words like "shocking", "100%" or "you won't believe".
+- title: 35 to 58 characters in Roman Hinglish that reads like a natural question or surprising sentence an
+  ordinary Indian teenager would tap, for example "Magnet aag ko door kyun dhakelta hai?" or "Ye chhipkali apni
+  poonch kyun chhod deti hai?". Use simple everyday words and the main keyword early. Never stuff numbers, units or
+  scientific terms into the title (no "72.8 mN/m", no "400 percent"); a number is fine only if a normal person
+  instantly feels it ("100 saal", "2 meter"). It must be honest: the video has to fully deliver what the title
+  promises. No ALL CAPS words, no emoji, no hashtags in the title, and no words like "shocking", "100%" or
+  "you won't believe".
 - description: 2 short lines in Roman Hinglish that add a reason to watch till the end. Do not put links in it.
 - tags: 6 to 10 search phrases people would type, mixing English and Hinglish (for example "black hole facts", "black hole kya hai").
 - hashtags: 2 or 3 specific hashtags about this exact topic, CamelCase, no spaces (for example "#BlackHole", "#SpaceFacts").
