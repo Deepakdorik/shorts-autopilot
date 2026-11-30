@@ -27,12 +27,19 @@ def story_problems(short: dict) -> list[str]:
     scenes = short.get("scenes", [])
     title = short.get("title", "").strip()
     cast = short.get("cast", [])
-    if not 6 <= len(scenes) <= 10:
-        issues.append(f"needs 6 to 9 scenes, got {len(scenes)}")
+    if not 7 <= len(scenes) <= 11:
+        issues.append(f"needs 7 to 10 short scenes, got {len(scenes)}")
     if not 20 <= len(title) <= 70:
         issues.append(f"title must be 35 to 58 characters, got {len(title)}")
     if "#" in title or CLICKBAIT.search(title):
         issues.append("title reads as clickbait or contains a hashtag")
+    if scenes and (scenes[-1]["setting"] != "black" or scenes[-1]["speaker"] != "narrator"
+                   or len(scenes[-1]["caption"].split()) > 16):
+        issues.append("the last scene must be a black narrator scene: the answer in one punchy line of at most "
+                      "14 words")
+    for number, scene in enumerate(scenes, 1):
+        if len(scene["voice_text"].split()) > 24:
+            issues.append(f"scene {number}: at most 22 words per scene; split it and add a reaction in between")
     if not 2 <= len(set(cast)) <= 3 or not {"learner", "guide"} <= set(cast):
         issues.append("cast must be learner and guide, and optionally friend")
     cards = [scene.get("card", {}) for scene in scenes]

@@ -355,19 +355,25 @@ How the story works (this is what makes curiosity Shorts go viral):
   that looks wrong (for example "Mummy, cooker itna chillata kyun hai?"). It may be a "black" scene.
 - Every fact, number and claim must come from the sources. The story situation may be imagined, but it must not
   change any fact; never invent dates, names of real people, studies or numbers.
-- The last scene lands the answer in one crisp line that makes people want to replay or share it. Do not ask for
-  likes or subscribers.
+- Keep it FAST: every line is short (at most 20 words) and the scene changes often. Split a long explanation into
+  two scenes with a quick reaction ("Kya?!", "Matlab...?") in between.
+- The LAST scene is always a "black" narrator scene with the answer in one punchy line of at most 14 words that
+  makes people want to replay or share it (for example "Lift girti nahi... kyunki usse girna aata hi nahi.").
+  Do not ask for likes or subscribers.
 
 Rules:
 - topic: one English sentence naming the real answer.
 - cast: always learner and guide; friend is optional.
-- 6 to 9 scenes. speaker: learner, guide, friend (only if in the cast) or narrator; a "black" scene always uses the
-  narrator. Never start a line with the speaker's name and a colon.
+- 7 to 10 scenes. speaker: learner, guide, friend (only if in the cast) or narrator; a "black" scene always uses
+  the narrator. Never start a line with the speaker's name and a colon.
 - voice_text: spoken Hinglish in Devanagari script, 95 to 130 words across all scenes. One storyteller voices
   everyone, so each line must make clear who is talking. caption: the same words in Roman-script Hinglish.
 - emotion: one of {emotions}. action: one of {actions}. Big reactions on the turning points.
-- setting: one of {settings}. One or two places in total (plus at most 2 "black" scenes: a plain black screen
-  with only the narrator's line in big white text).
+- setting: one of {settings}. Pick the place that SHOWS the topic: "lift" for elevators, "lab" for experiments
+  and chemistry, "space" for planets, stars and the moon, "sea" for oceans, ships and water, "sky" for weather,
+  birds and nature, "factory" for machines and how things are made, "kitchen" for food and cooking, "railway"
+  for trains; otherwise home, street, market, park or office. One or two places in total (plus at most 2
+  "black" scenes: a plain black screen with only the narrator's line in big white text).
 - card: at most 2 cards in the whole story, only where a number or a before/after really helps; scene 1 and
   "black" scenes use kind "none". Card text in Roman script: headings at most 5 words, lines at most 8 words.
   "number": 1 line with a short number (at most 12 characters) and optionally 1 explaining line. "tip": 1 or 2
