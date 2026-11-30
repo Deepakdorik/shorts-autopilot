@@ -54,15 +54,36 @@ def check_channel(youtube) -> None:
         raise RuntimeError(f"Wrong YouTube channel: expected {config.CHANNEL_HANDLE}, signed in to {found}")
 
 
+# Popular question hashtags, added only when the title really asks that kind of question (unrelated hashtags
+# count as misleading metadata under YouTube's spam policy)
+QUESTION_TAGS = (
+    (r"\b(kyun|kyon|why)\b", ("#Why", "#Kyun")),
+    (r"\b(kaise|how)\b", ("#How", "#Kaise")),
+    (r"\b(kahan|kaha|where)\b", ("#Where",)),
+    (r"\b(possible|sambhav)\b", ("#Possible",)),
+)
+MONEY_TAGS = (r"\b(rupees?|rs\.?|paisa|paise|salary|money)\b", ("#Rupees", "#Paisa"))
+
+
+def curiosity_tags(short: dict) -> list[str]:
+    title = short.get("title", "")
+    found = []
+    for pattern, tags in (*QUESTION_TAGS, MONEY_TAGS):
+        if re.search(pattern, title, re.IGNORECASE):
+            found.extend(tags)
+    return found
+
+
 def hashtags(short: dict) -> list[str]:
-    """Topic hashtags first (YouTube shows the first 3 above the title), then the channel's own."""
+    """Topic hashtags first (YouTube shows the first 3 above the title), then matching question tags,
+    then the channel's own. At most 10 in all (YouTube ignores every hashtag past 15)."""
     found, seen = [], set()
-    for raw in [*short.get("hashtags", [])[:3], *config.BASE_HASHTAGS]:
+    for raw in [*short.get("hashtags", [])[:3], *curiosity_tags(short), *config.BASE_HASHTAGS]:
         tag = "#" + re.sub(r"[^0-9A-Za-z]", "", raw)
         if len(tag) > 2 and tag.lower() not in seen:
             seen.add(tag.lower())
             found.append(tag)
-    return found
+    return found[:10]
 
 
 def build_body(short: dict) -> dict:

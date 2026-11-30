@@ -3,7 +3,7 @@ import json
 import os
 from urllib.parse import unquote
 
-from . import config, errors
+from . import config, errors, trends
 
 API_URL = "https://generativelanguage.googleapis.com/v1beta/interactions"
 FALLBACK_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
@@ -312,7 +312,8 @@ batter rises overnight. Engineering, physics, nature, animals, the human body (h
 advice), inventions and true history all work. Pick our own angle: never reuse a question another channel is
 known for.
 {_strategy_block(plan)}
-Popular on YouTube in India right now. Use these only to sense what people are curious about; never copy a title:
+Most-viewed videos in India right now, with their views. Notice what people are curious about today and which
+question styles get the most views; never copy a title word for word:
 <trending_titles>
 {trend_block}
 </trending_titles>
@@ -342,6 +343,11 @@ Use only facts found in these sources:
 {_pack_text(pack)}
 
 {_strategy_block(plan)}
+Tags today's popular videos use. In your tags, reuse the ones that truly match this video (never unrelated ones):
+<popular_tags>
+{", ".join(trends.popular_tags()[:40]) or "(none)"}
+</popular_tags>
+
 Today's characters (original, drawn fresh for this episode). Use their names and get Hindi grammar right for
 each one's gender:
 {casting.describe(cast)}
@@ -356,6 +362,8 @@ How the story works (this is what makes curiosity Shorts go viral):
   that looks wrong (for example "Mummy, cooker itna chillata kyun hai?"). It may be a "black" scene.
 - Every fact, number and claim must come from the sources. The story situation may be imagined, but it must not
   change any fact; never invent dates, names of real people, studies or numbers.
+- HALFWAY through, add a re-hook that stops people leaving: the obvious answer turns out wrong, or a line like
+  "Par asli raaz toh abhi baaki hai...". The final black scene pays it off.
 - Keep it FAST: every line is short (at most 20 words) and the scene changes often. Split a long explanation into
   two scenes with a quick reaction ("Kya?!", "Matlab...?") in between.
 - The LAST scene is always a "black" narrator scene with the answer in one punchy line of at most 14 words that
@@ -379,8 +387,10 @@ Rules:
   "black" scenes use kind "none". Card text in Roman script: headings at most 5 words, lines at most 8 words.
   "number": 1 line with a short number (at most 12 characters) and optionally 1 explaining line. "tip": 1 or 2
   lines. "steps": 2 or 3 steps. "wrong_right": exactly 2 lines, wrong first. "word": exactly 2 lines.
-- title: 35 to 58 characters in Roman Hinglish, the question itself or a curious sentence, for example
-  "Pressure cooker seeti kyun maarta hai?". Simple everyday words; never stuff numbers or units. No ALL
+- title: 35 to 58 characters in Roman Hinglish, the question itself or a curious sentence, using the patterns
+  that get the most views on curiosity Shorts: "Ye ... kyun hota hai?", "... kaise kaam karta hai?", "Kya ho agar
+  ...?", "Asli wajah jaankar hairaan ho jaoge", for example "Pressure cooker seeti kyun maarta hai?". Simple
+  everyday words; never stuff numbers or units. No ALL
   CAPS words, no emoji, no hashtags, no "shocking", "100%" or "you won't believe". It must be fully answered.
 - thumbnail_text: 2 to 4 words (at most 22 characters) in Roman Hinglish, shown huge on the thumbnail next to a
   shocked character. A curiosity hook that is TRUE to the video and answered by it, for example
