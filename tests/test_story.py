@@ -40,6 +40,14 @@ class StoryChecks(unittest.TestCase):
         bad["cast"] = ["learner", "friend"]
         self.assertIn("cast must be learner and guide", " ".join(quality.problems(bad)))
 
+    def test_soft_endings_and_long_lines_are_rejected(self):
+        bad = story()
+        bad["scenes"][-1]["setting"] = "kitchen"
+        self.assertIn("the last scene must be a black narrator scene", " ".join(quality.problems(bad)))
+        bad = story()
+        bad["scenes"][2]["voice_text"] = " ".join(["शब्द"] * 30)
+        self.assertIn("at most 22 words per scene", " ".join(quality.problems(bad)))
+
     def test_fact_check_sees_the_cards(self):
         prompts = []
 
@@ -61,6 +69,21 @@ class StoryVideo(unittest.TestCase):
             image = toon_render.draw_scene(stage, scene, .6, 2.0, .5, 1.0 + index, 30.0, index == 0,
                                            scenes[index - 1] if index else None, index == len(scenes) - 1)
             self.assertEqual(image.size, (config.WIDTH, config.HEIGHT))
+
+    def test_every_topic_scene_draws(self):
+        from autopilot.toon import config as toon
+
+        stage = toon_render.Stage(story())
+        corners = set()
+        for setting in toon.SETTINGS:
+            scene = {**story()["scenes"][2], "setting": setting}
+            if setting == "black":
+                scene["speaker"] = "narrator"
+            image = toon_render.draw_scene(stage, scene, .6, 2.0, .4, 2.0, 30.0, False)
+            self.assertEqual(image.size, (config.WIDTH, config.HEIGHT), setting)
+            if setting != "black":
+                corners.add(toon_render.background(setting).getpixel((540, 400))[:3])
+        self.assertGreater(len(corners), 10)  # each place really looks different
 
     def test_channel_name_and_series_chip(self):
         stage = toon_render.Stage(story())
