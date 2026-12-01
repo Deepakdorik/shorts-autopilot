@@ -14,7 +14,7 @@
       "views": 35,
       "likes": 2,
       "comments": 0,
-      "checked": "2026-12-01T09:47+05:30"
+      "checked": "2026-12-02T03:29+05:30"
     }
   },
   {
@@ -34,7 +34,7 @@
       "views": 20,
       "likes": 1,
       "comments": 0,
-      "checked": "2026-12-01T09:47+05:30"
+      "checked": "2026-12-02T03:29+05:30"
     }
   },
   {
@@ -54,7 +54,7 @@
       "views": 72,
       "likes": 3,
       "comments": 0,
-      "checked": "2026-12-01T09:47+05:30"
+      "checked": "2026-12-02T03:29+05:30"
     }
   },
   {
@@ -73,7 +73,7 @@
       "views": 25,
       "likes": 0,
       "comments": 0,
-      "checked": "2026-12-01T09:47+05:30"
+      "checked": "2026-12-02T03:29+05:30"
     }
   },
   {
@@ -89,10 +89,10 @@
     ],
     "news_url": "https://www.sciencedaily.com/releases/2026/11/261126063316.htm",
     "stats": {
-      "views": 21,
+      "views": 22,
       "likes": 0,
       "comments": 0,
-      "checked": "2026-12-01T09:47+05:30"
+      "checked": "2026-12-02T03:29+05:30"
     }
   },
   {
@@ -111,7 +111,7 @@
       "views": 22,
       "likes": 0,
       "comments": 0,
-      "checked": "2026-12-01T09:47+05:30"
+      "checked": "2026-12-02T03:29+05:30"
     }
   },
   {
@@ -127,10 +127,10 @@
     ],
     "news_url": "https://www.sciencenews.org/article/legless-geckos-evolved-like-snakes",
     "stats": {
-      "views": 29,
+      "views": 30,
       "likes": 1,
       "comments": 0,
-      "checked": "2026-12-01T09:47+05:30"
+      "checked": "2026-12-02T03:29+05:30"
     }
   },
   {
@@ -146,10 +146,10 @@
     ],
     "news_url": "https://www.livescience.com/physics-mathematics/why-does-holding-a-magnet-near-a-candle-make-the-flame-move",
     "stats": {
-      "views": 125,
+      "views": 156,
       "likes": 1,
       "comments": 0,
-      "checked": "2026-12-01T09:47+05:30"
+      "checked": "2026-12-02T03:29+05:30"
     }
   },
   {
@@ -166,10 +166,24 @@
     "news_url": "",
     "style": "story",
     "stats": {
-      "views": 56,
+      "views": 62,
       "likes": 1,
       "comments": 0,
-      "checked": "2026-12-01T09:47+05:30"
+      "checked": "2026-12-02T03:29+05:30"
     }
+  },
+  {
+    "date": "2026-12-02",
+    "slot": "morning",
+    "topic": "The Leidenfrost effect creates an insulating vapor layer that keeps water droplets floating on a hot pan.",
+    "format": "story",
+    "title": "Garam tawa par paani kyun tairta hai?",
+    "video_id": "fNTK3XVQZbY",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Leidenfrost_effect",
+      "https://en.wikipedia.org/wiki/Thermal_insulation"
+    ],
+    "news_url": "",
+    "style": "story"
   }
 ]
