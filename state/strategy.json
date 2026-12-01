@@ -1,16 +1,18 @@
 {
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "diagnosis": [
-    "Myth buster and size shock formats got the highest average views, with the top video hitting 102 views.",
-    "Titles using clear Hindi-English mixing and direct curiosity about physical phenomena performed better than abstract or technical phrasing.",
-    "Formats like what_if, discovery, and true_or_false had lower initial views, but there is still limited data overall to form a permanent rule."
+    "myth_buster (avg 80 views) and size_shock (72 views) outperformed all other formats by a wide margin.",
+    "Top performing videos used clear, counter-intuitive visual premises in Hinglish, such as magnets pushing candle flames.",
+    "Weakest videos relied on abstract concepts or technical jargon in titles, such as 72.8 mN/m surface tension or gravity messages.",
+    "With only 8 total videos published, sample sizes per format are small, so trends need further validation."
   ],
-  "plan": "For the next 7 days, we will lean into myth buster and size shock formats since they brought the highest average views. We will open hooks by directly challenging common assumptions using natural Hinglish. Title patterns should stay direct and clear without any misleading claims. For our ONE new thing to test this week, we will introduce a quick visual scale comparison in the first 3 seconds of every video to see if retention improves. We will maintain variety across all permitted formats.",
+  "plan": "Over the next 7 days, we will prioritize myth_buster and size_shock formats, focusing on surprising physical phenomena and mind-bending natural world facts. Hooks will open with immediate visual counter-intuitive facts expressed in clear Hinglish. Titles will avoid technical jargon and focus on relatable, curiosity-inducing statements. ONE new thing to test this week: open every Short with a direct 'Kya aapko lagta hai...?' curiosity question in the first 2 seconds to evaluate if asking a question boosts early retention over direct statements. We will preserve format variety across scheduled releases.",
   "favour_formats": [
     "myth_buster",
     "size_shock"
   ],
   "avoid_formats": [
-    "what_if"
+    "what_if",
+    "true_or_false"
   ]
 }
