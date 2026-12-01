@@ -54,5 +54,19 @@
       "https://en.wikipedia.org/wiki/Geological_history_of_Earth"
     ],
     "news_url": "https://www.sciencedaily.com/releases/2026/11/261128193114.htm"
+  },
+  {
+    "date": "2026-12-01",
+    "slot": "long",
+    "topic": "Composite Metal Foam Car Safety",
+    "format": "long",
+    "title": "Aise Bante Hain Asli Bullet Proof Cars Jo Bachaye Jaan",
+    "video_id": "LRTDej_G_GQ",
+    "sources": [
+      "https://www.sciencedaily.com/releases/2026/11/261130004225.htm",
+      "https://en.wikipedia.org/wiki/Metal_foam",
+      "https://en.wikipedia.org/wiki/Energy_absorber"
+    ],
+    "news_url": "https://www.sciencedaily.com/releases/2026/11/261130004225.htm"
   }
 ]
