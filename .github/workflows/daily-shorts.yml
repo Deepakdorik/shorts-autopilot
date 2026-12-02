@@ -5,6 +5,10 @@ on:
     # GitHub uses UTC. These are 9:17 AM and 7:17 PM India time.
     - cron: "47 3 * * *"
     - cron: "47 13 * * *"
+    # Backups at 2:17 PM and 9:47 PM India time, in case GitHub skips a run or the free AI limit was used up
+    # (it resets at about 1:30 PM). A slot that already has its Short does nothing.
+    - cron: "47 8 * * *"
+    - cron: "17 16 * * *"
   workflow_dispatch:
 
 concurrency:
