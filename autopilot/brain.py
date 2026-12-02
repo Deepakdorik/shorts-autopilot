@@ -336,7 +336,7 @@ def write_story_short(session, pack: list[dict], question: str, cast: dict, feed
     from .toon import config as toon
 
     settings, emotions, actions = (", ".join(v) for v in (toon.SETTINGS, toon.EMOTIONS, toon.ACTIONS))
-    return ask(session, f"""Write a 40 to 55 second cartoon story Short that answers this question with real science:
+    return ask(session, f"""Write a 30 to 40 second cartoon story Short that answers this question with real science:
 "{question}"
 
 Use only facts found in these sources:
@@ -358,8 +358,9 @@ How the story works (this is what makes curiosity Shorts go viral):
 - Tell the answer as a tiny story, not a lecture: a character runs into the mystery in a real situation (a young
   engineer, a cook, a curious kid brother, a shopkeeper), tries the obvious idea, it goes wrong,
   and then the real reason is revealed in a satisfying "aha" moment.
-- Scene 1 stops the scroll within 2 seconds: the narrator asks the question or a character does something
-  that looks wrong (for example "Mummy, cooker itna chillata kyun hai?"). It may be a "black" scene.
+- Scene 1 stops the scroll in the FIRST SECOND (half our viewers swipe away before that): never a black screen;
+  a character is already reacting to the mystery with a big reaction (action "jump", "shake" or "walk_in",
+  emotion "shocked" or "confused") and blurts the question (for example "Mummy! Cooker itna chillata kyun hai?!").
 - Every fact, number and claim must come from the sources. The story situation may be imagined, but it must not
   change any fact; never invent dates, names of real people, studies or numbers.
 - HALFWAY through, add a re-hook that stops people leaving: the obvious answer turns out wrong, or a line like
@@ -375,7 +376,7 @@ Rules:
 - cast: always learner and guide; friend is optional.
 - 7 to 10 scenes. speaker: learner, guide, friend (only if in the cast) or narrator; a "black" scene always uses
   the narrator. Never start a line with the speaker's name and a colon.
-- voice_text: spoken Hinglish in Devanagari script, 95 to 130 words across all scenes. One storyteller voices
+- voice_text: spoken Hinglish in Devanagari script, 75 to 100 words across all scenes. One storyteller voices
   everyone, so each line must make clear who is talking. caption: the same words in Roman-script Hinglish.
 - emotion: one of {emotions}. action: one of {actions}. Big reactions on the turning points.
 - setting: one of {settings}. Pick the place that SHOWS the topic: "lift" for elevators, "lab" for experiments
@@ -410,8 +411,9 @@ def revise_story_short(session, pack: list[dict], short: dict, issues: list[str]
 {chr(10).join('- ' + issue for issue in issues)}
 
 Return the full corrected story. Keep the same question, facts, characters and idea; fix every listed problem:
-7 to 10 short scenes (split long scenes, add quick reactions), 95 to 130 words of voice_text in all, at most 22
-words per scene, the LAST scene a "black" narrator scene with the answer in at most 14 words, at most 2 cards
+7 to 10 short scenes (split long scenes, add quick reactions), 75 to 100 words of voice_text in all, at most 22
+words per scene, scene 1 a character in action (never black), the LAST scene a "black" narrator scene with the
+answer in at most 14 words, at most 2 cards
 (the number card's first line at most 12 characters), thumbnail_text 2 to 4 honest words. Use only facts from
 the sources below or already in the draft.
 

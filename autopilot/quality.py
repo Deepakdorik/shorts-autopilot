@@ -52,8 +52,11 @@ def story_problems(short: dict) -> list[str]:
     if blocked:
         issues.append(f"blocked topic word: {blocked.group(0)}")
     words = sum(len(s["voice_text"].split()) for s in scenes)
-    if not 75 <= words <= 145:
-        issues.append(f"voice script should be 95 to 130 words, got {words}")
+    if not 65 <= words <= 110:
+        issues.append(f"voice script should be 75 to 100 words (a 30 to 40 second Short), got {words}")
+    if scenes and scenes[0]["setting"] == "black":
+        issues.append("scene 1 must not be black: open on a character already reacting (half the viewers swipe "
+                      "away in the first second)")
     places = {s["setting"] for s in scenes if s["setting"] != "black"}
     if len(places) > 2:
         issues.append("use at most 2 places (black scenes do not count)")
