@@ -68,5 +68,19 @@
       "https://en.wikipedia.org/wiki/Energy_absorber"
     ],
     "news_url": "https://www.sciencedaily.com/releases/2026/11/261130004225.htm"
+  },
+  {
+    "date": "2026-12-02",
+    "slot": "long",
+    "topic": "Biological computing with brain cells",
+    "format": "long",
+    "title": "Biological computing aur living brain cells se banta computer",
+    "video_id": "lAWSq_5NNZY",
+    "sources": [
+      "https://www.sciencedaily.com/releases/2026/11/261128193125.htm",
+      "https://en.wikipedia.org/wiki/Biological_computing",
+      "https://en.wikipedia.org/wiki/Organoid_intelligence"
+    ],
+    "news_url": "https://www.sciencedaily.com/releases/2026/11/261128193125.htm"
   }
 ]
