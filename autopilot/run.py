@@ -72,6 +72,16 @@ def create_short(session, youtube, entries: list[dict], strategy: dict | None = 
     raise RuntimeError(f"No Short passed the checks after {config.MAX_ATTEMPTS} attempts")
 
 
+# Problems a second pass over the same draft can fix. Blocked topics and clickbait titles are never "fixed".
+STORY_FIXABLE = ("needs 7 to 10", "title must be", "the last scene must be", "scene ", "voice script should be",
+                 "use at most", "cast must be", "the characters", "thumbnail_text must")
+STORY_REVISIONS = 2
+
+
+def story_revisable(issues: list[str]) -> bool:
+    return bool(issues) and all(issue.startswith(STORY_FIXABLE) for issue in issues)
+
+
 def create_story_short(session, youtube, entries: list[dict], strategy: dict | None = None) -> dict:
     """A real "kyun / kaise" answer told as a cartoon story. Same safety as every Short: facts only from the
     sources, the plain-code checks, and the independent fact-check."""
@@ -104,9 +114,16 @@ def create_story_short(session, youtube, entries: list[dict], strategy: dict | N
                 continue
             print(f"Question: {pick['question']} ({len(pack)} sources)")
             short = brain.write_story_short(session, pack, pick["question"], cast, feedback, plan)
-            short.update(style="story", cast_seed=seed, pillar="why",
+            extra = dict(style="story", cast_seed=seed, pillar="why",
                          episode=1 + sum(1 for entry in entries if entry.get("style") == "story"))
+            short.update(extra)
             issues = quality.problems(short)
+            for revision in range(1, STORY_REVISIONS + 1):
+                if not story_revisable(issues):
+                    break
+                print(f"Fixing the draft ({revision}): {'; '.join(issues)}")
+                short = {**brain.revise_story_short(session, pack, short, issues), **extra}
+                issues = quality.problems(short)
             repeat = history.repeat_problem(entries, short["title"])
             if repeat:
                 issues.append(f"title {repeat}")

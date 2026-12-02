@@ -403,6 +403,25 @@ Rules:
                _story_schema())
 
 
+def revise_story_short(session, pack: list[dict], short: dict, issues: list[str]) -> dict:
+    """Fixes the same draft (far cheaper than writing a new story from scratch, which uses up the free AI limit)."""
+    draft = {key: short[key] for key in _story_schema()["required"] if key in short}
+    return ask(session, f"""This cartoon story Short failed these checks:
+{chr(10).join('- ' + issue for issue in issues)}
+
+Return the full corrected story. Keep the same question, facts, characters and idea; fix every listed problem:
+7 to 10 short scenes (split long scenes, add quick reactions), 95 to 130 words of voice_text in all, at most 22
+words per scene, the LAST scene a "black" narrator scene with the answer in at most 14 words, at most 2 cards
+(the number card's first line at most 12 characters), thumbnail_text 2 to 4 honest words. Use only facts from
+the sources below or already in the draft.
+
+<draft>
+{json.dumps(draft, ensure_ascii=False)}
+</draft>
+
+{_pack_text(pack)}""", _story_schema())
+
+
 def _url_key(url: str) -> str:
     """Compare links loosely: http or https, www, a trailing slash, capitals and %-codes do not matter."""
     url = unquote(url.strip()).lower()
