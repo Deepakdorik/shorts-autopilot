@@ -13,7 +13,7 @@
   "hashtags": ["#PressureCooker", "#KitchenScience"],
   "cast": ["learner", "guide"],
   "scenes": [
-    {"speaker": "narrator", "voice_text": "हर घर में रोज़ एक चीज़ चीख़ती है। पर क्यों?", "caption": "Har ghar mein roz ek cheez cheekhti hai. Par kyun?", "emotion": "neutral", "action": "idle", "setting": "black", "card": {"kind": "none", "heading": "", "lines": []}},
+    {"speaker": "learner", "voice_text": "मम्मी! कुकर इतना चिल्लाता क्यों है?!", "caption": "Mummy! Cooker itna chillata kyun hai?!", "emotion": "shocked", "action": "jump", "setting": "kitchen", "card": {"kind": "none", "heading": "", "lines": []}},
     {"speaker": "learner", "voice_text": "अरे! कुकर फिर से चीख़ रहा है! ये फट तो नहीं जाएगा?", "caption": "Arre! Cooker phir se cheekh raha hai! Ye phat toh nahi jayega?", "emotion": "shocked", "action": "shake", "setting": "kitchen", "card": {"kind": "none", "heading": "", "lines": []}},
     {"speaker": "guide", "voice_text": "नहीं बेटा, ये चीख़ना ही तो सेफ्टी है। अंदर भाप क़ैद है।", "caption": "Nahi beta, ye cheekhna hi toh safety hai. Andar bhaap qaid hai.", "emotion": "smug", "action": "wave", "setting": "kitchen", "card": {"kind": "none", "heading": "", "lines": []}},
     {"speaker": "learner", "voice_text": "भाप क़ैद है? तो उससे खाना जल्दी कैसे पकता है?", "caption": "Bhaap qaid hai? Toh usse khana jaldi kaise pakta hai?", "emotion": "confused", "action": "idle", "setting": "kitchen", "card": {"kind": "none", "heading": "", "lines": []}},
