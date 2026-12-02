@@ -149,6 +149,27 @@ class StoryFlow(unittest.TestCase):
         self.assertEqual(len(short["sources"]), 2)
         self.assertIn("cast_seed", short)
 
+    def test_a_draft_with_small_problems_is_fixed_not_rewritten(self):
+        short_draft = {key: STORY[key] for key in ("topic", "title", "thumbnail_text", "description", "tags",
+                                                   "hashtags", "cast", "scenes")}
+        short_draft = json.loads(json.dumps(short_draft))
+        short_draft["scenes"] = short_draft["scenes"][:6]  # too few scenes and a soft ending
+        patches = self.patches(PACK)
+        patches[3] = mock.patch.object(brain, "write_story_short", return_value=short_draft)
+        fixed = {key: STORY[key] for key in short_draft}
+        patches.append(mock.patch.object(brain, "revise_story_short", return_value=json.loads(json.dumps(fixed))))
+        mocks = [patch.start() for patch in patches]
+        try:
+            short = run.create_story_short(None, None, [], {})
+        finally:
+            for patch in patches:
+                patch.stop()
+        self.assertEqual(mocks[3].call_count, 1)  # written once
+        self.assertEqual(mocks[5].call_count, 1)  # then fixed once
+        self.assertEqual((short["style"], len(short["scenes"])), ("story", len(STORY["scenes"])))
+        self.assertTrue(run.story_revisable(["needs 7 to 10 short scenes, got 6"]))
+        self.assertFalse(run.story_revisable(["blocked topic word: virus"]))
+
     def test_too_few_sources_is_never_written(self):
         patches = self.patches(PACK[:1])
         mocks = [patch.start() for patch in patches]
