@@ -34,8 +34,11 @@ class StoryChecks(unittest.TestCase):
             scene["card"] = {"kind": "tip", "heading": "Tip", "lines": ["Ek line"]}
         self.assertIn("use at most 2 cards", " ".join(quality.problems(bad)))
         bad = story()
-        bad["scenes"][0]["speaker"] = "learner"
+        bad["scenes"][-1]["speaker"] = "learner"
         self.assertIn("a black scene is the narrator only", " ".join(quality.problems(bad)))
+        bad = story()
+        bad["scenes"][0] = {**bad["scenes"][-1]}
+        self.assertIn("scene 1 must not be black", " ".join(quality.problems(bad)))
         bad = story()
         bad["cast"] = ["learner", "friend"]
         self.assertIn("cast must be learner and guide", " ".join(quality.problems(bad)))
