@@ -185,5 +185,20 @@
     ],
     "news_url": "",
     "style": "story"
+  },
+  {
+    "date": "2026-12-02",
+    "slot": "evening",
+    "topic": "Ceiling fan blades are twisted like an airfoil so that the thrust remains approximately constant along the length of the blade.",
+    "format": "story",
+    "title": "Ceiling fan ke blades hamesha tede kyun hote hain?",
+    "video_id": "x9otT4iNJFE",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Fan_(machine)",
+      "https://en.wikipedia.org/wiki/NACA_airfoil",
+      "https://en.wikipedia.org/wiki/Blade_pitch"
+    ],
+    "news_url": "",
+    "style": "story"
   }
 ]
