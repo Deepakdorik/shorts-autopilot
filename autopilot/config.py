@@ -56,7 +56,8 @@ FEEDS = (
 WIDTH = 1080
 HEIGHT = 1920
 FPS = 30
-MIN_SECONDS = 25
+# A finished story that reads a little fast is still posted (it once came out at 22 s and the whole day was lost)
+MIN_SECONDS = 15
 MAX_SECONDS = 58
 
 # Rotated so that consecutive videos do not feel interchangeable
