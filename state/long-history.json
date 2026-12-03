@@ -82,5 +82,19 @@
       "https://en.wikipedia.org/wiki/Organoid_intelligence"
     ],
     "news_url": "https://www.sciencedaily.com/releases/2026/11/261128193125.htm"
+  },
+  {
+    "date": "2026-12-03",
+    "slot": "long",
+    "topic": "Growing potatoes in simulated lunar soil using vermicompost",
+    "format": "long",
+    "title": "Chandra ki mitti mein kaise ugayenge aalu",
+    "video_id": "FMRatfv1ipk",
+    "sources": [
+      "https://www.sciencedaily.com/releases/2026/12/261201005903.htm",
+      "https://en.wikipedia.org/wiki/Lunar_regolith",
+      "https://en.wikipedia.org/wiki/Vermicompost"
+    ],
+    "news_url": "https://www.sciencedaily.com/releases/2026/12/261201005903.htm"
   }
 ]
