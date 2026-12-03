@@ -1,18 +1,17 @@
 {
-  "updated": "2026-12-02",
+  "updated": "2026-12-03",
   "diagnosis": [
-    "Top performing videos ('myth_buster' with 156 views and 'size_shock' with 72 views) focused on familiar, tangible physical objects like candle flames and whales paired with an unexpected twist.",
-    "Titles written in natural, action-oriented Hinglish without dense jargon performed significantly better than titles containing niche scientific units like '72.8 mN/m tension' or '1,770m Deep'.",
-    "Abstract or overly theoretical concepts ('Gravity message sent straight through a solid wall' at 20 views) struggled to generate curiosity compared to visual, concrete phenomena.",
-    "Data sample is extremely limited with only 1 to 2 videos per format, meaning these format performance signals are early indicators rather than definitive conclusions."
+    "The top performing videos feature everyday physical phenomena and simple direct titles like magnet candle flame ko door dhakelta hai.",
+    "Myth buster and story formats achieved the highest average views compared to technical or abstract formats.",
+    "Videos with overly technical numbers or long descriptive titles underperformed significantly.",
+    "There is still a limited sample size, so trends should be tested further before making absolute conclusions."
   ],
-  "plan": "Over the next 7 days, we will focus on tangible physics and remarkable biology grounded in everyday objects and recognizable materials. Hooks will open within the first 2 seconds by presenting a vivid, visually verifiable contradiction in clear Hinglish. Titles will mirror the simple declarative structure of our top Short ('Magnet candle flame ko door dhakelta hai'), removing technical metrics and unit specifications entirely. ONE new thing to test: open half the videos with a bold declarative statement of an observable paradox instead of a question, to measure whether direct declarative statements outperform question-based hooks in viewer retention. Maintain format variety across the schedule while keeping all scientific claims precise and honest.",
+  "plan": "Over the next 7 days, we will focus on everyday physics and curious biological phenomena using simple, tangible objects. We will lean heavily into myth buster and story formats. Hooks will open within the first 2 seconds using a clear, observable paradox phrased in natural Hinglish. Titles will follow the direct declarative pattern of our top performing videos, completely removing technical units and abstract jargon. ONE new thing to test: we will use a strict two-word punchy opening phrase in every hook to measure if quicker verbal pacing improves initial viewer retention. We will maintain strict scientific accuracy, ensure absolute format variety across the week, and strictly avoid any misleading claims or requests for engagement.",
   "favour_formats": [
-    "myth_buster",
-    "size_shock"
+    "myth_buster"
   ],
   "avoid_formats": [
     "what_if",
-    "discovery"
+    "true_or_false"
   ]
 }

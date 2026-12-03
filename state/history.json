@@ -14,7 +14,7 @@
       "views": 35,
       "likes": 2,
       "comments": 0,
-      "checked": "2026-12-02T03:29+05:30"
+      "checked": "2026-12-03T08:43+05:30"
     }
   },
   {
@@ -34,7 +34,7 @@
       "views": 20,
       "likes": 1,
       "comments": 0,
-      "checked": "2026-12-02T03:29+05:30"
+      "checked": "2026-12-03T08:43+05:30"
     }
   },
   {
@@ -54,7 +54,7 @@
       "views": 72,
       "likes": 3,
       "comments": 0,
-      "checked": "2026-12-02T03:29+05:30"
+      "checked": "2026-12-03T08:43+05:30"
     }
   },
   {
@@ -73,7 +73,7 @@
       "views": 25,
       "likes": 0,
       "comments": 0,
-      "checked": "2026-12-02T03:29+05:30"
+      "checked": "2026-12-03T08:43+05:30"
     }
   },
   {
@@ -92,7 +92,7 @@
       "views": 22,
       "likes": 0,
       "comments": 0,
-      "checked": "2026-12-02T03:29+05:30"
+      "checked": "2026-12-03T08:43+05:30"
     }
   },
   {
@@ -108,10 +108,10 @@
     ],
     "news_url": "https://www.sciencedaily.com/releases/2026/11/261125045259.htm",
     "stats": {
-      "views": 22,
+      "views": 26,
       "likes": 0,
       "comments": 0,
-      "checked": "2026-12-02T03:29+05:30"
+      "checked": "2026-12-03T08:43+05:30"
     }
   },
   {
@@ -127,10 +127,10 @@
     ],
     "news_url": "https://www.sciencenews.org/article/legless-geckos-evolved-like-snakes",
     "stats": {
-      "views": 30,
+      "views": 31,
       "likes": 1,
       "comments": 0,
-      "checked": "2026-12-02T03:29+05:30"
+      "checked": "2026-12-03T08:43+05:30"
     }
   },
   {
@@ -146,10 +146,10 @@
     ],
     "news_url": "https://www.livescience.com/physics-mathematics/why-does-holding-a-magnet-near-a-candle-make-the-flame-move",
     "stats": {
-      "views": 156,
+      "views": 160,
       "likes": 1,
       "comments": 0,
-      "checked": "2026-12-02T03:29+05:30"
+      "checked": "2026-12-03T08:43+05:30"
     }
   },
   {
@@ -166,10 +166,10 @@
     "news_url": "",
     "style": "story",
     "stats": {
-      "views": 62,
+      "views": 64,
       "likes": 1,
       "comments": 0,
-      "checked": "2026-12-02T03:29+05:30"
+      "checked": "2026-12-03T08:43+05:30"
     }
   },
   {
@@ -184,7 +184,13 @@
       "https://en.wikipedia.org/wiki/Thermal_insulation"
     ],
     "news_url": "",
-    "style": "story"
+    "style": "story",
+    "stats": {
+      "views": 107,
+      "likes": 2,
+      "comments": 0,
+      "checked": "2026-12-03T08:43+05:30"
+    }
   },
   {
     "date": "2026-12-02",
@@ -199,6 +205,12 @@
       "https://en.wikipedia.org/wiki/Blade_pitch"
     ],
     "news_url": "",
-    "style": "story"
+    "style": "story",
+    "stats": {
+      "views": 1071,
+      "likes": 2,
+      "comments": 0,
+      "checked": "2026-12-03T08:43+05:30"
+    }
   }
 ]
