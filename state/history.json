@@ -212,5 +212,20 @@
       "comments": 0,
       "checked": "2026-12-03T08:43+05:30"
     }
+  },
+  {
+    "date": "2026-12-03",
+    "slot": "evening",
+    "topic": "Electrical current causes Joule heating and resistance during battery charging releases energy as heat.",
+    "format": "story",
+    "title": "Phone charge hone par garam kyun hota hai?",
+    "video_id": "g1mR-0vYVwU",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Lithium-ion_battery",
+      "https://en.wikipedia.org/wiki/Joule_heating",
+      "https://en.wikipedia.org/wiki/Battery_management_system"
+    ],
+    "news_url": "",
+    "style": "story"
   }
 ]
