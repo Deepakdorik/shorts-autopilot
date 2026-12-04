@@ -339,6 +339,19 @@ class WeeklyReview(unittest.TestCase):
         self.assertIn("| 2026-11-10 | 900 |", report)
         save.assert_called_once()
 
+    def test_recent_hit_steers_the_next_videos(self):
+        with mock.patch.object(config, "FOLLOW_DAYS", 30):  # the sample Shorts are about two weeks old
+            result, _, _, _, _ = self.run_review({}, fake_youtube([({"status": "200"}, self.STATS)]))
+        self.assertEqual([w["title"] for w in result["winners"]], ["Title 0"])  # 900 views vs a median of 120
+        plan = run_strategy().plan_text(result)
+        self.assertTrue(plan.startswith("More size comparisons"))
+        self.assertIn("Title 0 (900 views)", plan)
+        self.assertIn("Never repeat", plan)
+        self.assertEqual(run_strategy().plan_text({"plan": "Only this"}), "Only this")
+        old = [{**row, "days_live": config.FOLLOW_DAYS + 1}
+               for row in [{"title": "T", "topic": "t", "views": 900}] + [{"title": "x", "topic": "x", "views": 40}] * 2]
+        self.assertEqual(run_strategy().pick_winners(old), [])  # a hit stops steering after FOLLOW_DAYS
+
     def test_review_waits_for_seven_days(self):
         recent = {"updated": "2026-11-20", "plan": "Keep going"}
         result, report, _, ask, _ = self.run_review(recent, None)
