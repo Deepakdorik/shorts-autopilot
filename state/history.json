@@ -248,5 +248,19 @@
     ],
     "news_url": "",
     "style": "story"
+  },
+  {
+    "date": "2026-12-04",
+    "slot": "evening",
+    "topic": "Polyphenol oxidase reacts with oxygen to form brown melanin pigments on damaged apple surfaces.",
+    "format": "story",
+    "title": "Seb kaatne ke baad brown kyun hota hai?",
+    "video_id": "Yveow7cADF0",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Food_browning",
+      "https://en.wikipedia.org/wiki/Polyphenol_oxidase"
+    ],
+    "news_url": "",
+    "style": "story"
   }
 ]
