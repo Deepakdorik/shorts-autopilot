@@ -437,6 +437,8 @@ def mix_audio(clips: list[np.ndarray], seed: int, rate: int):
         durations.append((len(clip) + len(gap)) / rate)
     speech = np.concatenate(parts)
     music = make_music(seed, len(speech) / rate, rate)
+    # The music is built from a rounded duration and can be a sample short or long: match the speech exactly
+    music = np.pad(music[:len(speech)], (0, max(0, len(speech) - len(music))))
     has_speech = np.max(np.abs(speech)) > 1e-4
     music_level = .045 if has_speech else .09
     mixed = np.clip(speech * .94 + music * music_level, -1, 1)
