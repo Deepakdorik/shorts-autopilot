@@ -30,6 +30,11 @@ REPEAT_SIMILARITY = 0.6
 STRATEGY_DAYS = 1  # reviewed every day, so each new Short learns from yesterday
 MIN_REVIEW_AGE_HOURS = 20  # judge a Short once it has had most of a day to be shown
 MIN_REVIEW_VIDEOS = 3
+# Double down on hits: a Short with FOLLOW_FACTOR x the usual views (and at least FOLLOW_MIN_VIEWS) steers the
+# next videos toward similar everyday questions for FOLLOW_DAYS days
+FOLLOW_FACTOR = 3
+FOLLOW_MIN_VIEWS = 300
+FOLLOW_DAYS = 7
 
 # Free Gemini models, tried in this order if one is busy or hits its free limit
 TEXT_MODELS = ("gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite")

@@ -5,6 +5,7 @@ import sys
 from pathlib import Path
 
 from . import config, history, quality, render, voice
+from .strategy import plan_text as strategy_plan
 
 USER_AGENT = "ShortsAutopilot/1.0"
 
@@ -13,7 +14,7 @@ def create_short(session, youtube, entries: list[dict], strategy: dict | None = 
     from . import brain, sources, trends
 
     strategy = strategy or {}
-    plan = strategy.get("plan", "")
+    plan = strategy_plan(strategy)
     format_name = history.next_format(entries, strategy)
     trending = trends.popular_titles(youtube)
     news = sources.headlines(session)
@@ -91,7 +92,7 @@ def create_story_short(session, youtube, entries: list[dict], strategy: dict | N
     from .toon import cast as casting
 
     strategy = strategy or {}
-    plan = strategy.get("plan", "")
+    plan = strategy_plan(strategy)
     trending = trends.popular_titles(youtube)
     past_topics = [f"{entry['topic']} ({entry.get('title', '')})" for entry in entries]
     feedback = ""
