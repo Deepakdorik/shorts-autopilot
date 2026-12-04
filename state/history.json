@@ -14,7 +14,7 @@
       "views": 35,
       "likes": 2,
       "comments": 0,
-      "checked": "2026-12-04T10:21+05:30"
+      "checked": "2026-12-05T03:11+05:30"
     }
   },
   {
@@ -34,7 +34,7 @@
       "views": 20,
       "likes": 1,
       "comments": 0,
-      "checked": "2026-12-04T10:21+05:30"
+      "checked": "2026-12-05T03:11+05:30"
     }
   },
   {
@@ -54,7 +54,7 @@
       "views": 72,
       "likes": 3,
       "comments": 0,
-      "checked": "2026-12-04T10:21+05:30"
+      "checked": "2026-12-05T03:11+05:30"
     }
   },
   {
@@ -73,7 +73,7 @@
       "views": 25,
       "likes": 0,
       "comments": 0,
-      "checked": "2026-12-04T10:21+05:30"
+      "checked": "2026-12-05T03:11+05:30"
     }
   },
   {
@@ -92,7 +92,7 @@
       "views": 22,
       "likes": 0,
       "comments": 0,
-      "checked": "2026-12-04T10:21+05:30"
+      "checked": "2026-12-05T03:11+05:30"
     }
   },
   {
@@ -111,7 +111,7 @@
       "views": 27,
       "likes": 0,
       "comments": 0,
-      "checked": "2026-12-04T10:21+05:30"
+      "checked": "2026-12-05T03:11+05:30"
     }
   },
   {
@@ -130,7 +130,7 @@
       "views": 31,
       "likes": 1,
       "comments": 0,
-      "checked": "2026-12-04T10:21+05:30"
+      "checked": "2026-12-05T03:11+05:30"
     }
   },
   {
@@ -146,10 +146,10 @@
     ],
     "news_url": "https://www.livescience.com/physics-mathematics/why-does-holding-a-magnet-near-a-candle-make-the-flame-move",
     "stats": {
-      "views": 160,
+      "views": 161,
       "likes": 1,
       "comments": 0,
-      "checked": "2026-12-04T10:21+05:30"
+      "checked": "2026-12-05T03:11+05:30"
     }
   },
   {
@@ -169,7 +169,7 @@
       "views": 65,
       "likes": 1,
       "comments": 0,
-      "checked": "2026-12-04T10:21+05:30"
+      "checked": "2026-12-05T03:11+05:30"
     }
   },
   {
@@ -189,7 +189,7 @@
       "views": 120,
       "likes": 2,
       "comments": 0,
-      "checked": "2026-12-04T10:21+05:30"
+      "checked": "2026-12-05T03:11+05:30"
     }
   },
   {
@@ -207,10 +207,10 @@
     "news_url": "",
     "style": "story",
     "stats": {
-      "views": 1074,
+      "views": 1165,
       "likes": 3,
       "comments": 0,
-      "checked": "2026-12-04T10:21+05:30"
+      "checked": "2026-12-05T03:11+05:30"
     }
   },
   {
@@ -228,10 +228,10 @@
     "news_url": "",
     "style": "story",
     "stats": {
-      "views": 496,
-      "likes": 1,
+      "views": 639,
+      "likes": 5,
       "comments": 0,
-      "checked": "2026-12-04T10:21+05:30"
+      "checked": "2026-12-05T03:11+05:30"
     }
   },
   {
@@ -247,7 +247,13 @@
       "https://en.wikipedia.org/wiki/Penetration_depth"
     ],
     "news_url": "",
-    "style": "story"
+    "style": "story",
+    "stats": {
+      "views": 419,
+      "likes": 5,
+      "comments": 0,
+      "checked": "2026-12-05T03:11+05:30"
+    }
   },
   {
     "date": "2026-12-04",
@@ -259,6 +265,26 @@
     "sources": [
       "https://en.wikipedia.org/wiki/Food_browning",
       "https://en.wikipedia.org/wiki/Polyphenol_oxidase"
+    ],
+    "news_url": "",
+    "style": "story",
+    "stats": {
+      "views": 224,
+      "likes": 2,
+      "comments": 0,
+      "checked": "2026-12-05T03:11+05:30"
+    }
+  },
+  {
+    "date": "2026-12-05",
+    "slot": "morning",
+    "topic": "Trapped steam inside a pressure cooker increases internal pressure, raising the boiling point of water up to 121 °C and cooking food much faster.",
+    "format": "story",
+    "title": "Pressure cooker mein khana jaldi kyun pakta hai?",
+    "video_id": "Va_IksEmi3c",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Pressure_cooker",
+      "https://en.wikipedia.org/wiki/Boiling_point"
     ],
     "news_url": "",
     "style": "story"

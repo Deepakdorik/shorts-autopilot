@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-04",
+  "updated": "2026-12-05",
   "diagnosis": [
-    "Everyday household science topics (ceiling fan blades, magnet and candle flame, water on hot pan) dramatically outperformed abstract niche scientific subjects.",
-    "Titles written in natural conversational Hinglish using intuitive questions ('kyun tairta hai?', 'kyun hote hain?') got significantly higher views than titles with technical jargon or specific numbers ('72.8 mN/m', '1,770m Deep').",
-    "Among categorized formats, myth_buster (98 avg views) and size_shock (72 avg views) led performance, while what_if (20 views) and true_or_false (22 views) lagged at the bottom.",
-    "Sample size remains small (11 videos total, mostly 1 video per format), so conclusions must be confirmed with more data."
+    "High-performing Shorts focused on relatable everyday household objects and technology, such as ceiling fans, phone charging, and hot frying pans (120 to 1165 views).",
+    "Titles using natural conversational Hinglish questions with 'kyun' performed best, attracting immediate curiosity.",
+    "Videos with complex technical units, specific measurements ('72.8 mN/m', '1,770m'), or obscure niche topics performed poorly (20 to 31 views).",
+    "Format sample sizes are small (1 to 2 videos each), but myth_buster (98 avg views) and size_shock (72 avg views) outperformed what_if (20 avg views) and true_or_false (22 avg views)."
   ],
-  "plan": "Over the next 7 days, we will focus on everyday physical phenomena and intuitive home science using simple household objects. We will favor myth_buster and size_shock formats while maintaining format variety across the week. Hooks will open within 2 seconds with an immediately recognizable visual paradox explained in natural Hinglish. Titles will strictly copy the successful conversational Hindi question format ('kyun hota hai?') and avoid all technical units or complex jargon. ONE new thing to test: start hooks with an immediate 'Do you know why...' question in Hinglish paired with a sharp action visual to test if immediate direct questioning improves early retention.",
+  "plan": "Over the next 7 days, we will focus exclusively on familiar home objects and everyday physical phenomena that viewers interact with daily. We will favor myth_buster and size_shock formats while keeping format variety across the week. Hooks will open within 2 seconds using a clear, relatable observation in simple Hinglish. Titles will strictly follow the conversational 'kyun' question format ('...kyun hota hai?') and completely avoid technical units, obscure jargon, or numbers. ONE new thing to test: open hooks with a 1-second silent real-life action visual of the object before speaking the question to see if immediate visual context improves initial view duration.",
   "favour_formats": [
     "myth_buster",
     "size_shock"
@@ -14,5 +14,17 @@
   "avoid_formats": [
     "what_if",
     "true_or_false"
+  ],
+  "winners": [
+    {
+      "title": "Ceiling fan ke blades hamesha tede kyun hote hain?",
+      "topic": "Ceiling fan blades are twisted like an airfoil so that the thrust remains approximately constant along the length of the blade.",
+      "views": 1165
+    },
+    {
+      "title": "Phone charge hone par garam kyun hota hai?",
+      "topic": "Electrical current causes Joule heating and resistance during battery charging releases energy as heat.",
+      "views": 639
+    }
   ]
 }
