@@ -14,7 +14,7 @@
       "views": 35,
       "likes": 2,
       "comments": 0,
-      "checked": "2026-12-03T08:43+05:30"
+      "checked": "2026-12-04T10:21+05:30"
     }
   },
   {
@@ -34,7 +34,7 @@
       "views": 20,
       "likes": 1,
       "comments": 0,
-      "checked": "2026-12-03T08:43+05:30"
+      "checked": "2026-12-04T10:21+05:30"
     }
   },
   {
@@ -54,7 +54,7 @@
       "views": 72,
       "likes": 3,
       "comments": 0,
-      "checked": "2026-12-03T08:43+05:30"
+      "checked": "2026-12-04T10:21+05:30"
     }
   },
   {
@@ -73,7 +73,7 @@
       "views": 25,
       "likes": 0,
       "comments": 0,
-      "checked": "2026-12-03T08:43+05:30"
+      "checked": "2026-12-04T10:21+05:30"
     }
   },
   {
@@ -92,7 +92,7 @@
       "views": 22,
       "likes": 0,
       "comments": 0,
-      "checked": "2026-12-03T08:43+05:30"
+      "checked": "2026-12-04T10:21+05:30"
     }
   },
   {
@@ -108,10 +108,10 @@
     ],
     "news_url": "https://www.sciencedaily.com/releases/2026/11/261125045259.htm",
     "stats": {
-      "views": 26,
+      "views": 27,
       "likes": 0,
       "comments": 0,
-      "checked": "2026-12-03T08:43+05:30"
+      "checked": "2026-12-04T10:21+05:30"
     }
   },
   {
@@ -130,7 +130,7 @@
       "views": 31,
       "likes": 1,
       "comments": 0,
-      "checked": "2026-12-03T08:43+05:30"
+      "checked": "2026-12-04T10:21+05:30"
     }
   },
   {
@@ -149,7 +149,7 @@
       "views": 160,
       "likes": 1,
       "comments": 0,
-      "checked": "2026-12-03T08:43+05:30"
+      "checked": "2026-12-04T10:21+05:30"
     }
   },
   {
@@ -166,10 +166,10 @@
     "news_url": "",
     "style": "story",
     "stats": {
-      "views": 64,
+      "views": 65,
       "likes": 1,
       "comments": 0,
-      "checked": "2026-12-03T08:43+05:30"
+      "checked": "2026-12-04T10:21+05:30"
     }
   },
   {
@@ -186,10 +186,10 @@
     "news_url": "",
     "style": "story",
     "stats": {
-      "views": 107,
+      "views": 120,
       "likes": 2,
       "comments": 0,
-      "checked": "2026-12-03T08:43+05:30"
+      "checked": "2026-12-04T10:21+05:30"
     }
   },
   {
@@ -207,10 +207,10 @@
     "news_url": "",
     "style": "story",
     "stats": {
-      "views": 1071,
-      "likes": 2,
+      "views": 1074,
+      "likes": 3,
       "comments": 0,
-      "checked": "2026-12-03T08:43+05:30"
+      "checked": "2026-12-04T10:21+05:30"
     }
   },
   {
@@ -224,6 +224,27 @@
       "https://en.wikipedia.org/wiki/Lithium-ion_battery",
       "https://en.wikipedia.org/wiki/Joule_heating",
       "https://en.wikipedia.org/wiki/Battery_management_system"
+    ],
+    "news_url": "",
+    "style": "story",
+    "stats": {
+      "views": 496,
+      "likes": 1,
+      "comments": 0,
+      "checked": "2026-12-04T10:21+05:30"
+    }
+  },
+  {
+    "date": "2026-12-04",
+    "slot": "morning",
+    "topic": "Microwave ovens heat food uniformly only in the outer 25 to 38 mm of high-water-content items due to limited penetration depth.",
+    "format": "story",
+    "title": "Microwave mein khana andar se thanda kyun reh jaata hai?",
+    "video_id": "MeGrhjdHllM",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Microwave_oven",
+      "https://en.wikipedia.org/wiki/Dielectric_heating",
+      "https://en.wikipedia.org/wiki/Penetration_depth"
     ],
     "news_url": "",
     "style": "story"
