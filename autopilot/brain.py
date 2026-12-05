@@ -122,7 +122,7 @@ def _text(data: dict) -> str:
     return "".join(parts).strip()
 
 
-def ask(session, prompt: str, schema: dict) -> dict:
+def ask(session, prompt: str, schema: dict, max_tokens: int = 8000) -> dict:
     key = os.environ["GEMINI_API_KEY"]
     headers = {"x-goog-api-key": key, "Content-Type": "application/json", "Api-Revision": "2026-05-20"}
 
@@ -132,7 +132,7 @@ def ask(session, prompt: str, schema: dict) -> dict:
             "system_instruction": SYSTEM,
             "input": prompt,
             "response_format": {"type": "text", "mime_type": "application/json", "schema": schema},
-            "generation_config": {"max_output_tokens": 8000},
+            "generation_config": {"max_output_tokens": max_tokens},
         })
         if response.status_code != 503:
             return response
@@ -143,7 +143,7 @@ def ask(session, prompt: str, schema: dict) -> dict:
             "systemInstruction": {"parts": [{"text": SYSTEM}]},
             "contents": [{"role": "user", "parts": [{"text": prompt}]}],
             "generationConfig": {"responseMimeType": "application/json", "responseJsonSchema": schema,
-                                 "maxOutputTokens": 8000},
+                                 "maxOutputTokens": max_tokens},
         })
         if fallback.status_code < 400:
             return fallback
@@ -154,10 +154,13 @@ def ask(session, prompt: str, schema: dict) -> dict:
         return response  # keep the original 503 so the model is retried later, never marked missing
 
     response = errors.call_models(post, config.TEXT_MODELS, "Gemini")
+    text = ""
     try:
-        answer = json.loads(_text(response.json()))
+        text = _text(response.json())
+        answer = json.loads(text)
     except ValueError as error:
-        raise BadAnswer("Gemini did not return valid JSON") from error
+        # The length and ending show whether the answer was cut off by the token limit
+        raise BadAnswer(f"Gemini did not return valid JSON ({len(text)} characters, ends with: {text[-80:]!r})") from error
     _matches(answer, schema)
     return answer
 

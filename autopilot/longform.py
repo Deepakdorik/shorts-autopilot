@@ -12,6 +12,8 @@ from pathlib import Path
 from . import config, history, landscape, quality, thumbnail
 
 LONG_HISTORY = config.ROOT / "state" / "long-history.json"
+# 20 scenes in Devanagari plus Roman captions is a long answer: 8,000 tokens could cut it off mid-JSON
+LONG_TOKENS = 24000
 MIN_WORDS, MAX_WORDS = 400, 650
 MIN_SECTIONS, MAX_SECTIONS = 4, 6
 MIN_SCENES, MAX_SCENES = 16, 32
@@ -174,7 +176,7 @@ Rules:
 - description: 3 short lines in Roman Hinglish that say what the viewer will learn. No links.
 - tags: 8 to 12 search phrases people type, mixing English and Hinglish.
 - hashtags: 3 specific CamelCase hashtags about this exact topic (for example "#NeutronStar"). Do not use #Shorts.""",
-                     LONG_SCHEMA)
+                     LONG_SCHEMA, LONG_TOKENS)
 
 
 # Problems a second pass over the same draft can fix (length, scene counts, chart items).
@@ -204,7 +206,7 @@ Keep every other rule the draft already follows (Devanagari voice_text, Roman ca
 {json.dumps(draft, ensure_ascii=False)}
 </draft>
 
-{brain._pack_text(pack)}""", LONG_SCHEMA)
+{brain._pack_text(pack)}""", LONG_SCHEMA, LONG_TOKENS)
 
 
 def create_video(session, entries: list[dict], used_urls: set[str]) -> dict:
