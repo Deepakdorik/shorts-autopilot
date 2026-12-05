@@ -96,5 +96,19 @@
       "https://en.wikipedia.org/wiki/Vermicompost"
     ],
     "news_url": "https://www.sciencedaily.com/releases/2026/12/261201005903.htm"
+  },
+  {
+    "date": "2026-12-06",
+    "slot": "long",
+    "topic": "Underground Glaciers Discovered on Mars",
+    "format": "long",
+    "title": "Mars Glaciers Found: Alba Mons Volcano Ke Rahasyamayi Khazane",
+    "video_id": "a6OSpgE_-4M",
+    "sources": [
+      "https://www.livescience.com/space/mars/mars-widest-volcano-is-surrounded-by-giant-underground-glaciers-and-they-could-be-vital-to-future-missions",
+      "https://en.wikipedia.org/wiki/Glaciers_on_Mars",
+      "https://en.wikipedia.org/wiki/Alba_Mons"
+    ],
+    "news_url": "https://www.livescience.com/space/mars/mars-widest-volcano-is-surrounded-by-giant-underground-glaciers-and-they-could-be-vital-to-future-missions"
   }
 ]
