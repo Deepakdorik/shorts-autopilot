@@ -288,5 +288,19 @@
     ],
     "news_url": "",
     "style": "story"
+  },
+  {
+    "date": "2026-12-05",
+    "slot": "evening",
+    "topic": "Soap bubbles become spherical because surface tension forces the liquid film to minimize its surface area for a given volume of enclosed air.",
+    "format": "story",
+    "title": "Sabun ka bulbula hamesha gol kyun hota hai?",
+    "video_id": "vheUu8YVZ8E",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Soap_bubble",
+      "https://en.wikipedia.org/wiki/Surface_tension"
+    ],
+    "news_url": "",
+    "style": "story"
   }
 ]
