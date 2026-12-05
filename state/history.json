@@ -14,7 +14,7 @@
       "views": 35,
       "likes": 2,
       "comments": 0,
-      "checked": "2026-12-05T03:11+05:30"
+      "checked": "2026-12-06T03:04+05:30"
     }
   },
   {
@@ -34,7 +34,7 @@
       "views": 20,
       "likes": 1,
       "comments": 0,
-      "checked": "2026-12-05T03:11+05:30"
+      "checked": "2026-12-06T03:04+05:30"
     }
   },
   {
@@ -54,7 +54,7 @@
       "views": 72,
       "likes": 3,
       "comments": 0,
-      "checked": "2026-12-05T03:11+05:30"
+      "checked": "2026-12-06T03:04+05:30"
     }
   },
   {
@@ -73,7 +73,7 @@
       "views": 25,
       "likes": 0,
       "comments": 0,
-      "checked": "2026-12-05T03:11+05:30"
+      "checked": "2026-12-06T03:04+05:30"
     }
   },
   {
@@ -92,7 +92,7 @@
       "views": 22,
       "likes": 0,
       "comments": 0,
-      "checked": "2026-12-05T03:11+05:30"
+      "checked": "2026-12-06T03:04+05:30"
     }
   },
   {
@@ -111,7 +111,7 @@
       "views": 27,
       "likes": 0,
       "comments": 0,
-      "checked": "2026-12-05T03:11+05:30"
+      "checked": "2026-12-06T03:04+05:30"
     }
   },
   {
@@ -130,7 +130,7 @@
       "views": 31,
       "likes": 1,
       "comments": 0,
-      "checked": "2026-12-05T03:11+05:30"
+      "checked": "2026-12-06T03:04+05:30"
     }
   },
   {
@@ -146,10 +146,10 @@
     ],
     "news_url": "https://www.livescience.com/physics-mathematics/why-does-holding-a-magnet-near-a-candle-make-the-flame-move",
     "stats": {
-      "views": 161,
+      "views": 163,
       "likes": 1,
       "comments": 0,
-      "checked": "2026-12-05T03:11+05:30"
+      "checked": "2026-12-06T03:04+05:30"
     }
   },
   {
@@ -166,10 +166,10 @@
     "news_url": "",
     "style": "story",
     "stats": {
-      "views": 65,
+      "views": 66,
       "likes": 1,
       "comments": 0,
-      "checked": "2026-12-05T03:11+05:30"
+      "checked": "2026-12-06T03:04+05:30"
     }
   },
   {
@@ -189,7 +189,7 @@
       "views": 120,
       "likes": 2,
       "comments": 0,
-      "checked": "2026-12-05T03:11+05:30"
+      "checked": "2026-12-06T03:04+05:30"
     }
   },
   {
@@ -210,7 +210,7 @@
       "views": 1165,
       "likes": 3,
       "comments": 0,
-      "checked": "2026-12-05T03:11+05:30"
+      "checked": "2026-12-06T03:04+05:30"
     }
   },
   {
@@ -228,10 +228,10 @@
     "news_url": "",
     "style": "story",
     "stats": {
-      "views": 639,
+      "views": 703,
       "likes": 5,
       "comments": 0,
-      "checked": "2026-12-05T03:11+05:30"
+      "checked": "2026-12-06T03:04+05:30"
     }
   },
   {
@@ -249,10 +249,10 @@
     "news_url": "",
     "style": "story",
     "stats": {
-      "views": 419,
+      "views": 438,
       "likes": 5,
       "comments": 0,
-      "checked": "2026-12-05T03:11+05:30"
+      "checked": "2026-12-06T03:04+05:30"
     }
   },
   {
@@ -269,10 +269,10 @@
     "news_url": "",
     "style": "story",
     "stats": {
-      "views": 224,
+      "views": 732,
       "likes": 2,
       "comments": 0,
-      "checked": "2026-12-05T03:11+05:30"
+      "checked": "2026-12-06T03:04+05:30"
     }
   },
   {
@@ -287,7 +287,13 @@
       "https://en.wikipedia.org/wiki/Boiling_point"
     ],
     "news_url": "",
-    "style": "story"
+    "style": "story",
+    "stats": {
+      "views": 246,
+      "likes": 1,
+      "comments": 0,
+      "checked": "2026-12-06T03:04+05:30"
+    }
   },
   {
     "date": "2026-12-05",
@@ -299,6 +305,27 @@
     "sources": [
       "https://en.wikipedia.org/wiki/Soap_bubble",
       "https://en.wikipedia.org/wiki/Surface_tension"
+    ],
+    "news_url": "",
+    "style": "story",
+    "stats": {
+      "views": 417,
+      "likes": 1,
+      "comments": 0,
+      "checked": "2026-12-06T03:04+05:30"
+    }
+  },
+  {
+    "date": "2026-12-06",
+    "slot": "morning",
+    "topic": "Transparent TPU phone covers turn yellow due to photodegradation and oxidation caused by sunlight and air.",
+    "format": "story",
+    "title": "Phone ka transparent cover peela kyun hota hai?",
+    "video_id": "itjPBe781CA",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Thermoplastic_polyurethane",
+      "https://en.wikipedia.org/wiki/Photodegradation",
+      "https://en.wikipedia.org/wiki/Polymer_degradation"
     ],
     "news_url": "",
     "style": "story"

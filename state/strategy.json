@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-05",
+  "updated": "2026-12-06",
   "diagnosis": [
-    "High-performing Shorts focused on relatable everyday household objects and technology, such as ceiling fans, phone charging, and hot frying pans (120 to 1165 views).",
-    "Titles using natural conversational Hinglish questions with 'kyun' performed best, attracting immediate curiosity.",
-    "Videos with complex technical units, specific measurements ('72.8 mN/m', '1,770m'), or obscure niche topics performed poorly (20 to 31 views).",
-    "Format sample sizes are small (1 to 2 videos each), but myth_buster (98 avg views) and size_shock (72 avg views) outperformed what_if (20 avg views) and true_or_false (22 avg views)."
+    "Top performing videos all focus on immediate, everyday household phenomena and objects that Indian viewers touch daily (ceiling fan, sliced apple, phone charging, microwave).",
+    "Titles using conversational Hinglish questions ending with 'kyun hota hai?' or 'kyun...?' consistently outperformed declarative titles.",
+    "The lowest performing videos relied on obscure biology, deep ocean facts, and abstract physics with heavy technical jargon or exact numbers like '72.8 mN/m tension' and '1,770m'.",
+    "Non-story formats have very low sample sizes (1 to 2 videos each), so format performance is heavily confounded by the choice of topic."
   ],
-  "plan": "Over the next 7 days, we will focus exclusively on familiar home objects and everyday physical phenomena that viewers interact with daily. We will favor myth_buster and size_shock formats while keeping format variety across the week. Hooks will open within 2 seconds using a clear, relatable observation in simple Hinglish. Titles will strictly follow the conversational 'kyun' question format ('...kyun hota hai?') and completely avoid technical units, obscure jargon, or numbers. ONE new thing to test: open hooks with a 1-second silent real-life action visual of the object before speaking the question to see if immediate visual context improves initial view duration.",
+  "plan": "Focus entirely on everyday household science, kitchen observations, and common consumer electronics. Titles must strictly follow conversational Hinglish curiosity questions ending with 'kyun hota hai?' or 'kyun...?', completely avoiding English scientific jargon and numerical units. Hooks must state the everyday puzzle directly in the first 2 seconds without preamble. Maintain format variety across the week by mapping everyday phenomena into formats like myth_buster and size_shock. ONE new thing to test: open each Short by showing a real everyday mistake or counter-intuitive action on screen within the first second before delivering the question to measure if instant visual familiarity boosts retention.",
   "favour_formats": [
     "myth_buster",
     "size_shock"
@@ -22,9 +22,14 @@
       "views": 1165
     },
     {
+      "title": "Seb kaatne ke baad brown kyun hota hai?",
+      "topic": "Polyphenol oxidase reacts with oxygen to form brown melanin pigments on damaged apple surfaces.",
+      "views": 732
+    },
+    {
       "title": "Phone charge hone par garam kyun hota hai?",
       "topic": "Electrical current causes Joule heating and resistance during battery charging releases energy as heat.",
-      "views": 639
+      "views": 703
     }
   ]
 }
