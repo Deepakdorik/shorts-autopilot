@@ -110,5 +110,19 @@
       "https://en.wikipedia.org/wiki/Alba_Mons"
     ],
     "news_url": "https://www.livescience.com/space/mars/mars-widest-volcano-is-surrounded-by-giant-underground-glaciers-and-they-could-be-vital-to-future-missions"
+  },
+  {
+    "date": "2026-12-07",
+    "slot": "long",
+    "topic": "Discovery of 130 year old blue sucker fish in Montana rivers using otoliths and bomb radiocarbon dating",
+    "format": "long",
+    "title": "Aisi Machli Jo Titanic Se Bhi Purani Hai",
+    "video_id": "KQx1PsFzIOc",
+    "sources": [
+      "https://www.sciencedaily.com/releases/2026/12/261201200715.htm",
+      "https://en.wikipedia.org/wiki/Blue_sucker",
+      "https://en.wikipedia.org/wiki/Age_determination_in_fish"
+    ],
+    "news_url": "https://www.sciencedaily.com/releases/2026/12/261201200715.htm"
   }
 ]
