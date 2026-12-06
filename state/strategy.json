@@ -1,12 +1,11 @@
 {
-  "updated": "2026-12-06",
+  "updated": "2026-12-07",
   "diagnosis": [
-    "Top performing videos all focus on immediate, everyday household phenomena and objects that Indian viewers touch daily (ceiling fan, sliced apple, phone charging, microwave).",
-    "Titles using conversational Hinglish questions ending with 'kyun hota hai?' or 'kyun...?' consistently outperformed declarative titles.",
-    "The lowest performing videos relied on obscure biology, deep ocean facts, and abstract physics with heavy technical jargon or exact numbers like '72.8 mN/m tension' and '1,770m'.",
-    "Non-story formats have very low sample sizes (1 to 2 videos each), so format performance is heavily confounded by the choice of topic."
+    "Everyday household science and kitchen observations phrased as direct Hinglish curiosity questions ('...kyun hota hai?' or '...kyun...?') dominated viewership, securing all top 6 spots ranging from 305 to 1,164 views.",
+    "Videos with technical scientific jargon, metric numbers, or English phrasing (such as '72.8 mN/m tension' and '1,770m Deep Red Sea') performed worst, each getting under 35 views.",
+    "Among classified format types, myth_buster (99 average views) and size_shock (72 average views) performed best, while what_if (20 views) and true_or_false (22 views) saw the lowest interest, though sample sizes per format remain small (1-2 videos each)."
   ],
-  "plan": "Focus entirely on everyday household science, kitchen observations, and common consumer electronics. Titles must strictly follow conversational Hinglish curiosity questions ending with 'kyun hota hai?' or 'kyun...?', completely avoiding English scientific jargon and numerical units. Hooks must state the everyday puzzle directly in the first 2 seconds without preamble. Maintain format variety across the week by mapping everyday phenomena into formats like myth_buster and size_shock. ONE new thing to test: open each Short by showing a real everyday mistake or counter-intuitive action on screen within the first second before delivering the question to measure if instant visual familiarity boosts retention.",
+  "plan": "Double down on relatable everyday physics, kitchen science, and consumer objects that viewers touch daily. Keep titles strictly in conversational Hinglish curiosity questions ending with 'kyun hota hai?' or 'kaise hota hai?'. Open every hook instantly on the familiar object or puzzling phenomenon without introductory filler. Adapt these everyday puzzles across format styles (especially myth_buster and size_shock). ONE new thing to test: introduce an immediate side-by-side visual comparison in the first 2 seconds (such as comparing a normal object to the altered state) to measure whether instant visual contrast improves retention.",
   "favour_formats": [
     "myth_buster",
     "size_shock"
@@ -19,17 +18,17 @@
     {
       "title": "Ceiling fan ke blades hamesha tede kyun hote hain?",
       "topic": "Ceiling fan blades are twisted like an airfoil so that the thrust remains approximately constant along the length of the blade.",
-      "views": 1165
+      "views": 1164
     },
     {
       "title": "Seb kaatne ke baad brown kyun hota hai?",
       "topic": "Polyphenol oxidase reacts with oxygen to form brown melanin pigments on damaged apple surfaces.",
-      "views": 732
+      "views": 945
     },
     {
-      "title": "Phone charge hone par garam kyun hota hai?",
-      "topic": "Electrical current causes Joule heating and resistance during battery charging releases energy as heat.",
-      "views": 703
+      "title": "Sabun ka bulbula hamesha gol kyun hota hai?",
+      "topic": "Soap bubbles become spherical because surface tension forces the liquid film to minimize its surface area for a given volume of enclosed air.",
+      "views": 812
     }
   ]
 }
