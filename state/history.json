@@ -329,5 +329,19 @@
     ],
     "news_url": "",
     "style": "story"
+  },
+  {
+    "date": "2026-12-06",
+    "slot": "evening",
+    "topic": "An induction stove uses an alternating magnetic field to induce eddy currents directly in ferromagnetic cookware, heating the metal itself through electrical resistance.",
+    "format": "story",
+    "title": "Induction chulha sirf bartan kyun garam karta hai?",
+    "video_id": "9sYS27ZveKo",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Induction_cooking",
+      "https://en.wikipedia.org/wiki/Eddy_current"
+    ],
+    "news_url": "",
+    "style": "story"
   }
 ]
