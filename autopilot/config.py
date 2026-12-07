@@ -17,6 +17,9 @@ LANGUAGE = "Hinglish"
 REGION = "IN"
 TIMEZONE = timezone(timedelta(hours=5, minutes=30))
 MAX_UPLOADS_PER_DAY = 2
+# Good viewing windows (India time, start hour to end hour). A Short finished outside them is uploaded as private
+# and YouTube makes it public at the start of the next window (GitHub sometimes runs the job hours late).
+LIVE_WINDOWS = ((9, 12), (18, 22))
 PRIVACY_STATUS = os.getenv("PRIVACY_STATUS", "public")
 YOUTUBE_CATEGORY_ID = "27"  # Education
 TREND_CATEGORY_IDS = ("28", "27")  # Science & Technology, Education
