@@ -14,7 +14,7 @@
       "views": 35,
       "likes": 2,
       "comments": 0,
-      "checked": "2026-12-07T03:01+05:30"
+      "checked": "2026-12-08T03:40+05:30"
     }
   },
   {
@@ -34,7 +34,7 @@
       "views": 20,
       "likes": 1,
       "comments": 0,
-      "checked": "2026-12-07T03:01+05:30"
+      "checked": "2026-12-08T03:40+05:30"
     }
   },
   {
@@ -54,7 +54,7 @@
       "views": 72,
       "likes": 3,
       "comments": 0,
-      "checked": "2026-12-07T03:01+05:30"
+      "checked": "2026-12-08T03:40+05:30"
     }
   },
   {
@@ -73,7 +73,7 @@
       "views": 25,
       "likes": 0,
       "comments": 0,
-      "checked": "2026-12-07T03:01+05:30"
+      "checked": "2026-12-08T03:40+05:30"
     }
   },
   {
@@ -92,7 +92,7 @@
       "views": 22,
       "likes": 0,
       "comments": 0,
-      "checked": "2026-12-07T03:01+05:30"
+      "checked": "2026-12-08T03:40+05:30"
     }
   },
   {
@@ -111,7 +111,7 @@
       "views": 27,
       "likes": 0,
       "comments": 0,
-      "checked": "2026-12-07T03:01+05:30"
+      "checked": "2026-12-08T03:40+05:30"
     }
   },
   {
@@ -130,7 +130,7 @@
       "views": 31,
       "likes": 1,
       "comments": 0,
-      "checked": "2026-12-07T03:01+05:30"
+      "checked": "2026-12-08T03:40+05:30"
     }
   },
   {
@@ -149,7 +149,7 @@
       "views": 163,
       "likes": 1,
       "comments": 0,
-      "checked": "2026-12-07T03:01+05:30"
+      "checked": "2026-12-08T03:40+05:30"
     }
   },
   {
@@ -166,10 +166,10 @@
     "news_url": "",
     "style": "story",
     "stats": {
-      "views": 68,
+      "views": 69,
       "likes": 1,
       "comments": 0,
-      "checked": "2026-12-07T03:01+05:30"
+      "checked": "2026-12-08T03:40+05:30"
     }
   },
   {
@@ -189,7 +189,7 @@
       "views": 121,
       "likes": 2,
       "comments": 0,
-      "checked": "2026-12-07T03:01+05:30"
+      "checked": "2026-12-08T03:40+05:30"
     }
   },
   {
@@ -210,7 +210,7 @@
       "views": 1164,
       "likes": 3,
       "comments": 0,
-      "checked": "2026-12-07T03:01+05:30"
+      "checked": "2026-12-08T03:40+05:30"
     }
   },
   {
@@ -231,7 +231,7 @@
       "views": 703,
       "likes": 4,
       "comments": 0,
-      "checked": "2026-12-07T03:01+05:30"
+      "checked": "2026-12-08T03:40+05:30"
     }
   },
   {
@@ -252,7 +252,7 @@
       "views": 441,
       "likes": 5,
       "comments": 0,
-      "checked": "2026-12-07T03:01+05:30"
+      "checked": "2026-12-08T03:40+05:30"
     }
   },
   {
@@ -269,10 +269,10 @@
     "news_url": "",
     "style": "story",
     "stats": {
-      "views": 945,
+      "views": 946,
       "likes": 3,
       "comments": 0,
-      "checked": "2026-12-07T03:01+05:30"
+      "checked": "2026-12-08T03:40+05:30"
     }
   },
   {
@@ -289,10 +289,10 @@
     "news_url": "",
     "style": "story",
     "stats": {
-      "views": 305,
-      "likes": 1,
+      "views": 310,
+      "likes": 2,
       "comments": 0,
-      "checked": "2026-12-07T03:01+05:30"
+      "checked": "2026-12-08T03:40+05:30"
     }
   },
   {
@@ -309,10 +309,10 @@
     "news_url": "",
     "style": "story",
     "stats": {
-      "views": 812,
+      "views": 834,
       "likes": 2,
       "comments": 0,
-      "checked": "2026-12-07T03:01+05:30"
+      "checked": "2026-12-08T03:40+05:30"
     }
   },
   {
@@ -330,10 +330,10 @@
     "news_url": "",
     "style": "story",
     "stats": {
-      "views": 111,
+      "views": 127,
       "likes": 2,
       "comments": 0,
-      "checked": "2026-12-07T03:01+05:30"
+      "checked": "2026-12-08T03:40+05:30"
     }
   },
   {
@@ -350,10 +350,10 @@
     "news_url": "",
     "style": "story",
     "stats": {
-      "views": 231,
-      "likes": 1,
+      "views": 270,
+      "likes": 2,
       "comments": 0,
-      "checked": "2026-12-07T03:01+05:30"
+      "checked": "2026-12-08T03:40+05:30"
     }
   },
   {
@@ -368,7 +368,13 @@
       "https://en.wikipedia.org/wiki/Latent_heat"
     ],
     "news_url": "",
-    "style": "story"
+    "style": "story",
+    "stats": {
+      "views": 64,
+      "likes": 1,
+      "comments": 0,
+      "checked": "2026-12-08T03:40+05:30"
+    }
   },
   {
     "date": "2026-12-07",
@@ -380,6 +386,27 @@
     "sources": [
       "https://en.wikipedia.org/wiki/Condensation",
       "https://en.wikipedia.org/wiki/Dew_point"
+    ],
+    "news_url": "",
+    "style": "story",
+    "stats": {
+      "views": 445,
+      "likes": 3,
+      "comments": 0,
+      "checked": "2026-12-08T03:40+05:30"
+    }
+  },
+  {
+    "date": "2026-12-08",
+    "slot": "morning",
+    "topic": "Milk boils over because fat separating on top forms a film that traps rising steam bubbles into foam pushing the layer up.",
+    "format": "story",
+    "title": "Doodh ubal kar bahar kyun girta hai?",
+    "video_id": "lfLGeUT56hM",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Milk",
+      "https://en.wikipedia.org/wiki/Milk_watcher",
+      "https://en.wikipedia.org/wiki/Foam"
     ],
     "news_url": "",
     "style": "story"

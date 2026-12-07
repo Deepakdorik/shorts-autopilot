@@ -1,11 +1,12 @@
 {
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "diagnosis": [
-    "Everyday household science and kitchen observations phrased as direct Hinglish curiosity questions ('...kyun hota hai?' or '...kyun...?') dominated viewership, securing all top 6 spots ranging from 305 to 1,164 views.",
-    "Videos with technical scientific jargon, metric numbers, or English phrasing (such as '72.8 mN/m tension' and '1,770m Deep Red Sea') performed worst, each getting under 35 views.",
-    "Among classified format types, myth_buster (99 average views) and size_shock (72 average views) performed best, while what_if (20 views) and true_or_false (22 views) saw the lowest interest, though sample sizes per format remain small (1-2 videos each)."
+    "Relatable everyday household objects and occurrences (ceiling fan, sliced apple, soap bubbles, phone charging) dominated view counts, capturing between 441 and 1,164 views.",
+    "Conversational Hinglish title framing using natural question endings ('kyun hota hai?', 'kyun reh jaata hai?') performed far better than declarative or technical headlines.",
+    "Abstract, niche subjects and titles containing technical metrics or obscure wildlife ('72.8 mN/m tension', 'legless gecko', 'Red Sea underwater lakes') performed poorest, all generating under 35 views.",
+    "Among eligible formats, myth_buster (average 99 views) and size_shock (72 views) performed best, while what_if (20 views) and true_or_false (22 views) saw the lowest traction, although format sample sizes remain limited (1-2 videos each)."
   ],
-  "plan": "Double down on relatable everyday physics, kitchen science, and consumer objects that viewers touch daily. Keep titles strictly in conversational Hinglish curiosity questions ending with 'kyun hota hai?' or 'kaise hota hai?'. Open every hook instantly on the familiar object or puzzling phenomenon without introductory filler. Adapt these everyday puzzles across format styles (especially myth_buster and size_shock). ONE new thing to test: introduce an immediate side-by-side visual comparison in the first 2 seconds (such as comparing a normal object to the altered state) to measure whether instant visual contrast improves retention.",
+  "plan": "Lean strictly into familiar everyday science, kitchen mechanics, and consumer tech puzzles viewers touch daily. Hook viewers in the first second by stating the core paradox directly over footage of the item in action. Maintain conversational Hinglish titles ending in '...kyun hota hai?' without technical jargon or units. Adapt these everyday phenomena into myth_buster and size_shock structures to maintain format diversity. ONE new thing to test this week: introduce an unexpected, tactile everyday analogy in the opening line (such as comparing a force or temperature to an everyday kitchen object) to measure whether concrete physical comparisons boost viewer engagement.",
   "favour_formats": [
     "myth_buster",
     "size_shock"
@@ -23,12 +24,12 @@
     {
       "title": "Seb kaatne ke baad brown kyun hota hai?",
       "topic": "Polyphenol oxidase reacts with oxygen to form brown melanin pigments on damaged apple surfaces.",
-      "views": 945
+      "views": 946
     },
     {
       "title": "Sabun ka bulbula hamesha gol kyun hota hai?",
       "topic": "Soap bubbles become spherical because surface tension forces the liquid film to minimize its surface area for a given volume of enclosed air.",
-      "views": 812
+      "views": 834
     }
   ]
 }
