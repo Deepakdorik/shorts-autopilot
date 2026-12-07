@@ -124,5 +124,19 @@
       "https://en.wikipedia.org/wiki/Age_determination_in_fish"
     ],
     "news_url": "https://www.sciencedaily.com/releases/2026/12/261201200715.htm"
+  },
+  {
+    "date": "2026-12-08",
+    "slot": "long",
+    "topic": "Uranus and Neptune Origins",
+    "format": "long",
+    "title": "Uranus aur Neptune: Kya Dono Judwa Grah Alag Jagah Bane The?",
+    "video_id": "EcONs6rOJMc",
+    "sources": [
+      "https://www.sciencedaily.com/releases/2026/12/261201200725.htm",
+      "https://en.wikipedia.org/wiki/Uranus",
+      "https://en.wikipedia.org/wiki/Neptune"
+    ],
+    "news_url": "https://www.sciencedaily.com/releases/2026/12/261201200725.htm"
   }
 ]
