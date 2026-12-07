@@ -282,6 +282,22 @@ class Upload(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             youtube.check_channel(fake_youtube([({"status": "200"}, wrong)]))
 
+    def test_late_runs_are_scheduled_for_a_good_time(self):
+        at = lambda day, hour, minute=0: datetime(2026, 12, day, hour, minute, tzinfo=config.TIMEZONE)  # noqa: E731
+        with mock.patch.object(config, "PRIVACY_STATUS", "public"):
+            self.assertIsNone(youtube.go_live_time(at(7, 9, 17)))  # on time: public now
+            self.assertIsNone(youtube.go_live_time(at(7, 19, 17)))
+            self.assertEqual(youtube.go_live_time(at(7, 3, 10)), at(7, 9))  # a 3 AM run waits for 9 AM
+            self.assertEqual(youtube.go_live_time(at(7, 14, 17)), at(7, 18))
+            self.assertEqual(youtube.go_live_time(at(7, 23, 30)), at(8, 9))  # after the last window: next morning
+            self.assertIsNone(youtube.go_live_time(at(7, 17, 50)))  # 10 minutes away: just go live now
+        with mock.patch.object(config, "PRIVACY_STATUS", "private"):
+            self.assertIsNone(youtube.go_live_time(at(7, 3, 10)))  # test uploads are never scheduled public
+        short = {**SAMPLE, "sources": [p["url"] for p in PACK]}
+        status = youtube.build_body(short, at(7, 9))["status"]
+        self.assertEqual((status["privacyStatus"], status["publishAt"]), ("private", "2026-12-07T03:30:00Z"))
+        self.assertNotIn("publishAt", youtube.build_body(short)["status"])
+
     def test_upload_sends_correct_metadata(self):
         short = {**SAMPLE, "sources": [p["url"] for p in PACK]}
         body = youtube.build_body(short)
