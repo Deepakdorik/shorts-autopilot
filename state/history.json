@@ -369,5 +369,19 @@
     ],
     "news_url": "",
     "style": "story"
+  },
+  {
+    "date": "2026-12-07",
+    "slot": "evening",
+    "topic": "Water vapor in warm air condenses into liquid water droplets when it cools down upon touching the cold mirror surface.",
+    "format": "story",
+    "title": "Hot shower ke baad mirror dhundla kyun hota hai?",
+    "video_id": "0FglDCTekOc",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Condensation",
+      "https://en.wikipedia.org/wiki/Dew_point"
+    ],
+    "news_url": "",
+    "style": "story"
   }
 ]
