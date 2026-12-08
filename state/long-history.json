@@ -138,5 +138,18 @@
       "https://en.wikipedia.org/wiki/Neptune"
     ],
     "news_url": "https://www.sciencedaily.com/releases/2026/12/261201200725.htm"
+  },
+  {
+    "date": "2026-12-09",
+    "slot": "long",
+    "topic": "Saturn's Moon Enceladus and the Natural Separation of Ocean Droplets",
+    "format": "long",
+    "title": "Enceladus Moon Par Alien Life Dhoondna Kyun Hua Aasan",
+    "video_id": "2NNMBhFh7NI",
+    "sources": [
+      "https://www.sciencedaily.com/releases/2026/12/261207182459.htm",
+      "https://en.wikipedia.org/wiki/Enceladus"
+    ],
+    "news_url": "https://www.sciencedaily.com/releases/2026/12/261207182459.htm"
   }
 ]
