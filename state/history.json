@@ -410,5 +410,19 @@
     ],
     "news_url": "",
     "style": "story"
+  },
+  {
+    "date": "2026-12-08",
+    "slot": "evening",
+    "topic": "Ice floats on water because hydrogen bonding creates an expanded crystalline lattice upon freezing, making ice less dense than liquid water.",
+    "format": "story",
+    "title": "Baraf ka tukda paani mein kyun tairta hai?",
+    "video_id": "blYyZF3sDrg",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Ice",
+      "https://en.wikipedia.org/wiki/Properties_of_water"
+    ],
+    "news_url": "",
+    "style": "story"
   }
 ]
