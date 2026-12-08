@@ -14,7 +14,7 @@
       "views": 35,
       "likes": 2,
       "comments": 0,
-      "checked": "2026-12-08T03:40+05:30"
+      "checked": "2026-12-09T02:25+05:30"
     }
   },
   {
@@ -34,7 +34,7 @@
       "views": 20,
       "likes": 1,
       "comments": 0,
-      "checked": "2026-12-08T03:40+05:30"
+      "checked": "2026-12-09T02:25+05:30"
     }
   },
   {
@@ -54,7 +54,7 @@
       "views": 72,
       "likes": 3,
       "comments": 0,
-      "checked": "2026-12-08T03:40+05:30"
+      "checked": "2026-12-09T02:25+05:30"
     }
   },
   {
@@ -73,7 +73,7 @@
       "views": 25,
       "likes": 0,
       "comments": 0,
-      "checked": "2026-12-08T03:40+05:30"
+      "checked": "2026-12-09T02:25+05:30"
     }
   },
   {
@@ -92,7 +92,7 @@
       "views": 22,
       "likes": 0,
       "comments": 0,
-      "checked": "2026-12-08T03:40+05:30"
+      "checked": "2026-12-09T02:25+05:30"
     }
   },
   {
@@ -111,7 +111,7 @@
       "views": 27,
       "likes": 0,
       "comments": 0,
-      "checked": "2026-12-08T03:40+05:30"
+      "checked": "2026-12-09T02:25+05:30"
     }
   },
   {
@@ -130,7 +130,7 @@
       "views": 31,
       "likes": 1,
       "comments": 0,
-      "checked": "2026-12-08T03:40+05:30"
+      "checked": "2026-12-09T02:25+05:30"
     }
   },
   {
@@ -149,7 +149,7 @@
       "views": 163,
       "likes": 1,
       "comments": 0,
-      "checked": "2026-12-08T03:40+05:30"
+      "checked": "2026-12-09T02:25+05:30"
     }
   },
   {
@@ -169,7 +169,7 @@
       "views": 69,
       "likes": 1,
       "comments": 0,
-      "checked": "2026-12-08T03:40+05:30"
+      "checked": "2026-12-09T02:25+05:30"
     }
   },
   {
@@ -189,7 +189,7 @@
       "views": 121,
       "likes": 2,
       "comments": 0,
-      "checked": "2026-12-08T03:40+05:30"
+      "checked": "2026-12-09T02:25+05:30"
     }
   },
   {
@@ -210,7 +210,7 @@
       "views": 1164,
       "likes": 3,
       "comments": 0,
-      "checked": "2026-12-08T03:40+05:30"
+      "checked": "2026-12-09T02:25+05:30"
     }
   },
   {
@@ -231,7 +231,7 @@
       "views": 703,
       "likes": 4,
       "comments": 0,
-      "checked": "2026-12-08T03:40+05:30"
+      "checked": "2026-12-09T02:25+05:30"
     }
   },
   {
@@ -252,7 +252,7 @@
       "views": 441,
       "likes": 5,
       "comments": 0,
-      "checked": "2026-12-08T03:40+05:30"
+      "checked": "2026-12-09T02:25+05:30"
     }
   },
   {
@@ -272,7 +272,7 @@
       "views": 946,
       "likes": 3,
       "comments": 0,
-      "checked": "2026-12-08T03:40+05:30"
+      "checked": "2026-12-09T02:25+05:30"
     }
   },
   {
@@ -289,10 +289,10 @@
     "news_url": "",
     "style": "story",
     "stats": {
-      "views": 310,
+      "views": 309,
       "likes": 2,
       "comments": 0,
-      "checked": "2026-12-08T03:40+05:30"
+      "checked": "2026-12-09T02:25+05:30"
     }
   },
   {
@@ -312,7 +312,7 @@
       "views": 834,
       "likes": 2,
       "comments": 0,
-      "checked": "2026-12-08T03:40+05:30"
+      "checked": "2026-12-09T02:25+05:30"
     }
   },
   {
@@ -333,7 +333,7 @@
       "views": 127,
       "likes": 2,
       "comments": 0,
-      "checked": "2026-12-08T03:40+05:30"
+      "checked": "2026-12-09T02:25+05:30"
     }
   },
   {
@@ -350,10 +350,10 @@
     "news_url": "",
     "style": "story",
     "stats": {
-      "views": 270,
+      "views": 290,
       "likes": 2,
       "comments": 0,
-      "checked": "2026-12-08T03:40+05:30"
+      "checked": "2026-12-09T02:25+05:30"
     }
   },
   {
@@ -370,10 +370,10 @@
     "news_url": "",
     "style": "story",
     "stats": {
-      "views": 64,
+      "views": 84,
       "likes": 1,
       "comments": 0,
-      "checked": "2026-12-08T03:40+05:30"
+      "checked": "2026-12-09T02:25+05:30"
     }
   },
   {
@@ -390,10 +390,10 @@
     "news_url": "",
     "style": "story",
     "stats": {
-      "views": 445,
+      "views": 860,
       "likes": 3,
       "comments": 0,
-      "checked": "2026-12-08T03:40+05:30"
+      "checked": "2026-12-09T02:25+05:30"
     }
   },
   {
@@ -409,7 +409,13 @@
       "https://en.wikipedia.org/wiki/Foam"
     ],
     "news_url": "",
-    "style": "story"
+    "style": "story",
+    "stats": {
+      "views": 88,
+      "likes": 3,
+      "comments": 0,
+      "checked": "2026-12-09T02:25+05:30"
+    }
   },
   {
     "date": "2026-12-08",
@@ -421,6 +427,27 @@
     "sources": [
       "https://en.wikipedia.org/wiki/Ice",
       "https://en.wikipedia.org/wiki/Properties_of_water"
+    ],
+    "news_url": "",
+    "style": "story",
+    "stats": {
+      "views": 185,
+      "likes": 2,
+      "comments": 0,
+      "checked": "2026-12-09T02:25+05:30"
+    }
+  },
+  {
+    "date": "2026-12-09",
+    "slot": "morning",
+    "topic": "Wet cloth appears darker because water inside the fibers reduces light scattering back to the viewer.",
+    "format": "story",
+    "title": "Paani girne par kapda dark kyun hota hai?",
+    "video_id": "bsIzwc4gCc0",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Diffuse_reflection",
+      "https://en.wikipedia.org/wiki/Refractive_index",
+      "https://en.wikipedia.org/wiki/Scattering"
     ],
     "news_url": "",
     "style": "story"

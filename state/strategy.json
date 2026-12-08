@@ -1,12 +1,11 @@
 {
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "diagnosis": [
-    "Relatable everyday household objects and occurrences (ceiling fan, sliced apple, soap bubbles, phone charging) dominated view counts, capturing between 441 and 1,164 views.",
-    "Conversational Hinglish title framing using natural question endings ('kyun hota hai?', 'kyun reh jaata hai?') performed far better than declarative or technical headlines.",
-    "Abstract, niche subjects and titles containing technical metrics or obscure wildlife ('72.8 mN/m tension', 'legless gecko', 'Red Sea underwater lakes') performed poorest, all generating under 35 views.",
-    "Among eligible formats, myth_buster (average 99 views) and size_shock (72 views) performed best, while what_if (20 views) and true_or_false (22 views) saw the lowest traction, although format sample sizes remain limited (1-2 videos each)."
+    "Everyday household and sensory observations (ceiling fans, cut apples, fogged mirrors, soap bubbles, phone heat) generated the highest views (700-1164 views), whereas abstract astrophysics and niche wildlife topics struggled below 75 views.",
+    "Conversational Hindi question titles ending in '...kyun hota hai?' strongly outperformed titles featuring technical units (e.g., '72.8 mN/m') or academic language.",
+    "Among specific tested formats, myth_buster (avg 99 views) and size_shock (avg 72 views) outpaced what_if (20 views) and true_or_false (22 views), though non-story formats have very low sample sizes (1-2 videos each)."
   ],
-  "plan": "Lean strictly into familiar everyday science, kitchen mechanics, and consumer tech puzzles viewers touch daily. Hook viewers in the first second by stating the core paradox directly over footage of the item in action. Maintain conversational Hinglish titles ending in '...kyun hota hai?' without technical jargon or units. Adapt these everyday phenomena into myth_buster and size_shock structures to maintain format diversity. ONE new thing to test this week: introduce an unexpected, tactile everyday analogy in the opening line (such as comparing a force or temperature to an everyday kitchen object) to measure whether concrete physical comparisons boost viewer engagement.",
+  "plan": "Focus entirely on everyday household science, kitchen mechanics, and consumer tech puzzles that viewers see or touch daily. Frame titles as conversational questions ending in '...kyun hota hai?' without technical units or jargon. Open the first second by stating the paradox directly over a close-up visual of the object in action. Integrate these everyday concepts into myth_buster and size_shock formats to maintain format variety while building on familiar themes. ONE new thing to test this week: add an on-screen timer or countdown visual during a 5-second physical demonstration at the start of the Short to measure whether visual pacing urgency improves completion rate.",
   "favour_formats": [
     "myth_buster",
     "size_shock"
@@ -27,9 +26,9 @@
       "views": 946
     },
     {
-      "title": "Sabun ka bulbula hamesha gol kyun hota hai?",
-      "topic": "Soap bubbles become spherical because surface tension forces the liquid film to minimize its surface area for a given volume of enclosed air.",
-      "views": 834
+      "title": "Hot shower ke baad mirror dhundla kyun hota hai?",
+      "topic": "Water vapor in warm air condenses into liquid water droplets when it cools down upon touching the cold mirror surface.",
+      "views": 860
     }
   ]
 }
