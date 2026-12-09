@@ -74,12 +74,14 @@ def _dry(text: str) -> np.ndarray:
 
 
 def synthesize(short: dict) -> list[np.ndarray]:
+    """One clip per scene, then one more for the thank-you-and-subscribe line at the end."""
     scenes = short["scenes"]
+    lines = [scene["voice_text"].strip() for scene in scenes] + [config.OUTRO_VOICE]
     if config.TTS_PROVIDER == "dry":
-        return [_dry(scene["caption"]) for scene in scenes]
+        return [_dry(scene["caption"]) for scene in scenes] + [_dry(config.OUTRO_VOICE)]
     if config.TTS_PROVIDER != "gemini":
         raise ValueError(f"Unknown TTS_PROVIDER: {config.TTS_PROVIDER}")
     # One request per video keeps daily use far inside the free limit
     style = config.STORY_TTS_STYLE if short.get("style") == "story" else config.TTS_STYLE
-    narration = _gemini("\n".join(scene["voice_text"].strip() for scene in scenes), style)
-    return split_scenes(narration, [len(scene["voice_text"]) for scene in scenes])
+    narration = _gemini("\n".join(lines), style)
+    return split_scenes(narration, [len(line) for line in lines])

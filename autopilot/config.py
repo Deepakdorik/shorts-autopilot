@@ -50,6 +50,10 @@ MAX_ATTEMPTS = 3
 TTS_PROVIDER = os.getenv("TTS_PROVIDER", "gemini")
 TTS_VOICE = "Charon"
 TTS_STYLE = "a curious, warm Indian science explainer speaking natural Hinglish at a lively pace"
+# Said at the very end of every Short, over a big Subscribe button (kept short: every extra second at the end lowers
+# the share of viewers who watch to the end)
+OUTRO_VOICE = "Thank you! Aise aur science ke sach jaanne ke liye, subscribe karo!"
+OUTRO_LINE = "Aise aur science ke sach ke liye"
 TTS_SAMPLE_RATE = 24000
 
 # Free public science sources

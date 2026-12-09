@@ -407,6 +407,29 @@ def draw_scene(stage: Stage, scene: dict, scene_time: float, duration: float, to
     return image
 
 
+SUBSCRIBE_RED = (230, 33, 23)
+
+
+def draw_outro(stage: Stage, t: float, total_time: float, total: float) -> Image.Image:
+    """The closing card after the explainer: a big thank-you and a red Subscribe button that pops in and pulses."""
+    image = stage.frame_base(total_time)
+    draw = ImageDraw.Draw(image, "RGBA")
+    middle = (SAFE_LEFT + SAFE_RIGHT) / 2
+    grow = pop(t / .3)
+    size = min(110, 860 * 110 / max(1, heavy(110).getlength("THANK YOU!")))
+    label(draw, middle, 470, "THANK YOU!", heavy(int(size * max(.3, grow))), stage.accent)
+    label(draw, middle, 600, config.OUTRO_LINE, fit(config.OUTRO_LINE, SAFE_RIGHT - SAFE_LEFT, 56))
+    press = pop(max(0.0, t - .25) / .3)
+    pulse = 1 + .05 * math.sin(max(0.0, t - .6) * 9) * (t > .6)
+    width, height = 560 * press * pulse, 140 * press * pulse
+    cy = 860
+    if press > .05:
+        rrect(image, middle - width / 2, cy - height / 2, width, height, height / 2, SUBSCRIBE_RED)
+        label(draw, middle, cy, "SUBSCRIBE", heavy(max(10, int(70 * press * pulse))))
+    rrect(image, 0, 0, max(2, W * total_time / total), 8, 0, stage.accent)
+    return image
+
+
 def make_music(seed: int, seconds: float, rate: int) -> np.ndarray:
     """A quiet original pad, different for each video, so there is no Content ID risk."""
     rng = random.Random(seed)
@@ -480,8 +503,11 @@ def render(short: dict, clips: list[np.ndarray], out_path: Path, rate: int = con
             now = frame / config.FPS
             while scene_index < len(durations) - 1 and now >= starts[scene_index + 1]:
                 scene_index += 1
-            image = draw_scene(stage, short["scenes"][scene_index], now - starts[scene_index],
-                               durations[scene_index], now, total)
+            if scene_index >= len(short["scenes"]):  # the thank-you-and-subscribe line after the explainer
+                image = draw_outro(stage, now - starts[scene_index], now, total)
+            else:
+                image = draw_scene(stage, short["scenes"][scene_index], now - starts[scene_index],
+                                   durations[scene_index], now, total)
             ffmpeg.stdin.write(image.tobytes())
     finally:
         ffmpeg.stdin.close()
