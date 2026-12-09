@@ -451,5 +451,19 @@
     ],
     "news_url": "",
     "style": "story"
+  },
+  {
+    "date": "2026-12-09",
+    "slot": "evening",
+    "topic": "Uneven thermal expansion creates internal strain that fractures glass when hot water is poured inside.",
+    "format": "story",
+    "title": "Garam paani daalte hi kanch crack kyun hota hai?",
+    "video_id": "Uq1ri3B7664",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Thermal_shock",
+      "https://en.wikipedia.org/wiki/Thermal_expansion"
+    ],
+    "news_url": "",
+    "style": "story"
   }
 ]
