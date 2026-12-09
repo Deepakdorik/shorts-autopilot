@@ -65,6 +65,22 @@ class StoryChecks(unittest.TestCase):
 
 
 class StoryVideo(unittest.TestCase):
+    def test_every_short_ends_with_thank_you_and_subscribe(self):
+        from autopilot import render, voice
+
+        with mock.patch.object(config, "TTS_PROVIDER", "dry"):
+            clips = voice.synthesize(story())
+        self.assertEqual(len(clips), len(story()["scenes"]) + 1)  # one extra clip for the spoken thank-you
+        self.assertIn("subscribe", config.OUTRO_VOICE.lower())
+        _, durations = toon_render.mix_audio(clips, story(), 1, config.TTS_SAMPLE_RATE)
+        self.assertEqual(len(durations), len(story()["scenes"]) + 1)
+        card = toon_render.draw_outro(toon_render.Stage(story()), 1.0, 2.5, .5, 30.0, 31.0)
+        self.assertEqual(card.getpixel((config.WIDTH // 2 - 30, toon_render.CAPTION_Y + 60 - 50)),
+                         toon_render.SUBSCRIBE_RED)
+        facts = json.loads((config.ROOT / "fixtures" / "sample.json").read_text(encoding="utf-8"))
+        card = render.draw_outro(render.Stage(facts), 1.0, 30.0, 31.0)
+        self.assertEqual(card.getpixel((config.WIDTH // 2 - 30, 860 - 50)), render.SUBSCRIBE_RED)
+
     def test_every_scene_draws(self):
         stage = toon_render.Stage(story())
         scenes = story()["scenes"]

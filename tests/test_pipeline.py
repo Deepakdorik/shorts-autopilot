@@ -256,7 +256,8 @@ class Voice(unittest.TestCase):
     def test_gemini_wav_is_decoded_and_split(self):
         rate = config.TTS_SAMPLE_RATE
         tone = (np.sin(np.arange(rate * 3) / 8) * 12000).astype(np.int16)
-        pcm = np.concatenate([tone, np.zeros(rate // 3, dtype=np.int16), tone])
+        gap = np.zeros(rate // 3, dtype=np.int16)
+        pcm = np.concatenate([tone, gap, tone, gap, tone])  # two scenes, then the thank-you line
         buffer = io.BytesIO()
         with wave.open(buffer, "wb") as output:
             output.setnchannels(1)
@@ -268,8 +269,10 @@ class Voice(unittest.TestCase):
         short = {"scenes": [{"voice_text": "क" * 10, "caption": "a"}, {"voice_text": "ख" * 10, "caption": "b"}]}
         with mock.patch.dict(os.environ, {"GEMINI_API_KEY": "test-key"}), \
                 mock.patch.object(config, "TTS_PROVIDER", "gemini"), \
+                mock.patch.object(config, "OUTRO_VOICE", "ग" * 10), \
                 mock.patch.object(voice.requests, "post", return_value=FakeResponse(payload)):
             clips = voice.synthesize(short)
+        self.assertEqual(len(clips), 3)  # one per scene, then the spoken thank-you
         self.assertEqual(sum(len(clip) for clip in clips), len(pcm))
         self.assertLess(abs(len(clips[0]) - (rate * 3 + rate // 6)), rate // 5)
 
