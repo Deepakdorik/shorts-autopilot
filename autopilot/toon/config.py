@@ -5,6 +5,7 @@ WIDTH, HEIGHT, FPS = channel.WIDTH, channel.HEIGHT, channel.FPS
 MIN_SECONDS, MAX_SECONDS = channel.MIN_SECONDS, channel.MAX_SECONDS
 TTS_SAMPLE_RATE = channel.TTS_SAMPLE_RATE
 SERIES_NAME = channel.CHANNEL_NAME
+OUTRO_LINE = channel.OUTRO_LINE  # under "THANK YOU!" on the closing card
 
 # The series chip on screen ("KYUN? KAISE? • EP 4")
 PILLARS = {"why": {"label": "Kyun? Kaise?"}}

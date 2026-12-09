@@ -728,6 +728,49 @@ def draw_scene(stage: Stage, scene: dict, scene_time: float, duration: float, ta
     return image
 
 
+SUBSCRIBE_RED = (230, 33, 23)
+
+
+def outro_host(stage: Stage) -> str:
+    """The main character: whoever speaks first on screen."""
+    for scene in stage.story["scenes"]:
+        if scene["speaker"] in stage.home:
+            return scene["speaker"]
+    return stage.cast[0]
+
+
+def draw_outro(stage: Stage, t: float, duration: float, talk: float, total_time: float, total: float) -> Image.Image:
+    """The closing card after the story: the main character waves and says thank you over a big red Subscribe
+    button."""
+    settings = [scene["setting"] for scene in stage.story["scenes"] if scene["setting"] != "black"]
+    world = (background(settings[-1], stage.theme["name"]).copy() if settings
+             else Image.new("RGBA", (W, H), (20, 18, 30, 255)))
+    world.paste((12, 10, 20), (0, 0, W, H), Image.new("L", (W, H), 140))  # dim the scenery so the words stand out
+    layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    bounce = -abs(math.sin(total_time * 9)) * 10 * talk
+    draw_person(layer, stage.looks[outro_host(stage)], W / 2, GROUND - 40 + bounce, stage.scale * 1.05, "happy", talk,
+                0, (total_time % 3.4) < .12, "wave", total_time)
+    _place(world, layer, 1 + .03 * talk * math.sin(total_time * 18))
+    image = world.convert("RGB")
+    draw = ImageDraw.Draw(image, "RGBA")
+    middle = (SAFE_LEFT + SAFE_RIGHT) / 2
+    grow = pop(t / .3)
+    size = min(110, 860 * 110 / max(1, heavy(110).getlength("THANK YOU!")))
+    rrect(image, SAFE_LEFT - 10, 230, SAFE_RIGHT - SAFE_LEFT + 20, 300, 34, (20, 18, 30), 225)
+    label(draw, middle, 320, "THANK YOU!", heavy(int(size * max(.3, grow))), stage.accent)
+    label(draw, middle, 455, config.OUTRO_LINE, fit(config.OUTRO_LINE, SAFE_RIGHT - SAFE_LEFT - 20, 52))
+    # The button pops in a moment later, then pulses like it is being tapped
+    press = pop(max(0.0, t - .25) / .3)
+    pulse = 1 + .05 * math.sin(max(0.0, t - .6) * 9) * (t > .6)
+    width, height = 560 * press * pulse, 140 * press * pulse
+    cy = CAPTION_Y + 60
+    if press > .05:
+        rrect(image, middle - width / 2, cy - height / 2, width, height, height / 2, SUBSCRIBE_RED)
+        label(draw, middle, cy, "SUBSCRIBE", heavy(max(10, int(70 * press * pulse))))
+    rrect(image, 0, 0, max(2, W * total_time / total), 8, 0, stage.accent)
+    return image
+
+
 # ---------- audio ----------
 
 def make_music(seed: int, seconds: float, rate: int) -> np.ndarray:
@@ -824,7 +867,10 @@ def mix_audio(clips: list[np.ndarray], story: dict, seed: int, rate: int):
         if scene["emotion"] in (*STRONG, "confused") or has_card(scene):
             effects.append((start + .05, pop_sound(rate)))
         previous = scene
-    effects.append((starts[-1] + durations[-1] - .9, chime(rate)))
+    last = len(story["scenes"]) - 1  # the thank-you line, when there is one, comes after this
+    effects.append((starts[last] + durations[last] - .9, chime(rate)))
+    if len(clips) > len(story["scenes"]):
+        effects.append((starts[-1] + .05, pop_sound(rate)))  # the Subscribe button popping in
     for start, sound in effects:
         at = max(0, int(start * rate))
         end = min(len(mixed), at + len(sound))
@@ -884,6 +930,9 @@ def render(story: dict, clips: list[np.ndarray], out_path: Path, rate: int = con
             track = tracks[index]
             talk = float(track[min(len(track) - 1, int(local * config.FPS))])
             scenes = story["scenes"]
+            if index >= len(scenes):  # the thank-you-and-subscribe line after the story
+                ffmpeg.stdin.write(draw_outro(stage, local, durations[index], talk, now, total).tobytes())
+                continue
             image = draw_scene(stage, scenes[index], local, durations[index], talk, now, total, index == 0,
                                scenes[index - 1] if index else None, index == len(scenes) - 1)
             ffmpeg.stdin.write(image.tobytes())
