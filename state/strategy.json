@@ -1,11 +1,12 @@
 {
-  "updated": "2026-12-09",
+  "updated": "2026-12-10",
   "diagnosis": [
-    "Everyday household and sensory observations (ceiling fans, cut apples, fogged mirrors, soap bubbles, phone heat) generated the highest views (700-1164 views), whereas abstract astrophysics and niche wildlife topics struggled below 75 views.",
-    "Conversational Hindi question titles ending in '...kyun hota hai?' strongly outperformed titles featuring technical units (e.g., '72.8 mN/m') or academic language.",
-    "Among specific tested formats, myth_buster (avg 99 views) and size_shock (avg 72 views) outpaced what_if (20 views) and true_or_false (22 views), though non-story formats have very low sample sizes (1-2 videos each)."
+    "Everyday household objects and domestic puzzles (ceiling fan, cut apple, steamy mirror, soap bubble) dominated performance, generating all videos over 700 views.",
+    "Conversational titles framed around immediate curiosity (specifically ending in '...kyun hota hai?') consistently outperformed technical titles with metrics or niche jargon (like '72.8 mN/m' or '1,770m').",
+    "Abstract science, deep-sea biology, and speculative topics (e.g., gravity messaging, narwhal tusks, legless geckos) performed weakest, all staying under 35 views.",
+    "Among tested format tags, myth_buster (avg 99 views) and size_shock (72 views) beat what_if (20 views) and true_or_false (22 views), though sample sizes per tagged format remain very small at 1-2 videos each."
   ],
-  "plan": "Focus entirely on everyday household science, kitchen mechanics, and consumer tech puzzles that viewers see or touch daily. Frame titles as conversational questions ending in '...kyun hota hai?' without technical units or jargon. Open the first second by stating the paradox directly over a close-up visual of the object in action. Integrate these everyday concepts into myth_buster and size_shock formats to maintain format variety while building on familiar themes. ONE new thing to test this week: add an on-screen timer or countdown visual during a 5-second physical demonstration at the start of the Short to measure whether visual pacing urgency improves completion rate.",
+  "plan": "Lean entirely into everyday household science, kitchen mechanics, and familiar domestic objects viewers interact with daily. Open every Short within the first two seconds showing the object in action while voicing the core paradox in simple Hinglish. Keep titles strictly formatted around natural conversational queries ending in '...kyun hota hai?' without technical units or jargon. Package these domestic topics using myth_buster and size_shock formats to satisfy format diversity. ONE new thing to test this week: include an immediate 'Ghar pe abhi dekho' micro-action callout in the first 3 seconds, asking viewers to check a nearby item or surface, to measure whether physical engagement increases completion rates.",
   "favour_formats": [
     "myth_buster",
     "size_shock"
@@ -16,11 +17,6 @@
   ],
   "winners": [
     {
-      "title": "Ceiling fan ke blades hamesha tede kyun hote hain?",
-      "topic": "Ceiling fan blades are twisted like an airfoil so that the thrust remains approximately constant along the length of the blade.",
-      "views": 1164
-    },
-    {
       "title": "Seb kaatne ke baad brown kyun hota hai?",
       "topic": "Polyphenol oxidase reacts with oxygen to form brown melanin pigments on damaged apple surfaces.",
       "views": 946
@@ -28,7 +24,12 @@
     {
       "title": "Hot shower ke baad mirror dhundla kyun hota hai?",
       "topic": "Water vapor in warm air condenses into liquid water droplets when it cools down upon touching the cold mirror surface.",
-      "views": 860
+      "views": 930
+    },
+    {
+      "title": "Sabun ka bulbula hamesha gol kyun hota hai?",
+      "topic": "Soap bubbles become spherical because surface tension forces the liquid film to minimize its surface area for a given volume of enclosed air.",
+      "views": 834
     }
   ]
 }

@@ -1,16 +1,17 @@
-# Weekly review: 2026-12-09
+# Weekly review: 2026-12-10
 
 Made automatically from YouTube view counts. The plan below steers the next 7 days of Shorts.
 
 ## Why some Shorts did better
 
-- Everyday household and sensory observations (ceiling fans, cut apples, fogged mirrors, soap bubbles, phone heat) generated the highest views (700-1164 views), whereas abstract astrophysics and niche wildlife topics struggled below 75 views.
-- Conversational Hindi question titles ending in '...kyun hota hai?' strongly outperformed titles featuring technical units (e.g., '72.8 mN/m') or academic language.
-- Among specific tested formats, myth_buster (avg 99 views) and size_shock (avg 72 views) outpaced what_if (20 views) and true_or_false (22 views), though non-story formats have very low sample sizes (1-2 videos each).
+- Everyday household objects and domestic puzzles (ceiling fan, cut apple, steamy mirror, soap bubble) dominated performance, generating all videos over 700 views.
+- Conversational titles framed around immediate curiosity (specifically ending in '...kyun hota hai?') consistently outperformed technical titles with metrics or niche jargon (like '72.8 mN/m' or '1,770m').
+- Abstract science, deep-sea biology, and speculative topics (e.g., gravity messaging, narwhal tusks, legless geckos) performed weakest, all staying under 35 views.
+- Among tested format tags, myth_buster (avg 99 views) and size_shock (72 views) beat what_if (20 views) and true_or_false (22 views), though sample sizes per tagged format remain very small at 1-2 videos each.
 
 ## Plan for the next 7 days
 
-Focus entirely on everyday household science, kitchen mechanics, and consumer tech puzzles that viewers see or touch daily. Frame titles as conversational questions ending in '...kyun hota hai?' without technical units or jargon. Open the first second by stating the paradox directly over a close-up visual of the object in action. Integrate these everyday concepts into myth_buster and size_shock formats to maintain format variety while building on familiar themes. ONE new thing to test this week: add an on-screen timer or countdown visual during a 5-second physical demonstration at the start of the Short to measure whether visual pacing urgency improves completion rate.
+Lean entirely into everyday household science, kitchen mechanics, and familiar domestic objects viewers interact with daily. Open every Short within the first two seconds showing the object in action while voicing the core paradox in simple Hinglish. Keep titles strictly formatted around natural conversational queries ending in '...kyun hota hai?' without technical units or jargon. Package these domestic topics using myth_buster and size_shock formats to satisfy format diversity. ONE new thing to test this week: include an immediate 'Ghar pe abhi dekho' micro-action callout in the first 3 seconds, asking viewers to check a nearby item or surface, to measure whether physical engagement increases completion rates.
 
 Shown more often: myth_buster, size_shock. Shown less often: what_if, true_or_false.
 
@@ -32,15 +33,17 @@ Shown more often: myth_buster, size_shock. Shown less often: what_if, true_or_fa
 |---|---|---|---|---|---|
 | 2026-12-02 | 1164 | 3 | 0 | story | Ceiling fan ke blades hamesha tede kyun hote hain? |
 | 2026-12-04 | 946 | 3 | 0 | story | Seb kaatne ke baad brown kyun hota hai? |
-| 2026-12-07 | 860 | 3 | 0 | story | Hot shower ke baad mirror dhundla kyun hota hai? |
+| 2026-12-07 | 930 | 3 | 0 | story | Hot shower ke baad mirror dhundla kyun hota hai? |
 | 2026-12-05 | 834 | 2 | 0 | story | Sabun ka bulbula hamesha gol kyun hota hai? |
 | 2026-12-03 | 703 | 4 | 0 | story | Phone charge hone par garam kyun hota hai? |
 | 2026-12-04 | 441 | 5 | 0 | story | Microwave mein khana andar se thanda kyun reh jaata hai? |
 | 2026-12-05 | 309 | 2 | 0 | story | Pressure cooker mein khana jaldi kyun pakta hai? |
 | 2026-12-06 | 290 | 2 | 0 | story | Induction chulha sirf bartan kyun garam karta hai? |
+| 2026-12-08 | 211 | 2 | 0 | story | Baraf ka tukda paani mein kyun tairta hai? |
 | 2026-11-29 | 163 | 1 | 0 | myth_buster | Magnet candle flame ko door dhakelta hai |
 | 2026-12-06 | 127 | 2 | 0 | story | Phone ka transparent cover peela kyun hota hai? |
-| 2026-12-02 | 121 | 2 | 0 | story | Garam tawa par paani kyun tairta hai? |
+| 2026-12-02 | 122 | 2 | 0 | story | Garam tawa par paani kyun tairta hai? |
+| 2026-12-08 | 113 | 3 | 0 | story | Doodh ubal kar bahar kyun girta hai? |
 | 2026-12-07 | 84 | 1 | 0 | story | Matke mein paani thanda kaise hota hai? |
 | 2026-11-27 | 72 | 3 | 0 | size_shock | 65 saal ka orca whale atomic bomb tests se mila |
 | 2026-11-30 | 69 | 1 | 0 | story | Kya sabhi glass sach mein transparent hote hain? |
