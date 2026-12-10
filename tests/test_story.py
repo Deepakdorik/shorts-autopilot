@@ -14,6 +14,9 @@ PACK = [{"title": "Pressure cooking", "url": "https://en.wikipedia.org/wiki/Pres
         {"title": "Boiling point", "url": "https://en.wikipedia.org/wiki/Boiling_point", "text": "y" * 500}]
 
 
+VIRAL = {"hook": 9, "relatable": 8, "emotion": 8, "escalation": 8, "ending": 9, "title": 8, "fixes": []}
+
+
 def story() -> dict:
     return json.loads(json.dumps(STORY))
 
@@ -153,7 +156,8 @@ class StoryFlow(unittest.TestCase):
                 mock.patch.object(brain, "pick_question", return_value=question),
                 mock.patch.object(sources, "wiki_pack", return_value=pack),
                 mock.patch.object(brain, "write_story_short", return_value=json.loads(json.dumps(core))),
-                mock.patch.object(brain, "fact_check", return_value=verdict)]
+                mock.patch.object(brain, "fact_check", return_value=verdict),
+                mock.patch.object(brain, "viral_check", return_value={**VIRAL, "average": 8.5, "lowest": 8})]
 
     def test_story_passes_checks_and_fact_check(self):
         patches = self.patches(PACK)
@@ -184,10 +188,34 @@ class StoryFlow(unittest.TestCase):
             for patch in patches:
                 patch.stop()
         self.assertEqual(mocks[3].call_count, 1)  # written once
-        self.assertEqual(mocks[5].call_count, 1)  # then fixed once
+        self.assertEqual(mocks[6].call_count, 1)  # then fixed once
         self.assertEqual((short["style"], len(short["scenes"])), ("story", len(STORY["scenes"])))
         self.assertTrue(run.story_revisable(["needs 7 to 10 short scenes, got 6"]))
         self.assertFalse(run.story_revisable(["blocked topic word: virus"]))
+
+    def test_viral_qc_rewrites_weak_stories(self):
+        weak = {**VIRAL, "hook": 5, "average": 6.0, "lowest": 5, "fixes": ["open on the cooker exploding"]}
+        strong = {**VIRAL, "average": 8.5, "lowest": 8}
+        patches = self.patches(PACK)
+        patches[5] = mock.patch.object(brain, "viral_check", side_effect=[weak, strong])
+        mocks = [patch.start() for patch in patches]
+        try:
+            run.create_story_short(None, None, [], {})
+        finally:
+            for patch in patches:
+                patch.stop()
+        self.assertEqual(mocks[3].call_count, 2)  # the weak story was rewritten
+        self.assertIn("open on the cooker exploding", mocks[3].call_args_list[1].args[4])
+        patches = self.patches(PACK)
+        patches[5] = mock.patch.object(brain, "viral_check", return_value=weak)
+        for patch in patches:
+            patch.start()
+        try:
+            with self.assertRaises(RuntimeError):
+                run.create_story_short(None, None, [], {})  # never good enough: the slot is skipped
+        finally:
+            for patch in patches:
+                patch.stop()
 
     def test_too_few_sources_is_never_written(self):
         patches = self.patches(PACK[:1])
