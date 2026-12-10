@@ -1,14 +1,8 @@
 name: Daily Long Video
 
 on:
-  schedule:
-    # GitHub uses UTC. This is 1:52 PM India time: just after the free AI limit resets (about 1:30 PM), so the
-    # long video gets fresh requests before the Shorts use them up. It is posted about the same time as before.
-    - cron: "22 8 * * *"
-    # Backups at 5:37 PM and 9:07 PM India time, in case GitHub delays or skips a run or the AI is overloaded.
-    # They do nothing if today's long video is already uploaded.
-    - cron: "7 12 * * *"
-    - cron: "37 15 * * *"
+  # Paused on 9 Dec 2026 at the owner's request: the long videos got almost no views, and their free AI and
+  # upload quota now goes to more Shorts. It only runs if started by hand from the Actions tab.
   workflow_dispatch:
 
 concurrency:
