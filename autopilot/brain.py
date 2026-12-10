@@ -314,6 +314,11 @@ when to stop, why we get goosebumps, why onions make us cry, why a ceiling fan's
 batter rises overnight. Engineering, physics, nature, animals, the human body (how it works, never health
 advice), inventions and true history all work. Pick our own angle: never reuse a question another channel is
 known for.
+What science Shorts with millions of views have in common, so pick a question with all of these: almost everyone
+has seen the thing themselves (in the kitchen, on the road, in their own body, in animals), a 12-word question
+makes them think "haan yaar, kyun?", and the true answer is so surprising that people say "kya!" and send it to a
+friend. Prefer "what would happen if...", "why does your body...", and "this everyday thing hides a secret" over
+textbook topics; our mirror question got ten times the views of a plain one.
 {_strategy_block(plan)}
 Most-viewed videos in India right now, with their views. Notice what people are curious about today and which
 question styles get the most views; never copy a title word for word:
