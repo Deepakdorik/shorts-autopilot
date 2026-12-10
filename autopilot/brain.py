@@ -471,3 +471,48 @@ problems lists each issue, or is empty. supporting_urls lists the source URLs th
         matched = list(dict.fromkeys(page["url"] for page in pack))
     verdict["supporting_urls"] = matched  # invented links are never kept
     return verdict
+
+
+VIRAL_FIELDS = ("hook", "relatable", "emotion", "escalation", "ending", "title")
+VIRAL_SCHEMA = {
+    "type": "object",
+    "required": [*VIRAL_FIELDS, "fixes"],
+    "properties": {**{field: {"type": "integer"} for field in VIRAL_FIELDS},
+                   "fixes": {"type": "array", "items": {"type": "string"}}},
+}
+
+
+def viral_check(session, short: dict) -> dict:
+    """A second, harsher judge: would this Short really get views? Returns 1-10 scores, their average and fixes."""
+    script = json.dumps({
+        "title": short["title"],
+        "thumbnail_words": short.get("thumbnail_text", ""),
+        "lines": [f"{scene.get('speaker', 'narrator')}: {scene['caption']}" for scene in short["scenes"]],
+    }, ensure_ascii=False)
+    verdict = ask(session, f"""You run a Hindi science and curiosity YouTube Shorts channel whose Shorts regularly get
+millions of views, and you earn your living from views, subscribers and ad money. Judge this Short exactly as
+viewers would: in the Shorts feed, with a thumb ready to swipe away. The curiosity Shorts that get millions of views
+ask something everyone has noticed but never understood, open on a moment of surprise, and end on a "kya!" answer
+people forward to a friend.
+
+<short>
+{script}
+</short>
+
+Score each from 1 to 10, harshly; 8 means "as strong as those million-view Shorts", 5 means "most people swipe":
+- hook: the first line and first second. Would a scrolling viewer stop?
+- relatable: has a typical Hindi-speaking viewer seen this thing in their own life?
+- emotion: how strong the curiosity, surprise or fun is.
+- escalation: every scene adds something new, no slow or textbook lines.
+- ending: an answer so surprising people replay it, comment or forward it.
+- title: would people tap and search for this title?
+fixes: for every score under 8, one concrete rewrite instruction (what to change and how), most important first.
+Never ask to change any fact.""", VIRAL_SCHEMA)
+    scores = [max(1, min(10, int(verdict[field]))) for field in VIRAL_FIELDS]
+    verdict["average"] = round(sum(scores) / len(scores), 2)
+    verdict["lowest"] = min(scores)
+    return verdict
+
+
+def viral_passes(verdict: dict) -> bool:
+    return verdict["average"] >= config.VIRAL_PASS_AVERAGE and verdict["lowest"] >= config.VIRAL_PASS_MIN

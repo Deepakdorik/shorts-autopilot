@@ -44,7 +44,14 @@ TEXT_MODELS = ("gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite", 
 TTS_MODELS = ("gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts")
 # If every model is busy (429/500/503), wait this many seconds and try them all again
 RETRY_WAITS = (0, 60, 180, 420)  # about 11 minutes in all: busy spikes often pass
-MAX_ATTEMPTS = 3
+MAX_ATTEMPTS = 4  # one more rewrite, because the viral QC now rejects weak stories
+# Viral QC (story Shorts): after the fact-check, a second judge scores the Short like a top Hindi curiosity creator
+# (1 to 10 on hook, relatability, emotion, escalation, ending and title). It is posted only if the average is at
+# least VIRAL_PASS_AVERAGE with no score under VIRAL_PASS_MIN; otherwise it is rewritten with the judge's fixes. If
+# no attempt passes, the best fact-checked one is still posted when it averages at least VIRAL_FALLBACK_AVERAGE.
+VIRAL_PASS_AVERAGE = 8.0
+VIRAL_PASS_MIN = 7
+VIRAL_FALLBACK_AVERAGE = 7.0
 
 # Voice: "gemini" for real uploads, "dry" for silent local test renders
 TTS_PROVIDER = os.getenv("TTS_PROVIDER", "gemini")

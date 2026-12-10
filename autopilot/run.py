@@ -96,6 +96,7 @@ def create_story_short(session, youtube, entries: list[dict], strategy: dict | N
     trending = trends.popular_titles(youtube)
     past_topics = [f"{entry['topic']} ({entry.get('title', '')})" for entry in entries]
     feedback = ""
+    best, best_score = None, 0.0  # the best fact-checked Short, in case none reaches the viral bar
     for attempt in range(1, config.MAX_ATTEMPTS + 1):
         seed = random.SystemRandom().randrange(1, 2**31)
         cast = casting.generate(seed, "why")
@@ -139,12 +140,30 @@ def create_story_short(session, youtube, entries: list[dict], strategy: dict | N
             continue
         print(f"Fact-check: {'approved' if verdict['approved'] else 'not approved'}, "
               f"{len(verdict['problems'])} problems, {len(verdict['supporting_urls'])} matching sources")
-        if verdict["approved"] and len(verdict["supporting_urls"]) >= 2:
-            short["format"] = "story"
-            short["sources"] = verdict["supporting_urls"]
+        if not (verdict["approved"] and len(verdict["supporting_urls"]) >= 2):
+            feedback = "; ".join(verdict["problems"]) or "Not enough sources support the script."
+            print(f"Rejected by fact-check: {feedback}")
+            continue
+        short["format"] = "story"
+        short["sources"] = verdict["supporting_urls"]
+        try:
+            viral = brain.viral_check(session, short)
+        except brain.BadAnswer as error:
+            print(f"Viral QC answer unusable ({error}); keeping the fact-check's approval only")
+            viral = {"average": config.VIRAL_FALLBACK_AVERAGE, "lowest": 0, "fixes": []}
+        print(f"Viral QC: average {viral['average']} "
+              f"({', '.join(f'{f} {viral[f]}' for f in brain.VIRAL_FIELDS if f in viral)})")
+        if brain.viral_passes(viral):
             return short
-        feedback = "; ".join(verdict["problems"]) or "Not enough sources support the script."
-        print(f"Rejected by fact-check: {feedback}")
+        if viral["average"] > best_score:
+            best, best_score = short, viral["average"]
+        feedback = ("A top Hindi curiosity creator says this would not go viral yet. Pick a question with more mass "
+                    "curiosity or rewrite with these fixes: "
+                    + "; ".join(viral.get("fixes") or ["make the hook, surprise and ending much stronger"]))
+        print(f"Rejected by viral QC: {feedback}")
+    if best is not None and best_score >= config.VIRAL_FALLBACK_AVERAGE:
+        print(f"No attempt reached the viral bar; posting the best one (viral {best_score}): {best['title']}")
+        return best
     raise RuntimeError(f"No story Short passed the checks after {config.MAX_ATTEMPTS} attempts")
 
 
