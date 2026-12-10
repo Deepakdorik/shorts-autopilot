@@ -151,5 +151,19 @@
       "https://en.wikipedia.org/wiki/Enceladus"
     ],
     "news_url": "https://www.sciencedaily.com/releases/2026/12/261207182459.htm"
+  },
+  {
+    "date": "2026-12-10",
+    "slot": "long",
+    "topic": "AI Energy Consumption Across Different Languages",
+    "format": "long",
+    "title": "AI Language Energy: Hindi Mein Kyun Kharch Hoti Hai 8 Guna Bijli?",
+    "video_id": "Ev_t8Cyn22Q",
+    "sources": [
+      "https://www.sciencenews.org/article/ai-question-languages-energy-english",
+      "https://en.wikipedia.org/wiki/Byte-pair_encoding",
+      "https://en.wikipedia.org/wiki/Large_language_model"
+    ],
+    "news_url": "https://www.sciencenews.org/article/ai-question-languages-energy-english"
   }
 ]
