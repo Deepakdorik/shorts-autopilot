@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "diagnosis": [
-    "Everyday household objects and domestic puzzles (ceiling fan, cut apple, steamy mirror, soap bubble) dominated performance, generating all videos over 700 views.",
-    "Conversational titles framed around immediate curiosity (specifically ending in '...kyun hota hai?') consistently outperformed technical titles with metrics or niche jargon (like '72.8 mN/m' or '1,770m').",
-    "Abstract science, deep-sea biology, and speculative topics (e.g., gravity messaging, narwhal tusks, legless geckos) performed weakest, all staying under 35 views.",
-    "Among tested format tags, myth_buster (avg 99 views) and size_shock (72 views) beat what_if (20 views) and true_or_false (22 views), though sample sizes per tagged format remain very small at 1-2 videos each."
+    "Everyday household topics (ceiling fans, cut apples, foggy mirrors, soap bubbles) consistently gained the highest view counts, reaching up to 1,164 views.",
+    "Niche biology, deep sea, and astrophysics topics (geckos, narwhals, underwater lakes, black holes) performed poorly, staying below 35 views.",
+    "Conversational titles using simple Hinglish questions ending in '...kyun hota hai?' performed dramatically better than titles containing precise numbers or technical jargon like '72.8 mN/m tension'.",
+    "Among categorized formats, myth_buster (99 avg views) and size_shock (72 avg views) outperformed what_if (20 avg views), true_or_false (22 avg views), and how_it_works (25 avg views)."
   ],
-  "plan": "Lean entirely into everyday household science, kitchen mechanics, and familiar domestic objects viewers interact with daily. Open every Short within the first two seconds showing the object in action while voicing the core paradox in simple Hinglish. Keep titles strictly formatted around natural conversational queries ending in '...kyun hota hai?' without technical units or jargon. Package these domestic topics using myth_buster and size_shock formats to satisfy format diversity. ONE new thing to test this week: include an immediate 'Ghar pe abhi dekho' micro-action callout in the first 3 seconds, asking viewers to check a nearby item or surface, to measure whether physical engagement increases completion rates.",
+  "plan": "Focus exclusively on everyday domestic physics and kitchen chemistry that viewers observe daily at home. Open videos in the first two seconds showing the familiar household object in action while asking the central everyday question in clear Hinglish. Structure titles as natural curiosity questions ending with '...kyun hota hai?', avoiding technical jargon or precise metrics. Apply the myth_buster and size_shock formats to these domestic topics to maintain format variety while staying grounded in relatable content. ONE new thing to test this week: introduce a 3-second side-by-side visual contrast at the very start (e.g., dry vs wet cloth color difference) to evaluate if immediate visual contrast improves view retention.",
   "favour_formats": [
     "myth_buster",
     "size_shock"
