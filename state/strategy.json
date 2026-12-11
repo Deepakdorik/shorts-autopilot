@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "diagnosis": [
-    "Everyday household topics (ceiling fans, cut apples, foggy mirrors, soap bubbles) consistently gained the highest view counts, reaching up to 1,164 views.",
-    "Niche biology, deep sea, and astrophysics topics (geckos, narwhals, underwater lakes, black holes) performed poorly, staying below 35 views.",
-    "Conversational titles using simple Hinglish questions ending in '...kyun hota hai?' performed dramatically better than titles containing precise numbers or technical jargon like '72.8 mN/m tension'.",
-    "Among categorized formats, myth_buster (99 avg views) and size_shock (72 avg views) outperformed what_if (20 avg views), true_or_false (22 avg views), and how_it_works (25 avg views)."
+    "Everyday household science and kitchen physics consistently drove the highest reach, with all top 5 videos exceeding 700 views compared to abstract space or exotic biology topics which stayed below 40 views.",
+    "Titles phrased as direct Hinglish curiosity questions ending in '...kyun hota hai?' made up all top-ranking Shorts (e.g., fan blades, cut apples, foggy mirrors, soap bubbles).",
+    "Titles loaded with technical measurements, English jargon, or niche metrics (such as '72.8 mN/m tension' or '1,770m Deep') universally flopped below 35 views.",
+    "Among tested structured formats, myth_buster (99 average views) and size_shock (72 average views) performed best, while what_if (20 views) and true_or_false (22 views) generated the lowest views, though format sample sizes remain small at 1-2 videos each."
   ],
-  "plan": "Focus exclusively on everyday domestic physics and kitchen chemistry that viewers observe daily at home. Open videos in the first two seconds showing the familiar household object in action while asking the central everyday question in clear Hinglish. Structure titles as natural curiosity questions ending with '...kyun hota hai?', avoiding technical jargon or precise metrics. Apply the myth_buster and size_shock formats to these domestic topics to maintain format variety while staying grounded in relatable content. ONE new thing to test this week: introduce a 3-second side-by-side visual contrast at the very start (e.g., dry vs wet cloth color difference) to evaluate if immediate visual contrast improves view retention.",
+  "plan": "Double down on domestic science, kitchen chemistry, and everyday home appliances that viewers interact with daily. Open each Short within 1.5 seconds showing the physical object performing its puzzling behavior, accompanied by a spoken Hinglish question. Keep titles strictly formatted around natural curiosity phrasing ending in '...kyun hota hai?' or '...kaise kaam karta hai?'. Adapt myth_buster and size_shock formats to household phenomena to maintain variety. ONE new thing to test this week: introduce an on-screen 2-second micro-demonstration asking the viewer to spot an anomaly before revealing the underlying physical mechanism, testing if interactive curiosity spikes mid-video retention.",
   "favour_formats": [
     "myth_buster",
     "size_shock"
@@ -17,14 +17,9 @@
   ],
   "winners": [
     {
-      "title": "Seb kaatne ke baad brown kyun hota hai?",
-      "topic": "Polyphenol oxidase reacts with oxygen to form brown melanin pigments on damaged apple surfaces.",
-      "views": 946
-    },
-    {
       "title": "Hot shower ke baad mirror dhundla kyun hota hai?",
       "topic": "Water vapor in warm air condenses into liquid water droplets when it cools down upon touching the cold mirror surface.",
-      "views": 930
+      "views": 931
     },
     {
       "title": "Sabun ka bulbula hamesha gol kyun hota hai?",
