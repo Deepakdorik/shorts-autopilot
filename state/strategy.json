@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-12",
+  "updated": "2026-12-13",
   "diagnosis": [
-    "Everyday household science and kitchen physics consistently drove the highest reach, with all top 5 videos exceeding 700 views compared to abstract space or exotic biology topics which stayed below 40 views.",
-    "Titles phrased as direct Hinglish curiosity questions ending in '...kyun hota hai?' made up all top-ranking Shorts (e.g., fan blades, cut apples, foggy mirrors, soap bubbles).",
-    "Titles loaded with technical measurements, English jargon, or niche metrics (such as '72.8 mN/m tension' or '1,770m Deep') universally flopped below 35 views.",
-    "Among tested structured formats, myth_buster (99 average views) and size_shock (72 average views) performed best, while what_if (20 views) and true_or_false (22 views) generated the lowest views, though format sample sizes remain small at 1-2 videos each."
+    "Everyday household objects and domestic science (ceiling fans, cut apples, fogged mirrors, bubbles, charging phones) dominated viewership, with the top five videos all achieving 700 to 1164 views.",
+    "Title phrasing formatted as natural curiosity questions ending in '...kyun hota hai?' performed overwhelmingly better than declarative or English-led statements.",
+    "Niche marine biology, deep-space physics, and technical metrics (such as water strider surface tension at 25 views or gravity messages at 20 views) consistently underperformed.",
+    "Among tested catalogue formats, myth_buster led with a 99-view average, while abstract speculative formats like what_if (20 views) and true_or_false (22 views) anchored the bottom, though sample sizes are limited to 1 to 2 videos per format."
   ],
-  "plan": "Double down on domestic science, kitchen chemistry, and everyday home appliances that viewers interact with daily. Open each Short within 1.5 seconds showing the physical object performing its puzzling behavior, accompanied by a spoken Hinglish question. Keep titles strictly formatted around natural curiosity phrasing ending in '...kyun hota hai?' or '...kaise kaam karta hai?'. Adapt myth_buster and size_shock formats to household phenomena to maintain variety. ONE new thing to test this week: introduce an on-screen 2-second micro-demonstration asking the viewer to spot an anomaly before revealing the underlying physical mechanism, testing if interactive curiosity spikes mid-video retention.",
+  "plan": "Focus entirely on relatable domestic physics, kitchen science, and everyday objects. Hook viewers in the first 1.5 seconds by visually showing the phenomenon happening (e.g., milk bubbling, glass sweating) accompanied by a direct Hinglish spoken hook. Title all videos using natural conversational curiosity phrasing ending in '...kyun hota hai?' or '...kaise hota hai?', strictly avoiding technical units and English headlines. Adapt formats like myth_buster and size_shock to ordinary household items rather than astronomy or deep-sea biology. ONE new thing to test this week: add a physical side-by-side comparison within the first 3 seconds (e.g., standard condition vs anomalous condition) to measure if immediate visual contrast lifts completion rate.",
   "favour_formats": [
     "myth_buster",
     "size_shock"
@@ -20,11 +20,6 @@
       "title": "Hot shower ke baad mirror dhundla kyun hota hai?",
       "topic": "Water vapor in warm air condenses into liquid water droplets when it cools down upon touching the cold mirror surface.",
       "views": 931
-    },
-    {
-      "title": "Sabun ka bulbula hamesha gol kyun hota hai?",
-      "topic": "Soap bubbles become spherical because surface tension forces the liquid film to minimize its surface area for a given volume of enclosed air.",
-      "views": 834
     }
   ]
 }

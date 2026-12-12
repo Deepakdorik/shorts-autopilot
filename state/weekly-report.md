@@ -1,17 +1,17 @@
-# Weekly review: 2026-12-12
+# Weekly review: 2026-12-13
 
 Made automatically from YouTube view counts. The plan below steers the next 7 days of Shorts.
 
 ## Why some Shorts did better
 
-- Everyday household science and kitchen physics consistently drove the highest reach, with all top 5 videos exceeding 700 views compared to abstract space or exotic biology topics which stayed below 40 views.
-- Titles phrased as direct Hinglish curiosity questions ending in '...kyun hota hai?' made up all top-ranking Shorts (e.g., fan blades, cut apples, foggy mirrors, soap bubbles).
-- Titles loaded with technical measurements, English jargon, or niche metrics (such as '72.8 mN/m tension' or '1,770m Deep') universally flopped below 35 views.
-- Among tested structured formats, myth_buster (99 average views) and size_shock (72 average views) performed best, while what_if (20 views) and true_or_false (22 views) generated the lowest views, though format sample sizes remain small at 1-2 videos each.
+- Everyday household objects and domestic science (ceiling fans, cut apples, fogged mirrors, bubbles, charging phones) dominated viewership, with the top five videos all achieving 700 to 1164 views.
+- Title phrasing formatted as natural curiosity questions ending in '...kyun hota hai?' performed overwhelmingly better than declarative or English-led statements.
+- Niche marine biology, deep-space physics, and technical metrics (such as water strider surface tension at 25 views or gravity messages at 20 views) consistently underperformed.
+- Among tested catalogue formats, myth_buster led with a 99-view average, while abstract speculative formats like what_if (20 views) and true_or_false (22 views) anchored the bottom, though sample sizes are limited to 1 to 2 videos per format.
 
 ## Plan for the next 7 days
 
-Double down on domestic science, kitchen chemistry, and everyday home appliances that viewers interact with daily. Open each Short within 1.5 seconds showing the physical object performing its puzzling behavior, accompanied by a spoken Hinglish question. Keep titles strictly formatted around natural curiosity phrasing ending in '...kyun hota hai?' or '...kaise kaam karta hai?'. Adapt myth_buster and size_shock formats to household phenomena to maintain variety. ONE new thing to test this week: introduce an on-screen 2-second micro-demonstration asking the viewer to spot an anomaly before revealing the underlying physical mechanism, testing if interactive curiosity spikes mid-video retention.
+Focus entirely on relatable domestic physics, kitchen science, and everyday objects. Hook viewers in the first 1.5 seconds by visually showing the phenomenon happening (e.g., milk bubbling, glass sweating) accompanied by a direct Hinglish spoken hook. Title all videos using natural conversational curiosity phrasing ending in '...kyun hota hai?' or '...kaise hota hai?', strictly avoiding technical units and English headlines. Adapt formats like myth_buster and size_shock to ordinary household items rather than astronomy or deep-sea biology. ONE new thing to test this week: add a physical side-by-side comparison within the first 3 seconds (e.g., standard condition vs anomalous condition) to measure if immediate visual contrast lifts completion rate.
 
 Shown more often: myth_buster, size_shock. Shown less often: what_if, true_or_false.
 
@@ -37,10 +37,10 @@ Shown more often: myth_buster, size_shock. Shown less often: what_if, true_or_fa
 | 2026-12-05 | 834 | 2 | 0 | story | Sabun ka bulbula hamesha gol kyun hota hai? |
 | 2026-12-03 | 703 | 4 | 0 | story | Phone charge hone par garam kyun hota hai? |
 | 2026-12-04 | 441 | 5 | 0 | story | Microwave mein khana andar se thanda kyun reh jaata hai? |
-| 2026-12-09 | 316 | 2 | 0 | story | Paani girne par kapda dark kyun hota hai? |
+| 2026-12-09 | 318 | 2 | 0 | story | Paani girne par kapda dark kyun hota hai? |
 | 2026-12-05 | 309 | 2 | 0 | story | Pressure cooker mein khana jaldi kyun pakta hai? |
 | 2026-12-06 | 290 | 2 | 0 | story | Induction chulha sirf bartan kyun garam karta hai? |
-| 2026-12-10 | 286 | 1 | 0 | story | Aluminium foil ek taraf shiny kyun hota hai? |
+| 2026-12-10 | 288 | 1 | 0 | story | Aluminium foil ek taraf shiny kyun hota hai? |
 | 2026-12-08 | 234 | 2 | 0 | story | Baraf ka tukda paani mein kyun tairta hai? |
 | 2026-11-29 | 163 | 1 | 0 | myth_buster | Magnet candle flame ko door dhakelta hai |
 | 2026-12-06 | 127 | 2 | 0 | story | Phone ka transparent cover peela kyun hota hai? |
