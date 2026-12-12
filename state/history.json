@@ -498,5 +498,20 @@
       "comments": 0,
       "checked": "2026-12-12T01:42+05:30"
     }
+  },
+  {
+    "date": "2026-12-12",
+    "slot": "morning",
+    "topic": "Curcumin in turmeric acts as a natural pH indicator that turns red in the presence of basic soap.",
+    "format": "story",
+    "title": "Haldi ka daag sabun se laal kyun hota hai?",
+    "video_id": "d4hKxsKJhUk",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Curcumin",
+      "https://en.wikipedia.org/wiki/PH_indicator",
+      "https://en.wikipedia.org/wiki/Soap"
+    ],
+    "news_url": "",
+    "style": "story"
   }
 ]
