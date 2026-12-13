@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "diagnosis": [
-    "Everyday household objects and domestic science (ceiling fans, cut apples, fogged mirrors, bubbles, charging phones) dominated viewership, with the top five videos all achieving 700 to 1164 views.",
-    "Title phrasing formatted as natural curiosity questions ending in '...kyun hota hai?' performed overwhelmingly better than declarative or English-led statements.",
-    "Niche marine biology, deep-space physics, and technical metrics (such as water strider surface tension at 25 views or gravity messages at 20 views) consistently underperformed.",
-    "Among tested catalogue formats, myth_buster led with a 99-view average, while abstract speculative formats like what_if (20 views) and true_or_false (22 views) anchored the bottom, though sample sizes are limited to 1 to 2 videos per format."
+    "Everyday household objects and domestic physics (ceiling fan, sliced apple, bathroom mirror, soap bubble) completely dominated viewership, generating between 700 and 1,164 views.",
+    "Conversational Hinglish titles formatted as specific questions ending in '...kyun hota hai?' consistently outperformed all other title structures.",
+    "Esoteric biology, deep-sea exploration, and abstract astrophysics loaded with technical numbers (e.g., 72.8 mN/m tension, Red Sea lakes) ranked lowest, earning under 35 views.",
+    "Sample sizes for formal non-story formats are small (1 to 2 videos each), but myth_buster (99 views avg) and size_shock (72 views avg) clearly outperformed what_if (20 views) and true_or_false (22 views)."
   ],
-  "plan": "Focus entirely on relatable domestic physics, kitchen science, and everyday objects. Hook viewers in the first 1.5 seconds by visually showing the phenomenon happening (e.g., milk bubbling, glass sweating) accompanied by a direct Hinglish spoken hook. Title all videos using natural conversational curiosity phrasing ending in '...kyun hota hai?' or '...kaise hota hai?', strictly avoiding technical units and English headlines. Adapt formats like myth_buster and size_shock to ordinary household items rather than astronomy or deep-sea biology. ONE new thing to test this week: add a physical side-by-side comparison within the first 3 seconds (e.g., standard condition vs anomalous condition) to measure if immediate visual contrast lifts completion rate.",
+  "plan": "Continue focusing on relatable everyday items, kitchen physics, and domestic phenomena viewers experience directly. Start videos within 1.5 seconds showing the phenomenon in motion alongside a direct Hinglish spoken hook. Maintain titles with curiosity-driven conversational Hinglish questions ending in '...kyun hota hai?' or '...kaise hota hai?'. Apply structured formats like myth_buster and how_it_works directly to common household objects instead of abstract nature topics. Test this week: include an explicit common misconception prompt within the first 3 seconds ('Aap sochte honge...') before demonstrating the real science, measuring if this hook improves retention across varied formats.",
   "favour_formats": [
     "myth_buster",
     "size_shock"
