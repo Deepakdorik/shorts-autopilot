@@ -519,5 +519,19 @@
       "comments": 0,
       "checked": "2026-12-13T00:29+05:30"
     }
+  },
+  {
+    "date": "2026-12-13",
+    "slot": "morning",
+    "topic": "Concave curved surfaces focus reflected light rays to a point where they cross and invert the image beyond the focal distance.",
+    "format": "story",
+    "title": "Chammach mein chehra ulta kyun hota hai?",
+    "video_id": "pUQsPklGYjU",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Curved_mirror",
+      "https://en.wikipedia.org/wiki/Real_image"
+    ],
+    "news_url": "",
+    "style": "story"
   }
 ]
