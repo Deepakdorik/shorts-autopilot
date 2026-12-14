@@ -539,5 +539,20 @@
       "comments": 0,
       "checked": "2026-12-14T00:02+05:30"
     }
+  },
+  {
+    "date": "2026-12-14",
+    "slot": "morning",
+    "topic": "Popcorn kernels pop loudly because water inside heats to high-pressure steam that suddenly ruptures the outer hull and rapidly expands the starch.",
+    "format": "story",
+    "title": "Popcorn patakhe ki tarah kyun phat-ta hai?",
+    "video_id": "4gMItEr0E8I",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Popcorn",
+      "https://en.wikipedia.org/wiki/Linux_kernel",
+      "https://en.wikipedia.org/wiki/Endosperm"
+    ],
+    "news_url": "",
+    "style": "story"
   }
 ]
