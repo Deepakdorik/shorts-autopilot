@@ -6,7 +6,8 @@ on:
     - cron: "47 3 * * *"
     - cron: "47 13 * * *"
     # Backups at 2:17 PM and 9:47 PM India time, in case GitHub skips a run or the free AI limit was used up
-    # (it resets at about 1:30 PM). A slot that already has its Short does nothing.
+    # (it resets at about 1:30 PM). A slot that already has its Short does nothing: it stops after a few seconds,
+    # before installing anything, to save the free GitHub minutes shared with the cartoon channel (14 Dec 2026).
     - cron: "47 8 * * *"
     - cron: "17 16 * * *"
   workflow_dispatch:
@@ -25,21 +26,40 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Is this slot still open? (only the computer's own Python, nothing installed)
+        id: slot
+        run: |
+          python3 - <<'EOF'
+          import os
+          try:
+              from autopilot import history
+              allowed, reason = history.can_upload(history.load(), history.now())
+          except Exception as error:  # never skip a post because this quick check broke
+              allowed, reason = True, f"check failed ({error}), running normally"
+          print(f"Slot open: {reason}" if allowed else f"Nothing to do: {reason}")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              out.write(f"open={'true' if allowed else 'false'}\n")
+          EOF
+
       - uses: actions/setup-python@v5
+        if: steps.slot.outputs.open == 'true'
         with:
           python-version: "3.12"
           cache: pip
 
       - name: Install tools
+        if: steps.slot.outputs.open == 'true'
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg fonts-liberation
           pip install -r requirements.txt
 
       - name: Run tests (nothing is posted if they fail)
+        if: steps.slot.outputs.open == 'true'
         run: python -m unittest discover -s tests -t .
 
       - name: Make and upload one Short
+        if: steps.slot.outputs.open == 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
@@ -49,7 +69,7 @@ jobs:
         run: python -m autopilot.run
 
       - name: Save upload history
-        if: always()
+        if: always() && steps.slot.outputs.open == 'true'
         run: |
           git config user.name "shorts-autopilot"
           git config user.email "shorts-autopilot@users.noreply.github.com"
