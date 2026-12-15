@@ -560,5 +560,19 @@
       "comments": 0,
       "checked": "2026-12-15T01:35+05:30"
     }
+  },
+  {
+    "date": "2026-12-15",
+    "slot": "evening",
+    "topic": "Battery Management System reduces charging current after 80 percent to protect lithium-ion cells from over-charging and over-voltage.",
+    "format": "story",
+    "title": "Phone 80% ke baad slow charge kyun hota hai?",
+    "video_id": "yY7fS7FOUgE",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Lithium-ion_battery",
+      "https://en.wikipedia.org/wiki/Battery_management_system"
+    ],
+    "news_url": "",
+    "style": "story"
   }
 ]
