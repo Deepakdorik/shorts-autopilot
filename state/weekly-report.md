@@ -1,19 +1,19 @@
-# Weekly review: 2026-12-16
+# Weekly review: 2026-12-17
 
 Made automatically from YouTube view counts. The plan below steers the next 7 days of Shorts.
 
 ## Why some Shorts did better
 
-- Every single top-performing video in the dataset uses the 'story' format exploring everyday household physics or kitchen phenomena like ceiling fans, apples browning, and mirrors fogging.
-- Titles that directly ask curiosity questions ending in '...kyun hota hai?' consistently outperform abstract, wildlife, space, or complex terminology videos.
-- Videos about distant or niche topics like deep sea lakes, whale facts, or advanced physics received very low views (under 50), showing that Hinglish audience engagement is heavily tied to daily relatability.
-- There is sufficient data from multiple domestic science videos to clearly show that household object mechanics drive significantly higher view counts than niche science topics.
+- Everyday domestic science and tech topics such as ceiling fans, phone battery charging, and household items consistently drove the highest view counts.
+- Titles structured as simple Hinglish questions ending with '...kyun hota hai?' performed significantly better than complex or English titles.
+- Niche scientific facts and abstract topics containing heavy technical terms (like '72.8 mN/m tension' or obscure wildlife) failed to gain views, landing under 35 views.
+- Sample sizes for non-story formats are currently very low (1 to 2 videos each), so format-specific conclusions carry limited certainty.
 
 ## Plan for the next 7 days
 
-Lean entirely into everyday household science, kitchen physics, and familiar domestic tech phenomena. Open every video within 1.5 seconds by showing the physical object directly in action while immediately asking a direct question hook. Copy the successful title structure ending in '...kyun hota hai?' using simple, clear Hinglish. ONE NEW THING TO TEST THIS WEEK: Test splitting the visual opening by showing the end result or 'aftermath' of the household phenomenon first (e.g., showing a completely browned apple or fogged mirror first) before explaining the science, and measure its 7-day view velocity against standard direct object openings. Keep variety across approved formats while maintaining strict honesty and zero misleading claims.
+Double down on everyday domestic tech and kitchen science topics that viewers observe in daily life. Open hooks within 1.5 seconds by showing the relatable physical object in action. Stick strictly to clear Hinglish title patterns ending with '...kyun hota hai?' while avoiding dense technical terms or obscure wildlife topics. ONE NEW THING TO TEST THIS WEEK: Test a side-by-side visual comparison hook in the first 2 seconds (e.g., fast charger vs normal charger, or flat blade vs angled blade) to measure if direct visual contrast increases 7-day view velocity compared to single-object hooks. Maintain accurate science without misleading claims.
 
-Shown more often: how_it_works, myth_buster. Shown less often: discovery, what_if.
+Shown more often: myth_buster, size_shock. Shown less often: what_if, true_or_false.
 
 ## Formats
 
@@ -32,13 +32,14 @@ Shown more often: how_it_works, myth_buster. Shown less often: discovery, what_i
 | Date | Views | Likes | Comments | Format | Title |
 |---|---|---|---|---|---|
 | 2026-12-02 | 1164 | 3 | 0 | story | Ceiling fan ke blades hamesha tede kyun hote hain? |
+| 2026-12-15 | 966 | 7 | 0 | story | Phone 80% ke baad slow charge kyun hota hai? |
 | 2026-12-04 | 946 | 3 | 0 | story | Seb kaatne ke baad brown kyun hota hai? |
-| 2026-12-07 | 932 | 3 | 0 | story | Hot shower ke baad mirror dhundla kyun hota hai? |
+| 2026-12-07 | 933 | 3 | 0 | story | Hot shower ke baad mirror dhundla kyun hota hai? |
 | 2026-12-05 | 834 | 2 | 0 | story | Sabun ka bulbula hamesha gol kyun hota hai? |
 | 2026-12-03 | 703 | 4 | 0 | story | Phone charge hone par garam kyun hota hai? |
-| 2026-12-12 | 453 | 2 | 0 | story | Haldi ka daag sabun se laal kyun hota hai? |
+| 2026-12-12 | 454 | 2 | 0 | story | Haldi ka daag sabun se laal kyun hota hai? |
 | 2026-12-04 | 441 | 5 | 0 | story | Microwave mein khana andar se thanda kyun reh jaata hai? |
-| 2026-12-14 | 344 | 2 | 0 | story | Popcorn patakhe ki tarah kyun phat-ta hai? |
+| 2026-12-14 | 349 | 3 | 0 | story | Popcorn patakhe ki tarah kyun phat-ta hai? |
 | 2026-12-09 | 319 | 2 | 0 | story | Paani girne par kapda dark kyun hota hai? |
 | 2026-12-05 | 309 | 2 | 0 | story | Pressure cooker mein khana jaldi kyun pakta hai? |
 | 2026-12-06 | 291 | 2 | 0 | story | Induction chulha sirf bartan kyun garam karta hai? |

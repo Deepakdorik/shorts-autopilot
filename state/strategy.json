@@ -1,19 +1,25 @@
 {
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "diagnosis": [
-    "Every single top-performing video in the dataset uses the 'story' format exploring everyday household physics or kitchen phenomena like ceiling fans, apples browning, and mirrors fogging.",
-    "Titles that directly ask curiosity questions ending in '...kyun hota hai?' consistently outperform abstract, wildlife, space, or complex terminology videos.",
-    "Videos about distant or niche topics like deep sea lakes, whale facts, or advanced physics received very low views (under 50), showing that Hinglish audience engagement is heavily tied to daily relatability.",
-    "There is sufficient data from multiple domestic science videos to clearly show that household object mechanics drive significantly higher view counts than niche science topics."
+    "Everyday domestic science and tech topics such as ceiling fans, phone battery charging, and household items consistently drove the highest view counts.",
+    "Titles structured as simple Hinglish questions ending with '...kyun hota hai?' performed significantly better than complex or English titles.",
+    "Niche scientific facts and abstract topics containing heavy technical terms (like '72.8 mN/m tension' or obscure wildlife) failed to gain views, landing under 35 views.",
+    "Sample sizes for non-story formats are currently very low (1 to 2 videos each), so format-specific conclusions carry limited certainty."
   ],
-  "plan": "Lean entirely into everyday household science, kitchen physics, and familiar domestic tech phenomena. Open every video within 1.5 seconds by showing the physical object directly in action while immediately asking a direct question hook. Copy the successful title structure ending in '...kyun hota hai?' using simple, clear Hinglish. ONE NEW THING TO TEST THIS WEEK: Test splitting the visual opening by showing the end result or 'aftermath' of the household phenomenon first (e.g., showing a completely browned apple or fogged mirror first) before explaining the science, and measure its 7-day view velocity against standard direct object openings. Keep variety across approved formats while maintaining strict honesty and zero misleading claims.",
+  "plan": "Double down on everyday domestic tech and kitchen science topics that viewers observe in daily life. Open hooks within 1.5 seconds by showing the relatable physical object in action. Stick strictly to clear Hinglish title patterns ending with '...kyun hota hai?' while avoiding dense technical terms or obscure wildlife topics. ONE NEW THING TO TEST THIS WEEK: Test a side-by-side visual comparison hook in the first 2 seconds (e.g., fast charger vs normal charger, or flat blade vs angled blade) to measure if direct visual contrast increases 7-day view velocity compared to single-object hooks. Maintain accurate science without misleading claims.",
   "favour_formats": [
-    "how_it_works",
-    "myth_buster"
+    "myth_buster",
+    "size_shock"
   ],
   "avoid_formats": [
-    "discovery",
-    "what_if"
+    "what_if",
+    "true_or_false"
   ],
-  "winners": []
+  "winners": [
+    {
+      "title": "Phone 80% ke baad slow charge kyun hota hai?",
+      "topic": "Battery Management System reduces charging current after 80 percent to protect lithium-ion cells from over-charging and over-voltage.",
+      "views": 966
+    }
+  ]
 }
