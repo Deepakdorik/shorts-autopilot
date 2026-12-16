@@ -580,5 +580,19 @@
       "comments": 0,
       "checked": "2026-12-16T05:23+05:30"
     }
+  },
+  {
+    "date": "2026-12-16",
+    "slot": "morning",
+    "topic": "Capillary action draws liquid into narrow pores of baked flour biscuits, causing them to break apart when dunked.",
+    "format": "story",
+    "title": "Chai mein biscuit dubote hi tut kar kyun girta hai?",
+    "video_id": "pNqlACd22uM",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Capillary_action",
+      "https://en.wikipedia.org/wiki/Biscuit"
+    ],
+    "news_url": "",
+    "style": "story"
   }
 ]
