@@ -621,5 +621,20 @@
       "comments": 0,
       "checked": "2026-12-18T00:11+05:30"
     }
+  },
+  {
+    "date": "2026-12-18",
+    "slot": "morning",
+    "topic": "Surface adhesion and the Coanda effect cause liquid to adhere to a curved surface and drip down the spout when poured.",
+    "format": "story",
+    "title": "Kettle se chai side se kyun tapakti hai?",
+    "video_id": "q2JHF91X2Eo",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Coand%C4%83_effect",
+      "https://en.wikipedia.org/wiki/Fluid_dynamics",
+      "https://en.wikipedia.org/wiki/Surface_tension"
+    ],
+    "news_url": "",
+    "style": "story"
   }
 ]
