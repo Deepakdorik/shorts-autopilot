@@ -1,30 +1,29 @@
 {
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "diagnosis": [
-    "Top-performing Shorts focus exclusively on highly relatable domestic tech and daily kitchen/home physics (e.g., ceiling fans, phone battery charging, chai-biscuit, cut apples).",
-    "Winning titles consistently use simple Hinglish curiosity questions ending with '...kyun hota hai?' or '...kyun...?' without technical jargon.",
-    "The lowest performing Shorts covered niche wildlife, abstract astrophysics, or dense numerical facts (e.g., 72.8 mN/m surface tension, legless geckos, Red Sea underwater lakes).",
-    "Sample sizes for non-story formats are very small (1 to 2 videos each), so format-level performance conclusions are tentative."
+    "Videos exploring immediate, relatable household and gadget phenomena (ceiling fan blades, soggy biscuits, phone battery throttling) dominate viewership, consistently hitting 500 to 1,164 views.",
+    "Titles framed as direct Hinglish curiosity questions ending with '...kyun hota hai?' generate the highest view velocity, including recent uploads achieving 1,000+ views in under 4 days.",
+    "Abstract natural trivia and complex physics with dense metrics (e.g. 72.8 mN/m tension, 1,770m deep sea lakes, gravity messages) performed the worst, stuck between 20 and 35 views.",
+    "Among the non-story formats, myth_buster averaged the highest at 99 views, while what_if and true_or_false had the lowest viewership (20 and 22 views), although sample sizes for non-story formats remain very limited (1 to 2 videos each)."
   ],
-  "plan": "Focus on everyday household science and familiar gadgets that viewers experience daily. Open hooks within 1.5 seconds showing the physical object in action. Use clear Hinglish titles ending in '...kyun hota hai?' while avoiding dense metrics and obscure topics. Adapt non-story formats (like myth_buster and size_shock) to everyday objects. ONE NEW THING TO TEST THIS WEEK: Test a fast 'action-based problem' hook in the first 1.5 seconds (e.g. showing a spilling liquid or sudden glass fogging in motion) versus a static object display to see if immediate physical motion improves 7-day view velocity.",
+  "plan": "Focus exclusively on intuitive household physics, food science, and consumer tech oddities that Indian viewers encounter daily. Open hooks in the first 1.5 seconds showing an immediate micro-action or common annoyance rather than theoretical concepts. Use conversational Hinglish titles framed around everyday 'kyun hota hai' dilemmas, avoiding abstract units or scientific metrics. Adapt myth_buster to tackle common everyday kitchen and gadget misconceptions. ONE NEW THING TO TEST THIS WEEK: Test an instant side-by-side split screen comparison in the opening 2 seconds (e.g., comparing a common mistake vs. the scientific reality) to measure whether instant visual contrast improves average percentage viewed and 48-hour velocity.",
   "favour_formats": [
-    "myth_buster",
-    "size_shock"
+    "myth_buster"
   ],
   "avoid_formats": [
     "what_if",
-    "how_it_works"
+    "true_or_false"
   ],
   "winners": [
     {
-      "title": "Phone 80% ke baad slow charge kyun hota hai?",
-      "topic": "Battery Management System reduces charging current after 80 percent to protect lithium-ion cells from over-charging and over-voltage.",
-      "views": 1008
-    },
-    {
       "title": "Chai mein biscuit dubote hi tut kar kyun girta hai?",
       "topic": "Capillary action draws liquid into narrow pores of baked flour biscuits, causing them to break apart when dunked.",
-      "views": 999
+      "views": 1010
+    },
+    {
+      "title": "Phone 80% ke baad slow charge kyun hota hai?",
+      "topic": "Battery Management System reduces charging current after 80 percent to protect lithium-ion cells from over-charging and over-voltage.",
+      "views": 1009
     }
   ]
 }
