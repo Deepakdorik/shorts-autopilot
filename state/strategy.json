@@ -1,14 +1,15 @@
 {
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
   "diagnosis": [
-    "Videos exploring immediate, relatable household and gadget phenomena (ceiling fan blades, soggy biscuits, phone battery throttling) dominate viewership, consistently hitting 500 to 1,164 views.",
-    "Titles framed as direct Hinglish curiosity questions ending with '...kyun hota hai?' generate the highest view velocity, including recent uploads achieving 1,000+ views in under 4 days.",
-    "Abstract natural trivia and complex physics with dense metrics (e.g. 72.8 mN/m tension, 1,770m deep sea lakes, gravity messages) performed the worst, stuck between 20 and 35 views.",
-    "Among the non-story formats, myth_buster averaged the highest at 99 views, while what_if and true_or_false had the lowest viewership (20 and 22 views), although sample sizes for non-story formats remain very limited (1 to 2 videos each)."
+    "Videos focusing on ultra-relatable daily household phenomena and gadget behaviors (ceiling fans, chai-biscuit, phone charging) performed best, reaching up to 1,164 views.",
+    "Titles using direct, natural Hinglish 'kyun hota hai' curiosity hooks consistently outperformed complex or abstract questions.",
+    "Abstract, niche science topics (like Red Sea underwater lakes or legless geckos) and titles with heavy technical jargon (like 72.8 mN/m tension) performed worst, averaging under 35 views.",
+    "Non-story format templates like what_if, how_it_works, and true_or_false saw minimal traction (20-25 average views), though sample sizes for non-story formats remain low (1-2 videos each)."
   ],
-  "plan": "Focus exclusively on intuitive household physics, food science, and consumer tech oddities that Indian viewers encounter daily. Open hooks in the first 1.5 seconds showing an immediate micro-action or common annoyance rather than theoretical concepts. Use conversational Hinglish titles framed around everyday 'kyun hota hai' dilemmas, avoiding abstract units or scientific metrics. Adapt myth_buster to tackle common everyday kitchen and gadget misconceptions. ONE NEW THING TO TEST THIS WEEK: Test an instant side-by-side split screen comparison in the opening 2 seconds (e.g., comparing a common mistake vs. the scientific reality) to measure whether instant visual contrast improves average percentage viewed and 48-hour velocity.",
+  "plan": "For the next 7 days, double down on everyday household physics, kitchen science, and everyday smartphone/tech mysteries that Indian viewers encounter daily. Keep title structures strictly focused on relatable 'kyun hota hai' phrasing without abstract scientific numbers or heavy jargon. Open hooks within the first 1.5 seconds by visually showcasing the exact micro-problem or object in action. Maintain format variety by reframing these daily observations through myth-busting and size comparison angles. ONE NEW THING TO TEST THIS WEEK: Test an interactive 'Pause and Guess' visual prompt at the 3-second mark to see if brief viewer decision-making increases average watch duration and engagement.",
   "favour_formats": [
-    "myth_buster"
+    "myth_buster",
+    "size_shock"
   ],
   "avoid_formats": [
     "what_if",
@@ -18,7 +19,7 @@
     {
       "title": "Chai mein biscuit dubote hi tut kar kyun girta hai?",
       "topic": "Capillary action draws liquid into narrow pores of baked flour biscuits, causing them to break apart when dunked.",
-      "views": 1010
+      "views": 1011
     },
     {
       "title": "Phone 80% ke baad slow charge kyun hota hai?",
