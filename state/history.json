@@ -657,5 +657,20 @@
     ],
     "news_url": "",
     "style": "story"
+  },
+  {
+    "date": "2026-12-19",
+    "slot": "evening",
+    "topic": "Capacitive touchscreens use a sensor layer called a digitizer to detect conductive touches, but water droplets also conduct current, creating fake touches that freeze the screen.",
+    "format": "story",
+    "title": "Naha kar phone ka touch freeze kyun hota hai?",
+    "video_id": "pEBNXWI4MLs",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Touchscreen",
+      "https://en.wikipedia.org/wiki/Digitizer_(disambiguation)",
+      "https://en.wikipedia.org/wiki/Electrical_resistivity_and_conductivity"
+    ],
+    "news_url": "",
+    "style": "story"
   }
 ]
