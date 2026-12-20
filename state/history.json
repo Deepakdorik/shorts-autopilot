@@ -699,5 +699,19 @@
     ],
     "news_url": "",
     "style": "story"
+  },
+  {
+    "date": "2026-12-20",
+    "slot": "evening",
+    "topic": "Erasers clean pencil marks by absorbing graphite particles into eraser scraps.",
+    "format": "story",
+    "title": "Pencil ka likha eraser se kyun mit-ta hai?",
+    "video_id": "j2O9Yo2zq0U",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Eraser",
+      "https://en.wikipedia.org/wiki/Graphite"
+    ],
+    "news_url": "",
+    "style": "story"
   }
 ]
