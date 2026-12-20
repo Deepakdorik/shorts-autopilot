@@ -1,17 +1,17 @@
-# Weekly review: 2026-12-20
+# Weekly review: 2026-12-21
 
 Made automatically from YouTube view counts. The plan below steers the next 7 days of Shorts.
 
 ## Why some Shorts did better
 
-- Videos focusing on ultra-relatable daily household phenomena and gadget behaviors (ceiling fans, chai-biscuit, phone charging) performed best, reaching up to 1,164 views.
-- Titles using direct, natural Hinglish 'kyun hota hai' curiosity hooks consistently outperformed complex or abstract questions.
-- Abstract, niche science topics (like Red Sea underwater lakes or legless geckos) and titles with heavy technical jargon (like 72.8 mN/m tension) performed worst, averaging under 35 views.
-- Non-story format templates like what_if, how_it_works, and true_or_false saw minimal traction (20-25 average views), though sample sizes for non-story formats remain low (1-2 videos each).
+- Top performing Shorts consistently focus on everyday household objects, kitchen observations, and smartphone tech (e.g. fan blades, biscuits in tea, phone charging speed).
+- High-performing titles use simple, relatable 'kyun' question phrasing without complex numbers or scientific jargon.
+- Weakest videos featured abstract topics, deep sea/space facts, or technical numbers in titles (e.g., 72.8 mN/m tension, 1,770m deep lakes), which failed to hook viewers.
+- Non-story formats like what_if (20 avg views), true_or_false (22 avg views), and how_it_works (25 avg views) performed significantly lower, though sample sizes for non-story formats remain small (1 video each).
 
 ## Plan for the next 7 days
 
-For the next 7 days, double down on everyday household physics, kitchen science, and everyday smartphone/tech mysteries that Indian viewers encounter daily. Keep title structures strictly focused on relatable 'kyun hota hai' phrasing without abstract scientific numbers or heavy jargon. Open hooks within the first 1.5 seconds by visually showcasing the exact micro-problem or object in action. Maintain format variety by reframing these daily observations through myth-busting and size comparison angles. ONE NEW THING TO TEST THIS WEEK: Test an interactive 'Pause and Guess' visual prompt at the 3-second mark to see if brief viewer decision-making increases average watch duration and engagement.
+Double down on daily household science, kitchen phenomena, and consumer gadget mysteries that viewers experience firsthand. Use direct, intuitive title structures centered around 'kyun' questions. Open every Short in the first second by showing the immediate action or object (e.g., dipping a biscuit or plugging in a charger). Reframing everyday mysteries into myth-busting or scale comparisons will maintain format diversity. ONE NEW THING TO TEST THIS WEEK: Add a 2-second visual A/B choice overlay ('Option A vs Option B') right after the hook to test if viewer decision-making increases engagement and retention.
 
 Shown more often: myth_buster, size_shock. Shown less often: what_if, true_or_false.
 
@@ -32,13 +32,13 @@ Shown more often: myth_buster, size_shock. Shown less often: what_if, true_or_fa
 | Date | Views | Likes | Comments | Format | Title |
 |---|---|---|---|---|---|
 | 2026-12-02 | 1164 | 3 | 0 | story | Ceiling fan ke blades hamesha tede kyun hote hain? |
-| 2026-12-16 | 1011 | 5 | 0 | story | Chai mein biscuit dubote hi tut kar kyun girta hai? |
+| 2026-12-16 | 1014 | 5 | 0 | story | Chai mein biscuit dubote hi tut kar kyun girta hai? |
 | 2026-12-15 | 1009 | 7 | 0 | story | Phone 80% ke baad slow charge kyun hota hai? |
 | 2026-12-04 | 946 | 3 | 0 | story | Seb kaatne ke baad brown kyun hota hai? |
-| 2026-12-07 | 935 | 3 | 0 | story | Hot shower ke baad mirror dhundla kyun hota hai? |
+| 2026-12-07 | 936 | 3 | 0 | story | Hot shower ke baad mirror dhundla kyun hota hai? |
 | 2026-12-05 | 834 | 2 | 0 | story | Sabun ka bulbula hamesha gol kyun hota hai? |
 | 2026-12-03 | 703 | 4 | 0 | story | Phone charge hone par garam kyun hota hai? |
-| 2026-12-17 | 593 | 4 | 0 | story | Charger cable par ye mota sa cylinder kyun hota hai? |
+| 2026-12-17 | 594 | 4 | 0 | story | Charger cable par ye mota sa cylinder kyun hota hai? |
 | 2026-12-12 | 454 | 2 | 0 | story | Haldi ka daag sabun se laal kyun hota hai? |
 | 2026-12-04 | 441 | 5 | 0 | story | Microwave mein khana andar se thanda kyun reh jaata hai? |
 | 2026-12-14 | 349 | 3 | 0 | story | Popcorn patakhe ki tarah kyun phat-ta hai? |
@@ -47,6 +47,7 @@ Shown more often: myth_buster, size_shock. Shown less often: what_if, true_or_fa
 | 2026-12-06 | 291 | 2 | 0 | story | Induction chulha sirf bartan kyun garam karta hai? |
 | 2026-12-10 | 290 | 2 | 0 | story | Aluminium foil ek taraf shiny kyun hota hai? |
 | 2026-12-08 | 236 | 2 | 0 | story | Baraf ka tukda paani mein kyun tairta hai? |
+| 2026-12-19 | 191 | 3 | 0 | story | Naha kar phone ka touch freeze kyun hota hai? |
 | 2026-12-13 | 169 | 2 | 0 | story | Chammach mein chehra ulta kyun hota hai? |
 | 2026-11-29 | 163 | 1 | 0 | myth_buster | Magnet candle flame ko door dhakelta hai |
 | 2026-12-06 | 127 | 2 | 0 | story | Phone ka transparent cover peela kyun hota hai? |
@@ -57,6 +58,7 @@ Shown more often: myth_buster, size_shock. Shown less often: what_if, true_or_fa
 | 2026-12-18 | 74 | 1 | 0 | story | Kettle se chai side se kyun tapakti hai? |
 | 2026-11-27 | 72 | 3 | 0 | size_shock | 65 saal ka orca whale atomic bomb tests se mila |
 | 2026-11-30 | 69 | 1 | 0 | story | Kya sabhi glass sach mein transparent hote hain? |
+| 2026-12-19 | 60 | 0 | 0 | story | Lunch box ka dhakkan achanak khulna band kyun ho jata hai? |
 | 2026-11-25 | 35 | 2 | 0 | myth_buster | Atom jitna chota black hole poore taare ko kaise phaad sakta hai? |
 | 2026-11-29 | 32 | 1 | 0 | countdown | 400 percent tail legless gecko facts |
 | 2026-11-28 | 27 | 0 | 0 | discovery | 1,770m Deep Red Sea Underwater Lakes |

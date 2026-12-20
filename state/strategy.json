@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-20",
+  "updated": "2026-12-21",
   "diagnosis": [
-    "Videos focusing on ultra-relatable daily household phenomena and gadget behaviors (ceiling fans, chai-biscuit, phone charging) performed best, reaching up to 1,164 views.",
-    "Titles using direct, natural Hinglish 'kyun hota hai' curiosity hooks consistently outperformed complex or abstract questions.",
-    "Abstract, niche science topics (like Red Sea underwater lakes or legless geckos) and titles with heavy technical jargon (like 72.8 mN/m tension) performed worst, averaging under 35 views.",
-    "Non-story format templates like what_if, how_it_works, and true_or_false saw minimal traction (20-25 average views), though sample sizes for non-story formats remain low (1-2 videos each)."
+    "Top performing Shorts consistently focus on everyday household objects, kitchen observations, and smartphone tech (e.g. fan blades, biscuits in tea, phone charging speed).",
+    "High-performing titles use simple, relatable 'kyun' question phrasing without complex numbers or scientific jargon.",
+    "Weakest videos featured abstract topics, deep sea/space facts, or technical numbers in titles (e.g., 72.8 mN/m tension, 1,770m deep lakes), which failed to hook viewers.",
+    "Non-story formats like what_if (20 avg views), true_or_false (22 avg views), and how_it_works (25 avg views) performed significantly lower, though sample sizes for non-story formats remain small (1 video each)."
   ],
-  "plan": "For the next 7 days, double down on everyday household physics, kitchen science, and everyday smartphone/tech mysteries that Indian viewers encounter daily. Keep title structures strictly focused on relatable 'kyun hota hai' phrasing without abstract scientific numbers or heavy jargon. Open hooks within the first 1.5 seconds by visually showcasing the exact micro-problem or object in action. Maintain format variety by reframing these daily observations through myth-busting and size comparison angles. ONE NEW THING TO TEST THIS WEEK: Test an interactive 'Pause and Guess' visual prompt at the 3-second mark to see if brief viewer decision-making increases average watch duration and engagement.",
+  "plan": "Double down on daily household science, kitchen phenomena, and consumer gadget mysteries that viewers experience firsthand. Use direct, intuitive title structures centered around 'kyun' questions. Open every Short in the first second by showing the immediate action or object (e.g., dipping a biscuit or plugging in a charger). Reframing everyday mysteries into myth-busting or scale comparisons will maintain format diversity. ONE NEW THING TO TEST THIS WEEK: Add a 2-second visual A/B choice overlay ('Option A vs Option B') right after the hook to test if viewer decision-making increases engagement and retention.",
   "favour_formats": [
     "myth_buster",
     "size_shock"
@@ -19,12 +19,17 @@
     {
       "title": "Chai mein biscuit dubote hi tut kar kyun girta hai?",
       "topic": "Capillary action draws liquid into narrow pores of baked flour biscuits, causing them to break apart when dunked.",
-      "views": 1011
+      "views": 1014
     },
     {
       "title": "Phone 80% ke baad slow charge kyun hota hai?",
       "topic": "Battery Management System reduces charging current after 80 percent to protect lithium-ion cells from over-charging and over-voltage.",
       "views": 1009
+    },
+    {
+      "title": "Charger cable par ye mota sa cylinder kyun hota hai?",
+      "topic": "Ferrite beads suppress high-frequency electronic noise by dissipating it as low-level heat or reflecting it.",
+      "views": 594
     }
   ]
 }
