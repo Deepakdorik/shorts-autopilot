@@ -725,5 +725,20 @@
       "comments": 0,
       "checked": "2026-12-21T01:39+05:30"
     }
+  },
+  {
+    "date": "2026-12-21",
+    "slot": "evening",
+    "topic": "The top earth pin of a three-pin plug is longer to connect ground before energized contacts and thicker to prevent improper insertion.",
+    "format": "story",
+    "title": "3-pin plug mein upar wali pin lambi kyun hoti hai?",
+    "video_id": "IL_CvdheycQ",
+    "sources": [
+      "https://en.wikipedia.org/wiki/AC_power_plugs_and_sockets",
+      "https://en.wikipedia.org/wiki/Earthing_system",
+      "https://en.wikipedia.org/wiki/Electrical_safety_testing"
+    ],
+    "news_url": "",
+    "style": "story"
   }
 ]
