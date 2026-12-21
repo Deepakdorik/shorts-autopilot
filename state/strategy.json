@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "diagnosis": [
-    "Top performing Shorts consistently focus on everyday household objects, kitchen observations, and smartphone tech (e.g. fan blades, biscuits in tea, phone charging speed).",
-    "High-performing titles use simple, relatable 'kyun' question phrasing without complex numbers or scientific jargon.",
-    "Weakest videos featured abstract topics, deep sea/space facts, or technical numbers in titles (e.g., 72.8 mN/m tension, 1,770m deep lakes), which failed to hook viewers.",
-    "Non-story formats like what_if (20 avg views), true_or_false (22 avg views), and how_it_works (25 avg views) performed significantly lower, though sample sizes for non-story formats remain small (1 video each)."
+    "Top-performing videos (over 1,000 views) all focused on familiar domestic gadgets and everyday experiences like ceiling fans, WiFi routers, chai biscuits, and phone battery charging.",
+    "Titles using direct, colloquial questions ending in 'kyun hota hai?' or 'kyun karti hain?' consistently outperformed statement-style or abstract titles.",
+    "Weakest performers (under 40 views) relied on abstract physics, technical units (e.g., 72.8 mN/m), or niche wildlife facts that Indian viewers do not encounter daily.",
+    "Non-story formats suffered from low sample sizes (1-2 videos each), but myth_buster achieved the highest average views among them (99 views), whereas what_if ranked lowest (20 views)."
   ],
-  "plan": "Double down on daily household science, kitchen phenomena, and consumer gadget mysteries that viewers experience firsthand. Use direct, intuitive title structures centered around 'kyun' questions. Open every Short in the first second by showing the immediate action or object (e.g., dipping a biscuit or plugging in a charger). Reframing everyday mysteries into myth-busting or scale comparisons will maintain format diversity. ONE NEW THING TO TEST THIS WEEK: Add a 2-second visual A/B choice overlay ('Option A vs Option B') right after the hook to test if viewer decision-making increases engagement and retention.",
+  "plan": "Focus entirely on relatable consumer tech and household physics questions encountered in daily Indian life. Keep titles structured around natural 'kyun hota hai' queries without technical jargon. Open the video within the first second directly on the physical object or action. Repurpose everyday observations into myth-busting or scale comparisons rather than abstract theoretical questions. ONE NEW THING TO TEST THIS WEEK: Include an on-screen 3-second practical kitchen/tabletop demonstration verifying the scientific mechanism mid-video to test if visible proof increases average view duration.",
   "favour_formats": [
     "myth_buster",
     "size_shock"
@@ -17,6 +17,11 @@
   ],
   "winners": [
     {
+      "title": "WiFi router ki lights blink kyun karti hain?",
+      "topic": "Wi-Fi router LEDs blink when network data packets are actively being transmitted or received through the device.",
+      "views": 1088
+    },
+    {
       "title": "Chai mein biscuit dubote hi tut kar kyun girta hai?",
       "topic": "Capillary action draws liquid into narrow pores of baked flour biscuits, causing them to break apart when dunked.",
       "views": 1014
@@ -25,11 +30,6 @@
       "title": "Phone 80% ke baad slow charge kyun hota hai?",
       "topic": "Battery Management System reduces charging current after 80 percent to protect lithium-ion cells from over-charging and over-voltage.",
       "views": 1009
-    },
-    {
-      "title": "Charger cable par ye mota sa cylinder kyun hota hai?",
-      "topic": "Ferrite beads suppress high-frequency electronic noise by dissipating it as low-level heat or reflecting it.",
-      "views": 594
     }
   ]
 }
