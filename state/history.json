@@ -761,5 +761,20 @@
     ],
     "news_url": "",
     "style": "story"
+  },
+  {
+    "date": "2026-12-22",
+    "slot": "evening",
+    "topic": "Unplugging a charger separates electrical contacts, causing an electric arc by turning air into a conductive thermal plasma.",
+    "format": "story",
+    "title": "Charger plug nikalte hi spark ka sachai jaano",
+    "video_id": "bI4e23OwTW8",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Capacitor_discharge_ignition",
+      "https://en.wikipedia.org/wiki/Electric_arc",
+      "https://en.wikipedia.org/wiki/Inrush_current"
+    ],
+    "news_url": "",
+    "style": "story"
   }
 ]
