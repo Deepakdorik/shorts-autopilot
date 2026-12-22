@@ -134,6 +134,94 @@ class StoryVideo(unittest.TestCase):
         self.assertEqual(stage.series_name, "Sach Mein Science")
         self.assertTrue(stage.series_label.startswith("KYUN? KAISE?"))
 
+    def test_opening_is_a_close_up_that_glides_into_the_story(self):
+        stage = toon_render.Stage(story())
+        first = story()["scenes"][0]
+        fx, _ = stage.face(first["speaker"])
+        zoom, cx, _ = toon_render.camera(stage, first, 0.0, 4.0, True, False)
+        self.assertGreater(zoom, 1.3)  # close on the reaction, not the old slow pull-out from a wide shot
+        self.assertLess(abs(cx - fx), abs(config.WIDTH / 2 - fx) * .2 + 1)
+        # From the end of the first shake to the first planned cut, the camera only glides: no jump at the hook's end
+        views = [toon_render.camera(stage, first, f / config.FPS, 4.0, True, False)
+                 for f in range(int(.5 * config.FPS), int((toon_render.HOOK_SECONDS + toon_render.CUT_EVERY - .1)
+                                                          * config.FPS))]
+        jumps = [max(abs(b[0] - a[0]) * 300, abs(b[1] - a[1]), abs(b[2] - a[2])) for a, b in zip(views, views[1:])]
+        self.assertLess(max(jumps), 25)
+        later, _, _ = toon_render.camera(stage, first, toon_render.HOOK_SECONDS + .6, 4.0, True, False)
+        self.assertLess(later, 1.15)  # it has settled into the wide shot
+
+    def test_big_hook_words_then_the_question_stays_on_top(self):
+        stage = toon_render.Stage(story())
+        scenes = story()["scenes"]
+        self.assertEqual(toon_render.hook_words(STORY), "COOKER KYUN CHILLATA?")
+        opening = toon_render.draw_scene(stage, scenes[0], .3, 4.0, .5, .3, 30.0, True)
+        self.assertLess(sum(opening.getpixel((toon_render.SAFE_LEFT, 300))), 150)  # inside the big hook box
+        card_scene = next(scene for scene in scenes if toon_render.has_card(scene))
+        with mock.patch.object(toon_render, "draw_headline", wraps=toon_render.draw_headline) as headline:
+            toon_render.draw_scene(stage, scenes[0], .3, 4.0, .5, .3, 30.0, True)
+            self.assertEqual(headline.call_count, 0)  # the hook words own the first second
+            toon_render.draw_scene(stage, scenes[0], 2.5, 4.0, .5, 2.5, 30.0, True)
+            self.assertEqual(headline.call_count, 1)
+            toon_render.draw_scene(stage, card_scene, .6, 2.0, .5, 9.0, 30.0, False)
+            self.assertEqual(headline.call_count, 1)  # an info card gets the top of the screen to itself
+        self.assertIn("END", toon_render.WAIT_LINE)
+        self.assertEqual(scenes[-1]["setting"], "black")  # the promise is kept: the last scene gives the answer
+
+    def test_modern_reactions_replace_the_comic_stars(self):
+        from PIL import Image, ImageDraw
+
+        self.assertFalse(hasattr(toon_render, "BURSTS"))
+        blank = Image.new("RGB", (config.WIDTH, config.HEIGHT), (200, 200, 200))
+        drawn = set()
+        for emotion in ("shocked", "confused", "laughing", "happy", "sad", "smug"):
+            image = blank.copy()
+            toon_render.draw_reaction(ImageDraw.Draw(image, "RGBA"), 400, 700, emotion, .6, 1.0)
+            self.assertNotEqual(image.tobytes(), blank.tobytes(), emotion)
+            drawn.add(image.tobytes())
+        self.assertEqual(len(drawn), 6)
+
+    def test_new_places_dissolve_and_the_thank_you_fades_in(self):
+        import numpy as np
+
+        rate = config.TTS_SAMPLE_RATE
+        two = story()
+        first = two["scenes"][0]
+        second = {**two["scenes"][1], "speaker": "guide", "emotion": "happy", "action": "idle"}  # a calm new place
+        second["setting"] = "street" if first["setting"] != "street" else "park"
+        second["card"] = {"kind": "none", "heading": "", "lines": []}
+        two["scenes"] = [first, second]
+        clips = [np.zeros(int(.8 * rate), dtype=np.float32) for _ in range(3)]  # two lines and the thank-you
+        frames = []
+
+        class Pipe:
+            def write(self, data):
+                picture = np.frombuffer(data, dtype=np.uint8).reshape(config.HEIGHT, config.WIDTH, 3)
+                frames.append(picture[::8, ::8].astype(np.int16))
+
+            def close(self):
+                pass
+
+        class Encoder:
+            stdin = Pipe()
+
+            def wait(self):
+                return 0
+
+        with tempfile.TemporaryDirectory() as folder, \
+                mock.patch.object(toon_render.config, "MIN_SECONDS", 0), \
+                mock.patch.object(toon_render.subprocess, "Popen", return_value=Encoder()):
+            toon_render.render(two, clips, Path(folder) / "short.mp4", rate)
+        step = (len(clips[0]) / rate + toon_render.GAP_SECONDS) * config.FPS
+
+        def change(a, b):
+            return float(np.abs(frames[a] - frames[b]).mean())
+
+        for boundary in (int(step) + 1, int(2 * step) + 1):  # into the new place, then into the thank-you card
+            whole = change(boundary - 1, boundary + 12)
+            biggest = max(change(f, f + 1) for f in range(boundary - 1, boundary + 9))
+            self.assertLess(biggest, whole * .6)  # spread over several frames, not one hard cut
+        self.assertLess(max(float(frame.mean()) for frame in frames), 245)  # no white flash any more
+
     def test_fixture_uses_the_story_renderer_and_is_never_uploaded(self):
         with tempfile.TemporaryDirectory() as folder, \
                 mock.patch.object(config, "OUTPUT_DIR", Path(folder)), \
