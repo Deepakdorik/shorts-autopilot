@@ -1,5 +1,5 @@
-"""Draws an animated explainer for each episode: a new cast and colour theme, lip-synced characters,
-info cards and quick cuts. Then it encodes the video with ffmpeg."""
+"""Draws an animated explainer for each episode: a new cast and colour theme, lip-synced characters, a close-up hook
+in the first second, info cards, quick cuts and dissolves between places. Then it encodes the video with ffmpeg."""
 import hashlib
 import math
 import random
@@ -32,16 +32,15 @@ CUT_EVERY = 1.7  # seconds between hard cuts from the wide shot to a close-up of
 CARD_TOP = 250
 CARD_SCALE = .8  # characters step back while an info card is on screen
 ORDER = ("learner", "friend", "guide")  # left to right on stage
-# Comic pop-up words for strong reactions, in the style of modern animated Shorts
-BURSTS = {
-    "shocked": ("KYA?!", (255, 214, 40)),
-    "angry": ("GRRR!", (255, 96, 64)),
-    "laughing": ("HAHA!", (255, 214, 40)),
-    "confused": ("HUH?", (110, 214, 255)),
-    "smug": ("HEHE", (255, 160, 214)),
-    "happy": ("YAY!", (140, 236, 120)),
-    "sad": ("UFF...", (150, 196, 255)),
-}
+# The first second (22 Dec 2026: Studio showed 58.5% of this channel's viewers swiping away, with the old slow
+# pull-out and a 3-line title block). The cartoon channel's fix for the same problem: open close on the speaker's
+# reaction with 2 to 4 huge hook words, then glide out into the story.
+HOOK_SECONDS = 1.6  # how long the opening close-up and the big hook words last
+HOOK_SETTLE = .5  # the glide from the opening close-up into the first wide shot
+BLEND_SECONDS = .25  # a new place dissolves in from the last one (it used to flash white)
+OUTRO_BLEND = .3  # the story dissolves into the thank-you card
+HEADLINE_TOP = 128
+WAIT_LINE = "ASLI JAWAB END MEIN..."  # true: the last scene always gives the answer
 STRONG = ("shocked", "angry", "laughing")
 _RING = [min(255, v * 6) for v in range(256)]
 _OFF_FONT = re.compile(r"[^\x20-\x7E -ɏ–—‘-‟•…]")
@@ -55,6 +54,18 @@ def screen_text(text: str) -> str:
 
 def has_card(scene: dict) -> bool:
     return (scene.get("card") or {}).get("kind", "none") != "none"
+
+
+def hook_words(story: dict) -> str:
+    """The 2 to 4 big words shown on the first frame: the thumbnail's hook, or the title's first words."""
+    text = screen_text(story.get("thumbnail_text") or "")
+    return (text or " ".join(screen_text(story.get("title", "")).split()[:4])).upper()
+
+
+def smooth(t: float) -> float:
+    """Smootherstep: starts and ends at rest, for dissolves and glides that never jerk."""
+    t = max(0.0, min(1.0, t))
+    return t * t * t * (t * (t * 6 - 15) + 10)
 
 
 def _mix(a, b, t):
@@ -336,26 +347,96 @@ def draw_effect(img, draw, emotion, x, top, t, accent=None):
         circle(img, x - 40, top + 150 + drop, 12, (120, 200, 255))
 
 
-def _burst(draw, x, y, emotion, t):
-    """A comic star with a reaction word that pops in, wobbles and pops out."""
-    text, color = BURSTS[emotion]
-    size = pop(t / .3)
-    if t > 1.6:
-        size *= 1 - ease((t - 1.6) / .25)
-    if size <= .06:
-        return
-    r = 120 * size
-    x = min(max(x + 170, SAFE_LEFT + 150), SAFE_RIGHT - 150)
-    y = min(max(y - 30, 320), 980)
-    spin = math.sin(t * 6) * .08
-    points = []
-    for i in range(24):
-        angle = spin + i / 24 * math.tau
-        reach = r if i % 2 == 0 else r * .74
-        points.append((x + math.cos(angle) * reach * 1.3, y + math.sin(angle) * reach))
-    draw.polygon(points, fill=color, outline=OUTLINE, width=max(2, int(8 * size)))
-    font = fit(text, int(r * 2.1), max(12, int(r * .62)), heavy, 10)
-    label(draw, x, y, text, font, WHITE)
+@lru_cache(maxsize=64)
+def _font(size: int):
+    return heavy(max(10, size))
+
+
+def _star(cx, cy, radius, spin=0.0, points=5, inner=.45):
+    return [(cx + math.cos(spin + i * math.pi / points) * radius * (1 if i % 2 == 0 else inner),
+             cy + math.sin(spin + i * math.pi / points) * radius * (1 if i % 2 == 0 else inner))
+            for i in range(points * 2)]
+
+
+def _exclaim(draw, x, y, height, tilt):
+    """A big red '!' (a tapered bar and a dot) with a black outline, tilted by `tilt` radians."""
+    def at(u, v):
+        return (x + (u * math.cos(tilt) - v * math.sin(tilt)) * height,
+                y + (u * math.sin(tilt) + v * math.cos(tilt)) * height)
+
+    line = max(2, int(height * .06))
+    draw.polygon([at(-.17, -.5), at(.17, -.5), at(.09, .22), at(-.09, .22)], fill=(240, 48, 48), outline=OUTLINE,
+                 width=line)
+    cx, cy = at(0, .42)
+    r = height * .11
+    draw.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(240, 48, 48), outline=OUTLINE, width=line)
+
+
+def _heart(draw, x, y, r, fill=(255, 84, 140)):
+    for grow, color in ((1.18, OUTLINE), (1.0, fill)):
+        rr = r * grow
+        for side in (-1, 1):
+            draw.ellipse((x + side * r * .5 - rr * .58, y - r * .2 - rr * .58, x + side * r * .5 + rr * .58,
+                          y - r * .2 + rr * .58), fill=color)
+        draw.polygon([(x - rr * 1.04, y), (x + rr * 1.04, y), (x, y + rr * 1.12)], fill=color)
+
+
+def draw_reaction(draw, x, y, emotion: str, t: float, size: float) -> None:
+    """The speaker's cartoon reaction beside the top of their head (x, y on screen): a red '!' and shock lines on
+    a shock, '?' marks bobbing when confused, 'HA' letters bubbling up from a laugh, hearts floating up when happy,
+    a little rain cloud when sad and sparkles round a smug grin. They replaced the comic 'KYA?!' stars, which
+    looked dated (the same change as the cartoon channel, 21-22 Dec 2026)."""
+    side = 1 if x < W / 2 else -1  # towards the middle of the frame, where there is room
+    if emotion == "shocked":
+        grow = pop(t / .22) * (1 - ease(max(0.0, t - 1.5) / .25))
+        if grow > .05:
+            tilt = side * .14 + math.sin(t * 9) * .1 * max(0.0, 1 - t)
+            _exclaim(draw, x + side * 125 * size, y - 20 * size, 140 * size * grow, tilt)
+        if t < .5:
+            reach = 30 + 70 * ease(t / .2)
+            for k in range(3):
+                a = math.radians(-90 - side * (40 + 30 * k))
+                draw.line((x + math.cos(a) * 40 * size, y + math.sin(a) * 40 * size,
+                           x + math.cos(a) * (40 + reach) * size, y + math.sin(a) * (40 + reach) * size),
+                          fill=OUTLINE, width=max(2, int(8 * size)))
+    elif emotion == "confused":
+        for k, (offset, big) in enumerate(((110, 100), (-70, 76))):
+            grow = pop((t - k * .3) / .25)
+            if grow > .05:
+                bob = math.sin(t * 4 + k * 1.7) * 10 * size
+                label(draw, x + side * offset * size, y - (50 + 40 * k) * size + bob, "?",
+                      _font(int(big * size * grow)), (120, 214, 255))
+    elif emotion == "laughing":
+        for k in range(3):
+            age = (t * .95 + k / 3) % 1.0
+            grow = min(1.0, age / .15) * (1 - max(0.0, age - .75) / .25)
+            if grow > .05:
+                px = x + side * (90 + 50 * age) * size * (1 if k % 2 == 0 else -.6)
+                label(draw, px, y - (10 + 230 * age) * size, "HA", _font(int(66 * size * grow)), (255, 214, 40))
+    elif emotion == "happy":
+        for k in range(3):
+            age = (t * .7 + k / 3) % 1.0
+            grow = min(1.0, age / .2) * (1 - max(0.0, age - .7) / .3)
+            if grow > .05:
+                _heart(draw, x + (k - 1) * 80 * size + math.sin(age * 6 + k) * 24 * size, y - (20 + 220 * age) * size,
+                       26 * size * grow)
+    elif emotion == "sad":
+        cy = y - 120 * size + math.sin(t * 2) * 6 * size
+        for k in range(5):
+            age = (t * 2.6 + k / 5) % 1.0
+            rx, ry = x + (k - 2) * 34 * size, cy + (30 + 150 * age) * size
+            draw.line((rx, ry, rx - 6 * size, ry + 26 * size), fill=(110, 170, 255), width=max(2, int(6 * size)))
+        puffs = ((-62, 8, 46), (0, -14, 60), (64, 6, 48), (0, 22, 50))
+        for grow, color in ((6, OUTLINE), (0, (128, 136, 156))):
+            for dx, dy, radius in puffs:
+                rr = radius * size + grow
+                draw.ellipse((x + dx * size - rr, cy + dy * size - rr, x + dx * size + rr, cy + dy * size + rr),
+                             fill=color)
+    elif emotion == "smug" and t > .42:
+        for k, (dx, dy) in enumerate(((115, 30), (-100, -25))):
+            twinkle = abs(math.sin(t * 5 + k * 1.3))
+            draw.polygon(_star(x + side * dx * size, y + dy * size, (14 + 22 * twinkle) * size, 0.0, 4, .3),
+                         fill=(255, 250, 200), outline=OUTLINE, width=max(2, int(3 * size)))
 
 
 def _speed_lines(draw, cx, cy, strength, seed):
@@ -547,29 +628,35 @@ def _focus_key(stage, speaker):
 
 
 def camera(stage: Stage, scene: dict, t: float, duration: float, first: bool, last: bool):
-    """Zoom and centre for this frame. A pull-out reveal on the opening hook, quick hard cuts between a wide shot
-    and a close-up of the speaker, a punch-in on big reactions, a hard zoom on the final line,
-    and a steady wide shot while an info card is on screen."""
+    """Zoom and centre for this frame. A close-up of the speaker's reaction on the opening hook that glides out into
+    the story, quick hard cuts between a wide shot and a close-up of the speaker, a punch-in on big reactions, a hard
+    zoom on the final line, and a steady wide shot while an info card is on screen."""
     if has_card(scene):
         return 1.0 + .04 * ease(t / max(.1, duration)), W / 2, H / 2
     fx, fy = stage.face(_focus_key(stage, scene["speaker"]))
     mx, my = W / 2, GROUND - 380 * stage.scale
     strong = scene["emotion"] in STRONG or scene["action"] in ("jump", "shake", "squash")
-    if first and t < 2.5:
-        zoom, blend = 1.24 - .17 * ease(t / 2.5), .25
+    clock = t - HOOK_SECONDS if first else t  # the first line's cuts start once the opening close-up is over
+    if first and t < HOOK_SECONDS:
+        # Open close on the reaction, then settle: the old slow pull-out from a wide shot lost 58.5% of viewers
+        zoom, blend = 1.36 - .22 * ease(t / HOOK_SECONDS), .85
     elif last and t > duration - .9:
         k = pop((t - (duration - .9)) / .3)
         zoom, blend = 1.12 + .28 * k, .35 + .6 * min(1.0, k)
-    elif strong and t < CUT_EVERY:
+    elif strong and not first and t < CUT_EVERY:
         zoom, blend = 1.06 + .2 * pop(t / .28), .75
     else:
-        shot = int(t / CUT_EVERY)
-        since = t - shot * CUT_EVERY
+        shot = int(clock / CUT_EVERY)
+        since = clock - shot * CUT_EVERY
         if shot % 2:
             zoom, blend = 1.3, .95  # hard cut to a close-up
         else:
             zoom, blend = 1.06 + .05 * ease(since / CUT_EVERY), .4
-        zoom *= 1 + .05 * (1 - ease(since / .18))  # a small punch on every cut
+        if first and shot == 0 and since < HOOK_SETTLE:
+            k = smooth(since / HOOK_SETTLE)  # glide out of the opening close-up instead of jumping
+            zoom, blend = 1.14 + (zoom - 1.14) * k, .85 + (blend - .85) * k
+        else:
+            zoom *= 1 + .05 * (1 - ease(since / .18))  # a small punch on every cut
     cx, cy = mx + (fx - mx) * blend, my + (fy - my) * blend
     if (scene["emotion"] in ("shocked", "angry") or scene["action"] == "shake") and t < .45:
         fade = 1 - t / .45
@@ -682,12 +769,9 @@ def draw_scene(stage: Stage, scene: dict, scene_time: float, duration: float, ta
             strength = 1 - scene_time / .5 if not punchline else min(1.0, (scene_time - (duration - .9)) / .2)
             _speed_lines(draw, face[0], face[1], max(0.0, strength), int(total_time * 15))
         for head, emotion in heads:
-            if emotion in BURSTS:
-                sx, sy = on_screen(head)
-                _burst(draw, sx, sy, emotion, scene_time)
-    if (previous is not None and previous["setting"] not in (scene["setting"], "black")
-            and scene_time < .16):
-        draw.rectangle((0, 0, W, H), fill=(255, 255, 255, int(255 * (1 - scene_time / .16))))
+            sx, sy = on_screen(head)
+            draw_reaction(draw, sx, sy, emotion, scene_time, zoom * scale / 1.35)
+    # A change of place no longer flashes white: render() dissolves the last frame into the new place
 
     image.paste((12, 10, 20), (0, SHADE_TOP, W, H), _bottom_shade())
     # Speaker name chip slides in, in the character's own colour, then the karaoke caption
@@ -701,31 +785,37 @@ def draw_scene(stage: Stage, scene: dict, scene_time: float, duration: float, ta
     rrect(image, SAFE_LEFT + slide, CAPTION_Y - 120, width, 70, 35, chip_color)
     label(draw, SAFE_LEFT + slide + width / 2, CAPTION_Y - 85, name, font)
     draw_caption(image, draw, stage, screen_text(scene["caption"]), min(1, scene_time / max(.1, duration)))
-    # Series chips: channel name, then this series and episode number
-    chip = bold(38)
-    chip_width = chip.getlength(SERIES_NAME) + 48
-    rrect(image, SAFE_LEFT, 150, chip_width, 62, 31, (20, 18, 30), 200)
-    label(draw, SAFE_LEFT + 24, 181, SERIES_NAME, chip, stage.accent, "lm")
-    if stage.series_label:
-        small = bold(32)
-        x2 = SAFE_LEFT + chip_width + 14
-        rrect(image, x2, 156, small.getlength(stage.series_label) + 40, 50, 25, stage.accent)
-        label(draw, x2 + 20, 181, stage.series_label, small, INK, "lm")
+    hooking = first and total_time < HOOK_SECONDS
+    # The question stays on top as a headline (it replaced the channel and series chips: YouTube already shows the
+    # channel name under every Short). Hidden while the hook words or an info card are up.
+    if not hooking and not card_on:
+        draw_headline(image, draw, stage)
     draw_card(image, draw, stage, scene.get("card") or {}, scene_time, duration)
-    # The title as a hook for the first 2.5 seconds
-    if first and total_time < 2.5:
-        font = heavy(72)
-        lines = wrap(screen_text(stage.story["title"]), font, SAFE_RIGHT - SAFE_LEFT - 40)[:3]
-        alpha = int(255 * min(1, (2.5 - total_time) / .4))
-        drop = (1 - ease(total_time / .3)) * -120
-        height = len(lines) * font.size * 1.18 + 44
-        rrect(image, SAFE_LEFT - 10, 250 + drop, SAFE_RIGHT - SAFE_LEFT + 20, height, 28, (20, 18, 30),
-              min(225, alpha))
+    # 2 to 4 huge hook words (the thumbnail's) slam in on frame one, over the close-up of the reaction. The full title
+    # used to sit here as a 3-line block for 2.5 s; YouTube already shows the title under every Short.
+    if hooking:
+        font = heavy(118)
+        lines = wrap(hook_words(stage.story), font, SAFE_RIGHT - SAFE_LEFT - 40)[:2]
+        alpha = int(255 * min(1, (HOOK_SECONDS - total_time) / .3))
+        top = 240 - (1 - ease(min(1.0, total_time / .12))) * 90  # snaps down into place almost at once
+        height = len(lines) * font.size * 1.15 + 40
+        rrect(image, SAFE_LEFT - 10, top, SAFE_RIGHT - SAFE_LEFT + 20, height, 30, (20, 18, 30), min(230, alpha))
         for number, line in enumerate(lines):
-            label(draw, (SAFE_LEFT + SAFE_RIGHT) / 2, 250 + drop + 22 + font.size * (.6 + number * 1.18), line, font,
+            label(draw, (SAFE_LEFT + SAFE_RIGHT) / 2, top + 20 + font.size * (.6 + number * 1.15), line, font,
                   stage.accent if number == 0 else WHITE)
     rrect(image, 0, 0, max(2, W * total_time / total), 8, 0, stage.accent)
     return image
+
+
+def draw_headline(image, draw, stage: Stage) -> None:
+    """The question's hook words stay at the top for the whole video, with a line saying the answer comes at the end,
+    so a viewer who lands mid-video still knows what is being answered and waits for it. The cartoon channel's
+    headline, from a study of Hindi cartoon Shorts with 1-10M views (they all keep one hook line on screen)."""
+    text = hook_words(stage.story)
+    font = fit(text, SAFE_RIGHT - SAFE_LEFT - 60, 74, heavy, 40)
+    rrect(image, SAFE_LEFT - 10, HEADLINE_TOP, SAFE_RIGHT - SAFE_LEFT + 20, 150, 28, (20, 18, 30), 215)
+    label(draw, (SAFE_LEFT + SAFE_RIGHT) / 2, HEADLINE_TOP + 52, text, font, stage.accent)
+    label(draw, (SAFE_LEFT + SAFE_RIGHT) / 2, HEADLINE_TOP + 113, WAIT_LINE, bold(38))
 
 
 SUBSCRIBE_RED = (230, 33, 23)
@@ -920,21 +1010,31 @@ def render(story: dict, clips: list[np.ndarray], out_path: Path, rate: int = con
     starts = list(np.cumsum([0] + durations[:-1]))
     tracks = [mouth_track(clip, rate, int(d * config.FPS) + 2) for clip, d in zip(clips, durations)]
     frames = int(total * config.FPS)
-    index = 0
+    index, shown, carry, story_frame = 0, -1, None, None
     try:
         for frame in range(frames):
             now = frame / config.FPS
             while index < len(durations) - 1 and now >= starts[index + 1]:
                 index += 1
+            if index != shown:
+                carry, shown = story_frame, index  # the last frame of the line before, to dissolve from
             local = now - starts[index]
             track = tracks[index]
             talk = float(track[min(len(track) - 1, int(local * config.FPS))])
             scenes = story["scenes"]
             if index >= len(scenes):  # the thank-you-and-subscribe line after the story
-                ffmpeg.stdin.write(draw_outro(stage, local, durations[index], talk, now, total).tobytes())
+                image = draw_outro(stage, local, durations[index], talk, now, total)
+                if carry is not None and local < OUTRO_BLEND:
+                    image = Image.blend(carry, image, smooth(local / OUTRO_BLEND))
+                ffmpeg.stdin.write(image.tobytes())
                 continue
+            previous = scenes[index - 1] if index else None
             image = draw_scene(stage, scenes[index], local, durations[index], talk, now, total, index == 0,
-                               scenes[index - 1] if index else None, index == len(scenes) - 1)
+                               previous, index == len(scenes) - 1)
+            if (carry is not None and previous is not None and previous["setting"] != scenes[index]["setting"]
+                    and local < BLEND_SECONDS):
+                image = Image.blend(carry, image, smooth(local / BLEND_SECONDS))  # a new place dissolves in
+            story_frame = image
             ffmpeg.stdin.write(image.tobytes())
     finally:
         ffmpeg.stdin.close()
