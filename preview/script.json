@@ -1,0 +1,140 @@
+{
+  "style": "story",
+  "pillar": "why",
+  "format": "story",
+  "cast_seed": 20261201,
+  "episode": 1,
+  "sources": [],
+  "topic": "A pressure cooker traps steam so water boils at about 120 C and food cooks faster; the whistle is the weight lifting to let extra steam out",
+  "title": "Pressure cooker seeti kyun maarta hai?",
+  "thumbnail_text": "COOKER KYUN CHILLATA?",
+  "description": "Roz bajti hai, par kabhi socha andar kya chal raha hai?\nEk chhoti si bhaap ki kahani, jo khana jaldi pakati hai.\nAapke ghar ka cooker kitni seeti maarta hai?",
+  "tags": [
+    "pressure cooker science",
+    "pressure cooker seeti kyun",
+    "cooker whistle reason",
+    "science in hindi",
+    "kitchen science",
+    "boiling point pressure"
+  ],
+  "hashtags": [
+    "#PressureCooker",
+    "#KitchenScience"
+  ],
+  "cast": [
+    "learner",
+    "guide"
+  ],
+  "scenes": [
+    {
+      "speaker": "learner",
+      "voice_text": "मम्मी! कुकर इतना चिल्लाता क्यों है?!",
+      "caption": "Mummy! Cooker itna chillata kyun hai?!",
+      "emotion": "shocked",
+      "action": "jump",
+      "setting": "kitchen",
+      "card": {
+        "kind": "none",
+        "heading": "",
+        "lines": []
+      }
+    },
+    {
+      "speaker": "learner",
+      "voice_text": "अरे! कुकर फिर से चीख़ रहा है! ये फट तो नहीं जाएगा?",
+      "caption": "Arre! Cooker phir se cheekh raha hai! Ye phat toh nahi jayega?",
+      "emotion": "shocked",
+      "action": "shake",
+      "setting": "kitchen",
+      "card": {
+        "kind": "none",
+        "heading": "",
+        "lines": []
+      }
+    },
+    {
+      "speaker": "guide",
+      "voice_text": "नहीं बेटा, ये चीख़ना ही तो सेफ्टी है। अंदर भाप क़ैद है।",
+      "caption": "Nahi beta, ye cheekhna hi toh safety hai. Andar bhaap qaid hai.",
+      "emotion": "smug",
+      "action": "wave",
+      "setting": "kitchen",
+      "card": {
+        "kind": "none",
+        "heading": "",
+        "lines": []
+      }
+    },
+    {
+      "speaker": "learner",
+      "voice_text": "भाप क़ैद है? तो उससे खाना जल्दी कैसे पकता है?",
+      "caption": "Bhaap qaid hai? Toh usse khana jaldi kaise pakta hai?",
+      "emotion": "confused",
+      "action": "idle",
+      "setting": "kitchen",
+      "card": {
+        "kind": "none",
+        "heading": "",
+        "lines": []
+      }
+    },
+    {
+      "speaker": "guide",
+      "voice_text": "जब भाप बाहर नहीं निकल पाती, दबाव बढ़ता है। तब पानी सौ नहीं, लगभग एक सौ बीस डिग्री पर उबलता है।",
+      "caption": "Jab bhaap bahar nahi nikal paati, dabaav badhta hai. Tab paani 100 nahi, lagbhag 120 degree par ubalta hai.",
+      "emotion": "happy",
+      "action": "idle",
+      "setting": "kitchen",
+      "card": {
+        "kind": "number",
+        "heading": "Cooker ke andar paani",
+        "lines": [
+          "120°C tak",
+          "Khule bartan mein sirf 100°C"
+        ]
+      }
+    },
+    {
+      "speaker": "learner",
+      "voice_text": "ज़्यादा गर्मी, मतलब दाल जल्दी! और सीटी?",
+      "caption": "Zyada garmi, matlab dal jaldi! Aur seeti?",
+      "emotion": "shocked",
+      "action": "jump",
+      "setting": "kitchen",
+      "card": {
+        "kind": "none",
+        "heading": "",
+        "lines": []
+      }
+    },
+    {
+      "speaker": "guide",
+      "voice_text": "जब दबाव हद से ज़्यादा होता है, ऊपर का वेट उठ जाता है। भाप निकलती है, और सीटी बजती है।",
+      "caption": "Jab dabaav had se zyada hota hai, upar ka weight uth jaata hai. Bhaap nikalti hai, aur seeti bajti hai.",
+      "emotion": "happy",
+      "action": "wave",
+      "setting": "kitchen",
+      "card": {
+        "kind": "tip",
+        "heading": "Seeti ka raaz",
+        "lines": [
+          "Dabaav badha, weight utha",
+          "Bhaap nikli, seeti baji"
+        ]
+      }
+    },
+    {
+      "speaker": "narrator",
+      "voice_text": "तो अगली बार कुकर चीख़े, समझ जाना: वो बस भाप को रास्ता दे रहा है।",
+      "caption": "Toh agli baar cooker cheekhe, samajh jaana: woh bas bhaap ko rasta de raha hai.",
+      "emotion": "neutral",
+      "action": "idle",
+      "setting": "black",
+      "card": {
+        "kind": "none",
+        "heading": "",
+        "lines": []
+      }
+    }
+  ]
+}
