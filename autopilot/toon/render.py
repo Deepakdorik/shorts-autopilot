@@ -62,6 +62,12 @@ def hook_words(story: dict) -> str:
     return (text or " ".join(screen_text(story.get("title", "")).split()[:4])).upper()
 
 
+def hook_lines(story: dict):
+    """The hook words in at most 2 lines, as big as fits (up to 118 px), so every word shows: a 22-character hook
+    such as "COOKER KYUN CHILLATA?" needs 3 lines at 118 px, and the third line would be cut off."""
+    return _fit_lines(hook_words(story), SAFE_RIGHT - SAFE_LEFT - 40, 118, 72, 2, heavy)
+
+
 def smooth(t: float) -> float:
     """Smootherstep: starts and ends at rest, for dissolves and glides that never jerk."""
     t = max(0.0, min(1.0, t))
@@ -794,8 +800,7 @@ def draw_scene(stage: Stage, scene: dict, scene_time: float, duration: float, ta
     # 2 to 4 huge hook words (the thumbnail's) slam in on frame one, over the close-up of the reaction. The full title
     # used to sit here as a 3-line block for 2.5 s; YouTube already shows the title under every Short.
     if hooking:
-        font = heavy(118)
-        lines = wrap(hook_words(stage.story), font, SAFE_RIGHT - SAFE_LEFT - 40)[:2]
+        font, lines = hook_lines(stage.story)
         alpha = int(255 * min(1, (HOOK_SECONDS - total_time) / .3))
         top = 240 - (1 - ease(min(1.0, total_time / .12))) * 90  # snaps down into place almost at once
         height = len(lines) * font.size * 1.15 + 40
