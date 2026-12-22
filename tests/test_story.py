@@ -154,6 +154,10 @@ class StoryVideo(unittest.TestCase):
         stage = toon_render.Stage(story())
         scenes = story()["scenes"]
         self.assertEqual(toon_render.hook_words(STORY), "COOKER KYUN CHILLATA?")
+        font, lines = toon_render.hook_lines(STORY)
+        self.assertEqual(" ".join(lines), "COOKER KYUN CHILLATA?")  # all 3 words: it shrinks to fit 2 lines
+        self.assertLessEqual(len(lines), 2)
+        self.assertGreaterEqual(font.size, 72)
         opening = toon_render.draw_scene(stage, scenes[0], .3, 4.0, .5, .3, 30.0, True)
         self.assertLess(sum(opening.getpixel((toon_render.SAFE_LEFT, 300))), 150)  # inside the big hook box
         card_scene = next(scene for scene in scenes if toon_render.has_card(scene))
@@ -217,9 +221,10 @@ class StoryVideo(unittest.TestCase):
             return float(np.abs(frames[a] - frames[b]).mean())
 
         for boundary in (int(step) + 1, int(2 * step) + 1):  # into the new place, then into the thank-you card
-            whole = change(boundary - 1, boundary + 12)
-            biggest = max(change(f, f + 1) for f in range(boundary - 1, boundary + 9))
-            self.assertLess(biggest, whole * .6)  # spread over several frames, not one hard cut
+            whole = change(boundary - 1, boundary + 12)  # the old picture against the new one 0.4 s later
+            self.assertGreater(whole, 5)
+            self.assertLess(change(boundary - 1, boundary), whole * .1)  # no hard cut: the new line opens on the old
+            self.assertGreater(change(boundary - 1, boundary + 4), whole * .2)  # picture, which fades into the new
         self.assertLess(max(float(frame.mean()) for frame in frames), 245)  # no white flash any more
 
     def test_fixture_uses_the_story_renderer_and_is_never_uploaded(self):
