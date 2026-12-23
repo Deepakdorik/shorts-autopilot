@@ -75,11 +75,27 @@ def curiosity_tags(short: dict) -> list[str]:
     return found
 
 
+def upload_title(short: dict) -> str:
+    """The title viewers see: the writer's line, then up to TITLE_HASHTAGS of today's viral hashtags. The saved title
+    stays without them, so the repeat checks and the reports compare only the words."""
+    title, added = short["title"].strip(), []
+    for tag in short.get("viral_hashtags", []):
+        word = tag[1:].lower()
+        if any(word in other or other in word for other in added):
+            continue  # "#Facts" says nothing new after "#ScienceFacts"
+        if len(added) == config.TITLE_HASHTAGS or len(title) + 1 + len(tag) > 100:
+            break
+        title = f"{title} {tag}"
+        added.append(word)
+    return title[:100]
+
+
 def hashtags(short: dict) -> list[str]:
-    """Topic hashtags first (YouTube shows the first 3 above the title), then matching question tags,
-    then the channel's own. At most 10 in all (YouTube ignores every hashtag past 15)."""
+    """Topic hashtags first (YouTube shows the first 3 above the title), then the viral ones that are true for our
+    Shorts, then matching question tags, then the channel's own. At most 10 in all."""
     found, seen = [], set()
-    for raw in [*short.get("hashtags", [])[:3], *curiosity_tags(short), *config.BASE_HASHTAGS]:
+    for raw in [*short.get("hashtags", [])[:3], *short.get("viral_hashtags", [])[:3], *curiosity_tags(short),
+                *config.BASE_HASHTAGS]:
         tag = "#" + re.sub(r"[^0-9A-Za-z]", "", raw)
         if len(tag) > 2 and tag.lower() not in seen:
             seen.add(tag.lower())
@@ -99,7 +115,7 @@ def build_body(short: dict, publish_at: datetime | None = None) -> dict:
     keywords = list(dict.fromkeys([*short["tags"], *(t[1:] for t in tags[:3])]))
     body = {
         "snippet": {
-            "title": short["title"].strip()[:100],
+            "title": upload_title(short),
             "description": description[:4900],
             "tags": keywords[:15],
             "categoryId": config.YOUTUBE_CATEGORY_ID,

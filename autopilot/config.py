@@ -22,9 +22,28 @@ MAX_UPLOADS_PER_DAY = 2
 LIVE_WINDOWS = ((9, 12), (18, 22))
 PRIVACY_STATUS = os.getenv("PRIVACY_STATUS", "public")
 YOUTUBE_CATEGORY_ID = "27"  # Education
-TREND_CATEGORY_IDS = ("28", "27")  # Science & Technology, Education
+
+# The viral lookup before every new story (trends.py): the most-viewed Hindi Shorts of the last TREND_DAYS days for
+# these searches, kept if they are about our kind of video (TREND_WORDS) and reached TREND_MIN_VIEWS. The two
+# channels share 100 free searches a day; every story costs one per line here.
+TREND_QUERIES = ("science facts hindi", "kaise kaam karta hai science", "kyun hota hai facts hindi",
+                 "science animation hindi")
+TREND_WORDS = "scien|fact|साइंस|विज्ञान|फैक्ट|रोचक"
+TREND_DAYS = 10
+TREND_MIN_VIEWS = 20_000
+
 # Always added to the description; YouTube shows the first 3 hashtags above the title
 BASE_HASHTAGS = ("#Shorts", "#ScienceInHindi", "#SachMeinScience")
+# Popular hashtags that are true for every Short here. The viral lookup decides which of them each upload carries:
+# the ones most of this week's viral Shorts use.
+TRUE_HASHTAGS = ("Science", "ScienceFacts", "ScienceInHindi", "HindiScience", "ScienceShorts", "Facts", "HindiFacts",
+                 "FactsInHindi", "AmazingFacts", "InterestingFacts", "Knowledge", "DidYouKnow", "Education",
+                 "Animation")
+TITLE_HASHTAGS = 2  # how many of them end the title
+# Hashtags that say nothing about the video
+SPAM_HASHTAGS = {"viral", "viralvideo", "viralshorts", "trending", "trend", "fyp", "foryou", "foryoupage", "explore",
+                 "explorepage", "shortsfeed", "youtubeshorts", "subscribe", "like", "ytshorts", "shortsvideo",
+                 "shortvideo", "trendingshorts", "shortsviral", "viralvideos", "trendingvideo"}
 
 # Never repeat: a topic or title sharing this share of its key words with an earlier one is rejected
 REPEAT_SIMILARITY = 0.6

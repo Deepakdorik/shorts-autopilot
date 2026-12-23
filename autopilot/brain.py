@@ -304,7 +304,7 @@ def _story_schema():
 
 
 def pick_question(session, trending: list[str], past_topics: list[str], feedback: str = "", plan: str = "") -> dict:
-    trend_block = "\n".join(f"- {title}" for title in trending) or "(chart unavailable)"
+    trend_block = "\n".join(f"- {title}" for title in trending) or "(none found today)"
     past_block = "\n".join(f"- {topic}" for topic in past_topics[-400:]) or "(none yet)"
     return ask(session, f"""Pick today's "kyun / kaise" question for a cartoon story Short about real science.
 
@@ -320,8 +320,9 @@ makes them think "haan yaar, kyun?", and the true answer is so surprising that p
 friend. Prefer "what would happen if...", "why does your body...", and "this everyday thing hides a secret" over
 textbook topics; our mirror question got ten times the views of a plain one.
 {_strategy_block(plan)}
-Most-viewed videos in India right now, with their views. Notice what people are curious about today and which
-question styles get the most views; never copy a title word for word:
+The Hindi science and facts Shorts going viral on YouTube right now, with their views and length. Notice what people
+are curious about and which question styles get the most views, and pick a question that would sit well among them.
+Never copy a title word for word or take the same question:
 <trending_titles>
 {trend_block}
 </trending_titles>
@@ -339,10 +340,12 @@ naming the real answer), and 3 English Wikipedia search terms for pages that exp
 
 
 def write_story_short(session, pack: list[dict], question: str, cast: dict, feedback: str = "",
-                      plan: str = "") -> dict:
+                      plan: str = "", trending: list[str] | None = None) -> dict:
     from .toon import cast as casting
     from .toon import config as toon
 
+    trend_block = "\n".join(f"- {title}" for title in trending or []) or "(none found today)"
+    viral_block = " ".join(f"#{tag}" for tag in trends.viral_hashtags()[:30]) or "(none)"
     settings, emotions, actions = (", ".join(v) for v in (toon.SETTINGS, toon.EMOTIONS, toon.ACTIONS))
     return ask(session, f"""Write a 30 to 40 second cartoon story Short that answers this question with real science:
 "{question}"
@@ -351,10 +354,22 @@ Use only facts found in these sources:
 {_pack_text(pack)}
 
 {_strategy_block(plan)}
-Tags today's popular videos use. In your tags, reuse the ones that truly match this video (never unrelated ones):
+The Hindi science and facts Shorts going viral on YouTube right now, with their views and length. Study what the top
+titles share (the everyday thing, how few words they need, the question, the surprise) and copy that winning PATTERN
+for our own title, never a title word for word:
+<trending_titles>
+{trend_block}
+</trending_titles>
+
+Search tags on those viral Shorts. In your tags, reuse the ones that truly match this video (never unrelated ones):
 <popular_tags>
 {", ".join(trends.popular_tags()[:40]) or "(none)"}
 </popular_tags>
+
+Hashtags on those viral Shorts, most used first:
+<viral_hashtags>
+{viral_block}
+</viral_hashtags>
 
 Today's characters (original, drawn fresh for this episode). Use their names and get Hindi grammar right for
 each one's gender:
@@ -408,7 +423,8 @@ Rules:
 - description: 2 short lines in Roman Hinglish that make people want to watch till the end, then one easy
   question for the comments. No links.
 - tags: 6 to 10 search phrases people type, mixing English and Hinglish.
-- hashtags: 2 or 3 specific CamelCase hashtags about this exact topic. Do not use #Shorts or the channel name.""",
+- hashtags: 2 or 3 CamelCase hashtags about this exact topic; one of them may come from viral_hashtags above if it is
+  true for this video. Do not use #Shorts or the channel name, and never another creator's or show's name.""",
                _story_schema())
 
 

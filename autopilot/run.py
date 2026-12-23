@@ -94,6 +94,9 @@ def create_story_short(session, youtube, entries: list[dict], strategy: dict | N
     strategy = strategy or {}
     plan = strategy_plan(strategy)
     trending = trends.popular_titles(youtube)
+    viral_tags = trends.matching_hashtags(config.TRUE_HASHTAGS)
+    print(f"{len(trending)} viral titles now: " + (" | ".join(trending[:5]) or "(nothing found)"))
+    print("Viral hashtags for this Short: " + (" ".join(viral_tags) or "(none)"))
     past_topics = [f"{entry['topic']} ({entry.get('title', '')})" for entry in entries]
     feedback = ""
     best, best_score = None, 0.0  # the best fact-checked Short, in case none reaches the viral bar
@@ -115,8 +118,8 @@ def create_story_short(session, youtube, entries: list[dict], strategy: dict | N
                 print(f"Rejected: {feedback}")
                 continue
             print(f"Question: {pick['question']} ({len(pack)} sources)")
-            short = brain.write_story_short(session, pack, pick["question"], cast, feedback, plan)
-            extra = dict(style="story", cast_seed=seed, pillar="why",
+            short = brain.write_story_short(session, pack, pick["question"], cast, feedback, plan, trending)
+            extra = dict(style="story", cast_seed=seed, pillar="why", viral_hashtags=viral_tags,
                          episode=1 + sum(1 for entry in entries if entry.get("style") == "story"))
             short.update(extra)
             issues = quality.problems(short)
