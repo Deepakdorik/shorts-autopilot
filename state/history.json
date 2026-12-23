@@ -788,5 +788,19 @@
       "comments": 0,
       "checked": "2026-12-23T01:34+05:30"
     }
+  },
+  {
+    "date": "2026-12-23",
+    "slot": "evening",
+    "topic": "Ceiling fans produce air flows that create air currents which disrupt mosquito flight stability.",
+    "format": "story",
+    "title": "Mosquitoes ceiling fan ke paas kyun nahi aate?",
+    "video_id": "6cnk27P7Omk",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Fan_(machine)",
+      "https://en.wikipedia.org/wiki/Insect_flight"
+    ],
+    "news_url": "",
+    "style": "story"
   }
 ]
