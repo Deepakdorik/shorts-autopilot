@@ -245,7 +245,7 @@ class StoryFlow(unittest.TestCase):
         question = {"question": "Pressure cooker seeti kyun maarta hai?", "topic": STORY["topic"],
                     "wikipedia_terms": ["Pressure cooking", "Boiling point", "Steam"]}
         verdict = {"approved": True, "problems": [], "supporting_urls": [page["url"] for page in PACK]}
-        return [mock.patch.object(trends, "popular_titles", return_value=[]),
+        return [mock.patch.object(trends, "popular_titles", return_value=["Viral title (1.2M views, 47 s)"]),
                 mock.patch.object(brain, "pick_question", return_value=question),
                 mock.patch.object(sources, "wiki_pack", return_value=pack),
                 mock.patch.object(brain, "write_story_short", return_value=json.loads(json.dumps(core))),
@@ -253,14 +253,17 @@ class StoryFlow(unittest.TestCase):
                 mock.patch.object(brain, "viral_check", return_value={**VIRAL, "average": 8.5, "lowest": 8})]
 
     def test_story_passes_checks_and_fact_check(self):
-        patches = self.patches(PACK)
-        for patch in patches:
-            patch.start()
+        patches = [*self.patches(PACK), mock.patch.object(trends, "matching_hashtags", return_value=["#Facts"])]
+        mocks = [patch.start() for patch in patches]
         try:
             short = run.create_story_short(None, None, [], {})
         finally:
             for patch in patches:
                 patch.stop()
+        for asked in (mocks[1], mocks[3]):  # the question and the script both study today's viral titles
+            self.assertIn(["Viral title (1.2M views, 47 s)"], asked.call_args.args)
+        self.assertEqual(short["viral_hashtags"], ["#Facts"])
+        self.assertTrue(youtube.build_body(short)["snippet"]["title"].endswith("? #Facts"))
         self.assertEqual((short["style"], short["pillar"], short["episode"]), ("story", "why", 1))
         self.assertEqual(len(short["sources"]), 2)
         self.assertIn("cast_seed", short)

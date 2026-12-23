@@ -26,10 +26,13 @@ PACK = [
 ]
 GOOD = {"approved": True, "problems": [], "supporting_urls": [p["url"] for p in PACK] + ["https://invented.test/x"]}
 BAD = {"approved": False, "problems": ["number is wrong"], "supporting_urls": []}
+FOUND = json.dumps({"items": [{"id": {"videoId": "viral1"}}]})  # what each viral search finds
 CHART = json.dumps({"items": [{
-    "snippet": {"title": "Popular science clip"},
+    "id": "viral1",
+    "snippet": {"title": "Toilet ka pipe muda hua kyun hota hai? #science", "channelId": "c1",
+                "defaultAudioLanguage": "hi"},
     "contentDetails": {"duration": "PT45S"},
-    "statistics": {"viewCount": "1000"},
+    "statistics": {"viewCount": "236000"},
 }]})
 
 
@@ -137,12 +140,13 @@ class Rules(unittest.TestCase):
 @mock.patch.object(sources, "build_pack", lambda *_: PACK)
 class Flow(unittest.TestCase):
     def chart(self):
-        return fake_youtube([({"status": "200"}, CHART)] * 2)
+        return fake_youtube([({"status": "200"}, FOUND)] * len(config.TREND_QUERIES) + [({"status": "200"}, CHART)])
 
     def test_short_passes_after_fact_check_retry(self):
         fake = FakeGemini([BAD, GOOD])
         short = run.create_short(fake, self.chart(), [])
         self.assertEqual(short["sources"], [p["url"] for p in PACK])  # invented URL removed
+        self.assertIn("Toilet ka pipe muda hua kyun hota hai? (236K views, 45 s)", fake.requests[0][2]["input"])
         retry_prompt = fake.requests[3][2]["input"]
         self.assertIn("number is wrong", retry_prompt)
         for url, headers, body in fake.requests:
