@@ -1,14 +1,20 @@
 {
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "diagnosis": [
-    "The best performing videos focus heavily on everyday household items, gadgets, and kitchen physics with clear Hinglish questions.",
-    "Videos using simple real-life items like ceiling fans, WiFi routers, and tea biscuits massively outperformed abstract science or nature topics.",
-    "The format tagged as 'story' or practical mechanics drove the vast majority of views compared to other specific formats.",
-    "Abstract topics, deep-sea subjects, or complex physical terms resulted in very low view counts."
+    "Top performing videos focus on familiar everyday objects and gadgets like ceiling fans, WiFi routers, tea biscuits, and smartphone batteries.",
+    "Successful titles use simple, conversational Hinglish questions ending in 'kyun hota hai?' or 'kyun karti hain?' that spark immediate curiosity about daily life.",
+    "Weakest videos relied on obscure science topics, niche biology, or heavy technical jargon (such as mN/m tension or Narwhal tusks) with English-heavy titles.",
+    "There is very limited data for explicit format tags like myth_buster or what_if (only 1-2 videos each), so format comparisons have high uncertainty."
   ],
-  "plan": "For the next 7 days, we will focus exclusively on everyday household physics and common object mysteries that Indian viewers encounter daily. We will open every video by pointing directly at the physical object within the first second to keep attention high. Titles will strictly use direct Hinglish question formats ending with 'kyun hota hai?' or similar natural queries without any clickbait or jargon. ONE NEW THING TO TEST THIS WEEK: We will test adding a brief 2-second sound effect right at the start of the hook to see if audio cues reduce early drop-offs.",
-  "favour_formats": [],
-  "avoid_formats": [],
+  "plan": "Over the next 7 days, we will focus on everyday tech and household phenomena that viewers interact with daily. Every video will open immediately with a clear visual of the item or scenario within the first second. Titles will strictly follow natural Hinglish question formats ending with 'kyun...' without technical jargon or clickbait. ONE NEW THING TO TEST THIS WEEK: We will test adding a 2-word high-contrast text overlay during the first 1.5 seconds of the hook to test if on-screen visual anchors reduce immediate drop-offs.",
+  "favour_formats": [
+    "myth_buster",
+    "size_shock"
+  ],
+  "avoid_formats": [
+    "what_if",
+    "true_or_false"
+  ],
   "winners": [
     {
       "title": "WiFi router ki lights blink kyun karti hain?",
@@ -18,7 +24,7 @@
     {
       "title": "Mixer ke niche ye laal button kyun hota hai?",
       "topic": "The red button under a mixer grinder is a resettable circuit breaker that cuts off power to protect the motor from overcurrent and overheating.",
-      "views": 835
+      "views": 837
     }
   ]
 }
