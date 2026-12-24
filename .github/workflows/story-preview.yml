@@ -4,14 +4,15 @@ name: Preview story Short
 #   sample: the saved sample story, silent (no AI used)
 #   voice:  the saved sample story with the real AI voice
 #   new:    a brand-new story: question, sources, script, fact-check, voice and animation, exactly like a real run
+#   trends: no video: only lists the Hindi science Shorts going viral right now and their hashtags (no AI used)
 # The video, its script and text copies for viewing are saved to the "story-preview" branch.
 on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "sample = saved story, silent; voice = saved story with voice; new = brand-new AI story with voice"
+        description: "sample = saved story, silent; voice = saved story with voice; new = brand-new AI story with voice; trends = only list today's viral Shorts"
         type: choice
-        options: [sample, voice, new]
+        options: [sample, voice, new, trends]
         default: sample
 
 permissions:
@@ -38,7 +39,14 @@ jobs:
       - name: Run tests
         run: python -m unittest discover -s tests -t .
 
+      - name: List today's viral Shorts
+        if: inputs.mode == 'trends'
+        env:
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+        run: python -m autopilot.trends
+
       - name: Make the preview story (never uploaded)
+        if: inputs.mode != 'trends'
         env:
           MODE: ${{ inputs.mode || 'sample' }}
           SHORT_STYLE: story
@@ -53,6 +61,7 @@ jobs:
           fi
 
       - name: Save preview
+        if: inputs.mode != 'trends'
         run: |
           mkdir -p preview/b64
           video=$(ls output/short-*.mp4 | head -n 1)
