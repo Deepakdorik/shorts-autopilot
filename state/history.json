@@ -808,5 +808,20 @@
       "comments": 0,
       "checked": "2026-12-24T12:48+05:30"
     }
+  },
+  {
+    "date": "2026-12-24",
+    "slot": "morning",
+    "topic": "Ice sticks to skin because liquid moisture on the finger rapidly freezes into solid ice when heat conducts to the cold ice cube.",
+    "format": "story",
+    "title": "Kyun Chipakti Hai Freezer Ki Barf Ungli Par?",
+    "video_id": "o-YkT8xI5hI",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Freezing",
+      "https://en.wikipedia.org/wiki/Thermal_conductivity_and_resistivity",
+      "https://en.wikipedia.org/wiki/Ice"
+    ],
+    "news_url": "",
+    "style": "story"
   }
 ]
