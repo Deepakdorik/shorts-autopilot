@@ -100,6 +100,7 @@ def create_story_short(session, youtube, entries: list[dict], strategy: dict | N
     past_topics = [f"{entry['topic']} ({entry.get('title', '')})" for entry in entries]
     feedback = ""
     repair = None  # (draft, its sources, its cast and series, fixes): the next attempt improves a draft that came close
+    tried = []  # this run's own questions: on 24 Dec 2026 all 3 attempts asked about the same street light
     best, best_score = None, 0.0  # the best fact-checked Short, in case none reaches the viral bar
     for attempt in range(1, config.MAX_ATTEMPTS + 1):
         try:
@@ -113,7 +114,8 @@ def create_story_short(session, youtube, entries: list[dict], strategy: dict | N
                 cast = casting.generate(seed, "why")
                 print(f"Attempt {attempt}: choosing the question; cast: "
                       + ", ".join(look["name"] for look in cast["looks"].values()))
-                pick = brain.pick_question(session, trending, past_topics, feedback, plan)
+                pick = brain.pick_question(session, trending, past_topics + tried, feedback, plan)
+                tried.append(f"{pick['topic']} ({pick['question']})")
                 repeat = (history.repeat_problem(entries, pick["topic"])
                           or history.repeat_problem(entries, pick["question"]))
                 if repeat:

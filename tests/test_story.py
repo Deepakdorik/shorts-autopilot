@@ -330,6 +330,9 @@ class StoryFlow(unittest.TestCase):
                 patch.stop()
         self.assertEqual(mocks[3].call_count, 2)  # the weak story was rewritten
         self.assertIn("open on the cooker exploding", mocks[3].call_args_list[1].args[4])
+        first, second = (call.args[2] for call in mocks[1].call_args_list)
+        self.assertEqual(first, [])  # nothing asked yet
+        self.assertIn("Pressure cooker seeti kyun maarta hai?", second[0])  # a dropped question is not asked again
         patches = self.patches(PACK)
         patches[5] = mock.patch.object(brain, "viral_check", return_value=weak)
         for patch in patches:
