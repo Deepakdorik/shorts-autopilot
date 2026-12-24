@@ -1,30 +1,24 @@
 {
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "diagnosis": [
-    "Top-performing Shorts (1,000+ views) focus entirely on familiar household items and daily tech like ceiling fans, WiFi routers, chai-biscuits, and smartphone charging.",
-    "Titles using natural Hinglish question formats ('kyun hota hai' or 'kyun karti hain') consistently drive the highest engagement.",
-    "Weakest performers (<30 views) rely on abstract physics concepts, technical jargon (e.g., '72.8 mN/m tension'), or obscure marine science.",
-    "Among specific formats tested, myth_buster (99 avg views) and size_shock (72 avg views) outperformed abstract formats like what_if (20 avg views) and true_or_false (22 avg views)."
+    "The best performing videos focus heavily on everyday household items, gadgets, and kitchen physics with clear Hinglish questions.",
+    "Videos using simple real-life items like ceiling fans, WiFi routers, and tea biscuits massively outperformed abstract science or nature topics.",
+    "The format tagged as 'story' or practical mechanics drove the vast majority of views compared to other specific formats.",
+    "Abstract topics, deep-sea subjects, or complex physical terms resulted in very low view counts."
   ],
-  "plan": "Over the next 7 days, we will double down on everyday home appliances, gadgets, and common kitchen physics that viewers experience daily. Hooks will immediately present the physical object or action within the first second. Title structures will strictly follow proven Hinglish question patterns ('...kyun hota hai?'). We will adapt these topics into myth_buster and size_shock formats while avoiding abstract jargon. ONE NEW THING TO TEST THIS WEEK: Add an on-screen text question overlay in the first 3 seconds of every video to test if explicit visual hooks reduce initial swipe-away rate.",
-  "favour_formats": [
-    "myth_buster",
-    "size_shock"
-  ],
-  "avoid_formats": [
-    "what_if",
-    "true_or_false"
-  ],
+  "plan": "For the next 7 days, we will focus exclusively on everyday household physics and common object mysteries that Indian viewers encounter daily. We will open every video by pointing directly at the physical object within the first second to keep attention high. Titles will strictly use direct Hinglish question formats ending with 'kyun hota hai?' or similar natural queries without any clickbait or jargon. ONE NEW THING TO TEST THIS WEEK: We will test adding a brief 2-second sound effect right at the start of the hook to see if audio cues reduce early drop-offs.",
+  "favour_formats": [],
+  "avoid_formats": [],
   "winners": [
     {
       "title": "WiFi router ki lights blink kyun karti hain?",
       "topic": "Wi-Fi router LEDs blink when network data packets are actively being transmitted or received through the device.",
-      "views": 1088
+      "views": 1086
     },
     {
-      "title": "Chai mein biscuit dubote hi tut kar kyun girta hai?",
-      "topic": "Capillary action draws liquid into narrow pores of baked flour biscuits, causing them to break apart when dunked.",
-      "views": 1014
+      "title": "Mixer ke niche ye laal button kyun hota hai?",
+      "topic": "The red button under a mixer grinder is a resettable circuit breaker that cuts off power to protect the motor from overcurrent and overheating.",
+      "views": 835
     }
   ]
 }
