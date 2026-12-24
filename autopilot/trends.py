@@ -26,6 +26,8 @@ NOT_OURS = re.compile(
     r"\boggy\b|pokemon|spider ?-?man|marvel|disney|pixar|carry ?minati|bhuvan ?bam|bb ?ki ?vines|chanchlani|"
     r"scary ?teacher|ronaldo|ishowspeed|tung ?tung|तारक ?मेहता|जेठालाल|बबीता|मोटू ?पतलू|शिनचैन|डोरेमोन|छोटा ?भीम",
     re.IGNORECASE)
+# Baby songs go viral too (6 of the first 40 found, both top spots), but they are for toddlers, not for our viewers
+BABY_SONGS = re.compile(r"rhyme|nursery|balgeet|(baby|kids?) ?songs?|बाल ?गीत", re.IGNORECASE)
 MAX_SECONDS = 180  # a Short is at most 3 minutes
 MAX_PER_CHANNEL = 3  # one busy channel cannot fill the list
 
@@ -122,7 +124,8 @@ def popular_titles(youtube, limit: int = 40) -> list[str]:
         channel = snippet.get("channelId", "")
         if (_view_count(video) < config.TREND_MIN_VIEWS or seconds > MAX_SECONDS or not title
                 or title.lower() in seen or per_channel[channel] >= MAX_PER_CHANNEL
-                or NOT_OURS.search(snippet["title"]) or not _like_ours(snippet)):
+                or NOT_OURS.search(snippet["title"]) or BABY_SONGS.search(snippet["title"])
+                or not _like_ours(snippet)):
             continue
         seen.add(title.lower())
         per_channel[channel] += 1

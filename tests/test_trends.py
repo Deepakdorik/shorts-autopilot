@@ -54,6 +54,7 @@ class ViralLookup(unittest.TestCase):
             short("vlog", "Cricket ka maza", BIG * 9, description="hindi vlog"),
             short("show", "Jethalal ki nayi dukaan", BIG * 9),
             short("creator", "Last to leave wins #MrBeast", BIG * 9),
+            short("rhyme", "Aaj Mangalwar Hai | Hindi Nursery Rhymes for Kids", BIG * 9),
             short("empty", "#comedy #shorts", BIG),
         ]))
         self.assertEqual([title.split(" (")[0] for title in titles],
