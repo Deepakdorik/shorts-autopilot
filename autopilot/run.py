@@ -99,28 +99,36 @@ def create_story_short(session, youtube, entries: list[dict], strategy: dict | N
     print("Viral hashtags for this Short: " + (" ".join(viral_tags) or "(none)"))
     past_topics = [f"{entry['topic']} ({entry.get('title', '')})" for entry in entries]
     feedback = ""
+    repair = None  # (draft, its sources, its cast and series, fixes): the next attempt improves a draft that came close
     best, best_score = None, 0.0  # the best fact-checked Short, in case none reaches the viral bar
     for attempt in range(1, config.MAX_ATTEMPTS + 1):
-        seed = random.SystemRandom().randrange(1, 2**31)
-        cast = casting.generate(seed, "why")
-        print(f"Attempt {attempt}: choosing the question; cast: "
-              + ", ".join(look["name"] for look in cast["looks"].values()))
         try:
-            pick = brain.pick_question(session, trending, past_topics, feedback, plan)
-            repeat = history.repeat_problem(entries, pick["topic"]) or history.repeat_problem(entries, pick["question"])
-            if repeat:
-                feedback = f"Question rejected because {repeat}. Choose a completely different subject."
-                print(f"Rejected as a repeat: {feedback}")
-                continue
-            pack = sources.wiki_pack(session, pick["wikipedia_terms"])
-            if len(pack) < 2:
-                feedback = f"Not enough source material for: {pick['question']}. Choose another question."
-                print(f"Rejected: {feedback}")
-                continue
-            print(f"Question: {pick['question']} ({len(pack)} sources)")
-            short = brain.write_story_short(session, pack, pick["question"], cast, feedback, plan, trending)
-            extra = dict(style="story", cast_seed=seed, pillar="why", viral_hashtags=viral_tags,
-                         episode=1 + sum(1 for entry in entries if entry.get("style") == "story"))
+            if repair:
+                print(f"Attempt {attempt}: improving the last draft")
+                draft, pack, extra, fixes = repair
+                short = brain.revise_story_short(session, pack, draft, fixes)
+                repair = None
+            else:
+                seed = random.SystemRandom().randrange(1, 2**31)
+                cast = casting.generate(seed, "why")
+                print(f"Attempt {attempt}: choosing the question; cast: "
+                      + ", ".join(look["name"] for look in cast["looks"].values()))
+                pick = brain.pick_question(session, trending, past_topics, feedback, plan)
+                repeat = (history.repeat_problem(entries, pick["topic"])
+                          or history.repeat_problem(entries, pick["question"]))
+                if repeat:
+                    feedback = f"Question rejected because {repeat}. Choose a completely different subject."
+                    print(f"Rejected as a repeat: {feedback}")
+                    continue
+                pack = sources.wiki_pack(session, pick["wikipedia_terms"])
+                if len(pack) < 2:
+                    feedback = f"Not enough source material for: {pick['question']}. Choose another question."
+                    print(f"Rejected: {feedback}")
+                    continue
+                print(f"Question: {pick['question']} ({len(pack)} sources)")
+                short = brain.write_story_short(session, pack, pick["question"], cast, feedback, plan, trending)
+                extra = dict(style="story", cast_seed=seed, pillar="why", viral_hashtags=viral_tags,
+                             episode=1 + sum(1 for entry in entries if entry.get("style") == "story"))
             short.update(extra)
             issues = quality.problems(short)
             for revision in range(1, STORY_REVISIONS + 1):
@@ -160,6 +168,8 @@ def create_story_short(session, youtube, entries: list[dict], strategy: dict | N
             return short
         if viral["average"] > best_score:
             best, best_score = short, viral["average"]
+            if best_score >= config.VIRAL_REPAIR_AVERAGE and viral.get("fixes"):
+                repair = short, pack, extra, viral["fixes"]  # one that did not help is dropped for a new question
         feedback = ("A top Hindi curiosity creator says this would not go viral yet. Pick a question with more mass "
                     "curiosity or rewrite with these fixes: "
                     + "; ".join(viral.get("fixes") or ["make the hook, surprise and ending much stronger"]))

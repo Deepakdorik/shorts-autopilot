@@ -429,17 +429,20 @@ Rules:
 
 
 def revise_story_short(session, pack: list[dict], short: dict, issues: list[str]) -> dict:
-    """Fixes the same draft (far cheaper than writing a new story from scratch, which uses up the free AI limit)."""
+    """Fixes the same draft (far cheaper than writing a new story from scratch, which uses up the free AI limit).
+    Until 24 Dec 2026 only the code checks did this: 14 runs with a fact-checked draft that came close to the viral
+    mark (6.0 to 6.9) dropped it, started over with a new question and posted nothing."""
     draft = {key: short[key] for key in _story_schema()["required"] if key in short}
-    return ask(session, f"""This cartoon story Short failed these checks:
+    return ask(session, f"""This cartoon story Short is not ready to post yet. What must be fixed:
 {chr(10).join('- ' + issue for issue in issues)}
 
-Return the full corrected story. Keep the same question, facts, characters and idea; fix every listed problem:
-7 to 10 short scenes (split long scenes, add quick reactions), 75 to 100 words of voice_text in all, at most 22
-words per scene, scene 1 a character in action (never black), the LAST scene a "black" narrator scene with the
-answer in at most 14 words, at most 2 cards
-(the number card's first line at most 12 characters), thumbnail_text 2 to 4 honest words. Use only facts from
-the sources below or already in the draft.
+Return the full corrected story. Keep the same question, facts, characters and idea, and fix every listed problem.
+Where a point calls a line weak, write a stronger line, not the same one with a word changed. Never add a fact, number
+or claim that is not in the sources, even if a point asks for more surprise. What must still hold: title 35 to 58
+characters with no emoji or hashtags, 7 to 10 short scenes (split long scenes, add quick reactions), 75 to 100 words
+of voice_text in all, at most 22 words per scene, scene 1 a character in action (never black), the LAST scene a
+"black" narrator scene with the answer in at most 14 words, at most 2 cards (the number card's first line at most 12
+characters), thumbnail_text 2 to 4 honest words. Use only facts from the sources below or already in the draft.
 
 <draft>
 {json.dumps(draft, ensure_ascii=False)}

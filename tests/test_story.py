@@ -289,8 +289,36 @@ class StoryFlow(unittest.TestCase):
         self.assertTrue(run.story_revisable(["needs 7 to 10 short scenes, got 6"]))
         self.assertFalse(run.story_revisable(["blocked topic word: virus"]))
 
+    def test_a_draft_that_came_close_is_improved_not_thrown_away(self):
+        close = {**VIRAL, "average": 6.5, "lowest": 6, "fixes": ["open on the cooker exploding"]}
+        strong = {**VIRAL, "average": 8.5, "lowest": 8}
+        better = {key: STORY[key] for key in ("topic", "title", "thumbnail_text", "description", "tags", "hashtags",
+                                              "cast", "scenes")}
+        for answers, posted in (([close, strong], True), ([close] * config.MAX_ATTEMPTS, False)):
+            patches = self.patches(PACK)
+            patches[5] = mock.patch.object(brain, "viral_check", side_effect=answers)
+            patches.append(mock.patch.object(brain, "revise_story_short",
+                                             side_effect=lambda *_: json.loads(json.dumps(better))))
+            mocks = [patch.start() for patch in patches]
+            try:
+                if posted:
+                    short = run.create_story_short(None, None, [], {})
+                    self.assertEqual((short["style"], short["episode"], len(short["sources"])), ("story", 1, 2))
+                    self.assertEqual((mocks[1].call_count, mocks[3].call_count), (1, 1))  # one question, one story
+                    self.assertEqual(mocks[4].call_count, 2)  # the improved draft is fact-checked again
+                else:
+                    with self.assertRaises(RuntimeError):  # the mark to post is the same: close is not enough
+                        run.create_story_short(None, None, [], {})
+                    self.assertEqual(mocks[3].call_count, 2)  # no gain from the repair: then a new question
+            finally:
+                for patch in patches:
+                    patch.stop()
+            _, pack, draft, fixes = mocks[6].call_args.args
+            self.assertEqual((pack, draft["title"], fixes), (PACK, STORY["title"], close["fixes"]))
+            self.assertEqual(mocks[6].call_count, 1)
+
     def test_viral_qc_rewrites_weak_stories(self):
-        weak = {**VIRAL, "hook": 5, "average": 6.0, "lowest": 5, "fixes": ["open on the cooker exploding"]}
+        weak = {**VIRAL, "hook": 5, "average": 5.5, "lowest": 5, "fixes": ["open on the cooker exploding"]}
         strong = {**VIRAL, "average": 8.5, "lowest": 8}
         patches = self.patches(PACK)
         patches[5] = mock.patch.object(brain, "viral_check", side_effect=[weak, strong])
