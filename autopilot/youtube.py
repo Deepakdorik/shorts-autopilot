@@ -4,6 +4,7 @@ import os
 import re
 import time
 from datetime import datetime, timedelta, timezone
+from http.client import HTTPException
 from pathlib import Path
 
 from google.auth.transport.requests import Request
@@ -11,6 +12,7 @@ from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
 from googleapiclient.errors import HttpError
 from googleapiclient.http import MediaFileUpload
+from httplib2 import HttpLib2Error
 
 from . import config
 
@@ -137,19 +139,30 @@ def build_body(short: dict, publish_at: datetime | None = None) -> dict:
     return body
 
 
-def upload(youtube, short: dict, video_path: Path, publish_at: datetime | None = None) -> str:
-    media = MediaFileUpload(str(video_path), mimetype="video/mp4", chunksize=8 * 1024 * 1024, resumable=True)
-    request = youtube.videos().insert(part="snippet,status", body=build_body(short, publish_at), media_body=media)
+def send(request) -> dict:
+    """Sends a video to YouTube piece by piece. Making it takes minutes, and YouTube may have closed the unused line by
+    then: two finished videos were lost that way (15 and 18 Dec 2026). So start on a fresh line, and after a drop ask
+    YouTube how much arrived and go on from there; the same video is never posted twice."""
     response, failures = None, 0
+    request.http.close()
     while response is None:
         try:
             _, response = request.next_chunk()
             failures = 0
-        except HttpError as error:
-            if error.status_code not in RETRY_STATUSES or failures >= 5:
+        except (HttpError, HttpLib2Error, HTTPException, OSError) as error:
+            if failures >= 5 or isinstance(error, HttpError) and error.status_code not in RETRY_STATUSES:
                 raise
             failures += 1
+            print(f"Upload interrupted ({type(error).__name__}); trying again in {2 ** failures} seconds")
+            request.http.close()  # the library would keep using the dead line
             time.sleep(2 ** failures)
+    return response
+
+
+def upload(youtube, short: dict, video_path: Path, publish_at: datetime | None = None) -> str:
+    media = MediaFileUpload(str(video_path), mimetype="video/mp4", chunksize=8 * 1024 * 1024, resumable=True)
+    response = send(youtube.videos().insert(part="snippet,status", body=build_body(short, publish_at),
+                                            media_body=media))
     if "id" not in response:
         raise RuntimeError(f"Upload returned no video id: {response}")
     return response["id"]

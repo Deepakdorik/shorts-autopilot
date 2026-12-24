@@ -3,6 +3,7 @@ import base64
 import io
 import json
 import os
+import ssl
 import tempfile
 import unittest
 import wave
@@ -12,6 +13,7 @@ from unittest import mock
 
 import numpy as np
 from googleapiclient.discovery import build
+from googleapiclient.errors import HttpError
 from googleapiclient.http import HttpMockSequence
 
 from autopilot import brain, config, errors, history, quality, run, sources, voice, youtube
@@ -72,8 +74,24 @@ class FakeGemini:
         return text_response(self.verdicts.pop(0))
 
 
+class Line(HttpMockSequence):
+    """YouTube's answers in order. An error in the list is a dropped line: as in the real library, nothing gets through
+    after it until the line is closed and opened again."""
+    broken = None
+
+    def request(self, *args, **kwargs):
+        if not self.broken and isinstance(self._iterable[0], Exception):
+            self.broken = self._iterable.pop(0)
+        if self.broken:
+            raise self.broken
+        return super().request(*args, **kwargs)
+
+    def close(self):
+        self.broken = None
+
+
 def fake_youtube(responses):
-    return build("youtube", "v3", developerKey="test", http=HttpMockSequence(responses), static_discovery=True)
+    return build("youtube", "v3", developerKey="test", http=Line(responses), static_discovery=True)
 
 
 class Rules(unittest.TestCase):
@@ -321,6 +339,27 @@ class Upload(unittest.TestCase):
             video = Path(folder) / "test.mp4"
             video.write_bytes(b"0" * 2048)
             self.assertEqual(youtube.upload(service, short, video), "abc123")
+
+    def test_a_dropped_line_does_not_lose_the_finished_video(self):
+        drop = ssl.SSLEOFError(8, "EOF occurred in violation of protocol")
+        start = ({"status": "200", "location": "http://upload.test/resume"}, "")
+        done = ({"status": "200"}, json.dumps({"id": "abc123"}))
+
+        def send(*answers):
+            line = list(answers)
+            with mock.patch.object(youtube.time, "sleep"), tempfile.TemporaryDirectory() as folder:
+                video = Path(folder) / "test.mp4"
+                video.write_bytes(b"0" * 2048)
+                video_id = youtube.upload(fake_youtube(line), {**SAMPLE, "sources": []}, video)
+            self.assertEqual((video_id, line), ("abc123", []))
+
+        send(drop, start, done)  # YouTube had closed the line while the video was being made
+        send(start, drop, ({"status": "308"}, ""), done)  # cut halfway: the rest goes on a new line
+        send(start, drop, done)  # cut after the last byte: YouTube has the video, so nothing is sent again
+        with self.assertRaises(ssl.SSLEOFError):
+            send(*[drop] * 6)  # no way through: give up after a minute
+        with self.assertRaises(HttpError):
+            send(({"status": "403"}, "{}"), start, done)  # YouTube says no: never insist
 
 
 class WeeklyReview(unittest.TestCase):

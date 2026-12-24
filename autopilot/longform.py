@@ -6,7 +6,6 @@ import argparse
 import json
 import re
 import sys
-import time
 from pathlib import Path
 
 from . import config, history, landscape, quality, thumbnail
@@ -334,20 +333,11 @@ def upload(youtube, video: dict, video_path: Path, thumb_path: Path, chapter_tex
     from googleapiclient.errors import HttpError
     from googleapiclient.http import MediaFileUpload
 
-    from .youtube import RETRY_STATUSES
+    from .youtube import send
 
     media = MediaFileUpload(str(video_path), mimetype="video/mp4", chunksize=8 * 1024 * 1024, resumable=True)
-    request = youtube.videos().insert(part="snippet,status", body=build_body(video, chapter_text), media_body=media)
-    response, failures = None, 0
-    while response is None:
-        try:
-            _, response = request.next_chunk()
-            failures = 0
-        except HttpError as error:
-            if error.status_code not in RETRY_STATUSES or failures >= 5:
-                raise
-            failures += 1
-            time.sleep(2 ** failures)
+    response = send(youtube.videos().insert(part="snippet,status", body=build_body(video, chapter_text),
+                                            media_body=media))
     if "id" not in response:
         raise RuntimeError(f"Upload returned no video id: {response}")
     video_id = response["id"]
