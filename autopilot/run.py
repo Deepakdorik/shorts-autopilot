@@ -83,13 +83,19 @@ def story_revisable(issues: list[str]) -> bool:
     return bool(issues) and all(issue.startswith(STORY_FIXABLE) for issue in issues)
 
 
-def create_story_short(session, youtube, entries: list[dict], strategy: dict | None = None) -> dict:
+def create_story_short(session, youtube, entries: list[dict], strategy: dict | None = None,
+                       three_d: bool = False) -> dict:
     """A real "kyun / kaise" answer told as a cartoon story. Same safety as every Short: facts only from the
-    sources, the plain-code checks, and the independent fact-check."""
+    sources, the plain-code checks, and the independent fact-check. three_d: the 3D studio's stories (science3d.py),
+    the daily style since 25 Dec 2026."""
     import random
 
-    from . import brain, sources, trends
+    from . import brain, science3d, sources, trends
     from .toon import cast as casting
+
+    revise, check, revisable, view = (
+        (science3d.revise, science3d.problems, science3d.revisable, science3d.view) if three_d else
+        (brain.revise_story_short, quality.problems, story_revisable, dict))
 
     strategy = strategy or {}
     plan = strategy_plan(strategy)
@@ -107,13 +113,10 @@ def create_story_short(session, youtube, entries: list[dict], strategy: dict | N
             if repair:
                 print(f"Attempt {attempt}: improving the last draft")
                 draft, pack, extra, fixes = repair
-                short = brain.revise_story_short(session, pack, draft, fixes)
+                short = revise(session, pack, draft, fixes)
                 repair = None
             else:
-                seed = random.SystemRandom().randrange(1, 2**31)
-                cast = casting.generate(seed, "why")
-                print(f"Attempt {attempt}: choosing the question; cast: "
-                      + ", ".join(look["name"] for look in cast["looks"].values()))
+                print(f"Attempt {attempt}: choosing the question")
                 pick = brain.pick_question(session, trending, past_topics + tried, feedback, plan)
                 tried.append(f"{pick['topic']} ({pick['question']})")
                 repeat = (history.repeat_problem(entries, pick["topic"])
@@ -128,17 +131,24 @@ def create_story_short(session, youtube, entries: list[dict], strategy: dict | N
                     print(f"Rejected: {feedback}")
                     continue
                 print(f"Question: {pick['question']} ({len(pack)} sources)")
-                short = brain.write_story_short(session, pack, pick["question"], cast, feedback, plan, trending)
-                extra = dict(style="story", cast_seed=seed, pillar="why", viral_hashtags=viral_tags,
-                             episode=1 + sum(1 for entry in entries if entry.get("style") == "story"))
+                extra = dict(style="story", pillar="why", viral_hashtags=viral_tags,
+                             episode=1 + sum(1 for entry in entries if entry.get("style") in ("story", "3d")))
+                if three_d:
+                    extra["style"] = "3d"
+                    short = science3d.write(session, pack, pick["question"], science3d.third_person(entries), feedback,
+                                            plan, trending)
+                else:
+                    extra["cast_seed"] = random.SystemRandom().randrange(1, 2**31)
+                    cast = casting.generate(extra["cast_seed"], "why")
+                    short = brain.write_story_short(session, pack, pick["question"], cast, feedback, plan, trending)
             short.update(extra)
-            issues = quality.problems(short)
+            issues = check(short)
             for revision in range(1, STORY_REVISIONS + 1):
-                if not story_revisable(issues):
+                if not revisable(issues):
                     break
                 print(f"Fixing the draft ({revision}): {'; '.join(issues)}")
-                short = {**brain.revise_story_short(session, pack, short, issues), **extra}
-                issues = quality.problems(short)
+                short = {**revise(session, pack, short, issues), **extra}
+                issues = check(short)
             repeat = history.repeat_problem(entries, short["title"])
             if repeat:
                 issues.append(f"title {repeat}")
@@ -146,7 +156,7 @@ def create_story_short(session, youtube, entries: list[dict], strategy: dict | N
                 feedback = "; ".join(issues)
                 print(f"Rejected by quality check: {feedback}")
                 continue
-            verdict = brain.fact_check(session, short, pack)
+            verdict = brain.fact_check(session, view(short), pack)
         except brain.BadAnswer as error:
             feedback = f"The last answer was unusable: {error}"
             print(f"Rejected: {feedback}")
@@ -160,7 +170,7 @@ def create_story_short(session, youtube, entries: list[dict], strategy: dict | N
         short["format"] = "story"
         short["sources"] = verdict["supporting_urls"]
         try:
-            viral = brain.viral_check(session, short)
+            viral = brain.viral_check(session, view(short))
         except brain.BadAnswer as error:
             print(f"Viral QC answer unusable ({error}); keeping the fact-check's approval only")
             viral = {"average": config.VIRAL_FALLBACK_AVERAGE, "lowest": 0, "fixes": []}
