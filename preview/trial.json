@@ -1,0 +1,347 @@
+{
+  "third": "mummy",
+  "style": "3d",
+  "pillar": "why",
+  "viral_hashtags": [
+    "#ScienceFacts",
+    "#Science",
+    "#Facts",
+    "#HindiFacts",
+    "#AmazingFacts",
+    "#HindiScience",
+    "#ScienceInHindi",
+    "#FactsInHindi",
+    "#Knowledge",
+    "#ScienceShorts"
+  ],
+  "episode": 35,
+  "format": "story",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Bimetallic_strip",
+    "https://en.wikipedia.org/wiki/Thermostat",
+    "https://en.wikipedia.org/wiki/Clothes_iron"
+  ],
+  "kind": "lens-hall",
+  "show": "inside",
+  "brand": "SACH MEIN SCIENCE",
+  "done": "SAMJHE!",
+  "meter": "RAAZ",
+  "title": "Press chalte-chalte band kyun ho jaati hai? 🤯",
+  "hook": [
+    "PRESS PAR",
+    "THAPPAD KYUN?"
+  ],
+  "question": "PRESS BAND KYUN HUI?",
+  "options": [
+    "HIGH TEMP",
+    "LOW TEMP"
+  ],
+  "inside": {
+    "emoji": "🔌",
+    "world": "box",
+    "hue": "orange",
+    "name": "PRESS KE ANDAR",
+    "crowd": "metal",
+    "crowd_name": "BIMETAL STRIP",
+    "rival": "heat",
+    "rival_name": "GARMI"
+  },
+  "recap": [
+    {
+      "word": 2,
+      "text": "HEAT RISES",
+      "icon": "🔥"
+    },
+    {
+      "word": 4,
+      "text": "STRIP BENDS",
+      "icon": "⚡"
+    },
+    {
+      "word": 6,
+      "text": "CIRCUIT OPENS",
+      "icon": "🔌"
+    }
+  ],
+  "cast": [
+    "kabir",
+    "zoya",
+    "mummy"
+  ],
+  "voices": {
+    "kabir": "Puck",
+    "zoya": "Aoede",
+    "mummy": "Gacrux"
+  },
+  "seconds": [
+    18,
+    75
+  ],
+  "lines": [
+    {
+      "id": 1,
+      "beat": "hook",
+      "who": "kabir",
+      "voice": "प्रेस साड़ी पर चलते चलते अचानक मर गई!",
+      "text": "Press saree par chalte chalte achanak mar gayi!",
+      "style": "frantic high pitch sudden panic",
+      "face": "shocked",
+      "act": "shout",
+      "to": "mummy",
+      "others": "scared",
+      "cut": [
+        1,
+        0.0,
+        2.65
+      ]
+    },
+    {
+      "id": 2,
+      "beat": "stop",
+      "who": "mummy",
+      "voice": "मेरी साड़ी जली तो थप्पड़ पड़ेगा!",
+      "text": "Meri saree jali to thappad padega!",
+      "style": "fierce protective angry Indian mom",
+      "face": "angry",
+      "act": "angry",
+      "to": "kabir",
+      "others": "worried",
+      "cut": [
+        2,
+        0.0,
+        2.29
+      ]
+    },
+    {
+      "id": 3,
+      "beat": "talk",
+      "who": "kabir",
+      "voice": "प्रेस खराब है, जोर से ठोकूँ?",
+      "text": "Press kharab hai, zor se thokun?",
+      "style": "desperate clueless brother offering fix",
+      "face": "worried",
+      "act": "facepalm",
+      "to": "mummy",
+      "others": "neutral",
+      "cut": [
+        1,
+        2.95,
+        4.65
+      ]
+    },
+    {
+      "id": 4,
+      "beat": "talk",
+      "who": "zoya",
+      "voice": "रुक बुद्धू, लेंस से अंदर चल!",
+      "text": "Ruk buddhu, lens se andar chal!",
+      "style": "snarky bossy older sister command",
+      "face": "smug",
+      "act": "point",
+      "to": "kabir",
+      "others": "shocked",
+      "cut": [
+        1,
+        4.95,
+        6.71
+      ]
+    },
+    {
+      "id": 5,
+      "beat": "worse",
+      "who": "zoya",
+      "voice": "देख, नीचे वाली धातु तेज़ी से फैली!",
+      "text": "Dekh, neeche wali dhaatu tezi se phaili!",
+      "style": "rapid punchy visual revelation",
+      "face": "firm",
+      "act": "explain",
+      "to": "kabir",
+      "others": "shocked",
+      "show": "inside",
+      "step": "grow",
+      "number": {
+        "big": "182°C",
+        "label": "MAX HEAT"
+      },
+      "cut": [
+        1,
+        7.01,
+        9.59
+      ]
+    },
+    {
+      "id": 6,
+      "beat": "talk",
+      "who": "kabir",
+      "voice": "बाप रे, ये पट्टी तो झुक गई!",
+      "text": "Baap re, yeh patti to jhuk gayi!",
+      "style": "terrified wide eyed physical reaction",
+      "face": "scared",
+      "act": "fear",
+      "to": "danger",
+      "others": "neutral",
+      "show": "inside",
+      "step": "push",
+      "cut": [
+        1,
+        9.89,
+        11.39
+      ]
+    },
+    {
+      "id": 7,
+      "beat": "worse",
+      "who": "zoya",
+      "voice": "ऊपर वाली सुस्त थी, सी-सॉ बनकर मुड़ी!",
+      "text": "Oopar wali sust thi, seesaw bankar mudi!",
+      "style": "sharp dynamic explanation with gusto",
+      "face": "smug",
+      "act": "explain",
+      "to": "kabir",
+      "others": "worried",
+      "sticker": "SEESAW BEND",
+      "show": "inside",
+      "step": "split",
+      "cut": [
+        1,
+        11.69,
+        13.99
+      ]
+    },
+    {
+      "id": 8,
+      "beat": "climax",
+      "who": "zoya",
+      "voice": "पत्ती मुड़ते ही सर्किट का तार छूटा!",
+      "text": "Patti mudte hi circuit ka taar choota!",
+      "style": "electric triumphant dramatic reveal",
+      "face": "happy",
+      "act": "celebrate",
+      "to": "kabir",
+      "others": "shocked",
+      "sticker": "CIRCUIT OPEN",
+      "show": "inside",
+      "step": "split",
+      "cut": [
+        1,
+        14.29,
+        16.61
+      ]
+    },
+    {
+      "id": 9,
+      "beat": "twist",
+      "who": "mummy",
+      "voice": "ठंडी होते ही वापस चिपक जाएगी!",
+      "text": "Thandi hote hi waapas chipak jayegi!",
+      "style": "cool smug know it all mother",
+      "face": "smug",
+      "act": "hips",
+      "to": "kabir",
+      "others": "neutral",
+      "cut": [
+        2,
+        2.59,
+        4.7
+      ]
+    },
+    {
+      "id": 10,
+      "beat": "twist",
+      "who": "kabir",
+      "voice": "बिना चिप या बैटरी का मैकेनिकल दिमाग!",
+      "text": "Bina chip ya battery ka mechanical dimaag!",
+      "style": "mind blown amazed realization",
+      "face": "happy",
+      "act": "laugh",
+      "to": "viewer",
+      "others": "happy",
+      "cut": [
+        1,
+        16.91,
+        19.09
+      ]
+    },
+    {
+      "id": 11,
+      "beat": "recap",
+      "who": "zoya",
+      "voice": "तीन बातें! गर्मी बढ़ी! पट्टी मुड़ी! सर्किट खुला!",
+      "text": "Teen baatein! Garmi badhi! Patti mudi! Circuit khula!",
+      "style": "warm, clear, brisk, to the viewer",
+      "face": "firm",
+      "act": "point",
+      "to": "viewer",
+      "others": "happy",
+      "cut": [
+        1,
+        19.39,
+        22.42
+      ]
+    },
+    {
+      "id": 12,
+      "beat": "ask",
+      "who": "zoya",
+      "voice": "अब तुम बताओ, तेज़ आंच, या हल्की आंच?",
+      "text": "Ab tum batao, Tez aanch, ya Halki aanch?",
+      "style": "playful, teasing, curious",
+      "face": "happy",
+      "act": "explain",
+      "to": "viewer",
+      "others": "happy",
+      "cut": [
+        1,
+        22.72,
+        25.5
+      ]
+    },
+    {
+      "id": 13,
+      "beat": "end",
+      "who": "kabir",
+      "voice": "लो, साड़ी बचते ही बत्ती फिर जल गई!",
+      "text": "Lo, saree bachte hi batti phir jal gayi!",
+      "style": "cheeky loop punchline delivery",
+      "face": "shocked",
+      "act": "point",
+      "to": "viewer",
+      "others": "neutral",
+      "cut": [
+        1,
+        25.8,
+        27.73
+      ]
+    }
+  ],
+  "topic": "An iron turns off automatically because a bimetallic strip expands at unequal rates, bending like a seesaw to break the electrical circuit when heated.",
+  "description": "Press chalte-chalte achanak band kyun ho jaati hai? Jaaniye bimetallic strip ke bina-battery wale mechanical dimaag ka sach.\n\nSach batana, Tez aanch ya Halki aanch?",
+  "tags": [
+    "press chalte chalte band kyu hoti hai",
+    "bimetallic strip thermostat",
+    "how iron thermostat works",
+    "iron automatic cutoff science",
+    "science facts in hindi",
+    "daily life science facts",
+    "electric iron physics"
+  ],
+  "hashtags": [
+    "#IronThermostat",
+    "#ScienceFacts",
+    "#BimetallicStrip"
+  ],
+  "qc": {
+    "seconds": 31.8,
+    "pictures": {
+      "broken": false,
+      "problems": [],
+      "opening": 8,
+      "clear_text": 9,
+      "tips": [
+        "Ensure the voiceover speed matches the fast-paced animation for better clarity.",
+        "Consider adding more distinct facial expressions to characters to emphasize the surprise.",
+        "The transition between the 'bimetal strip' animation and the character explanation could be slightly smoother."
+      ]
+    }
+  }
+}
