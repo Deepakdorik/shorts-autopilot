@@ -843,5 +843,20 @@
     ],
     "news_url": "",
     "style": "story"
+  },
+  {
+    "date": "2026-12-25",
+    "slot": "evening",
+    "topic": "A pressure cooker whistles because trapped steam lifts the weight on its lid and escapes, which keeps the pressure safe.",
+    "format": "story",
+    "title": "Cooker seeti kyun maarta hai? Andar jaake dekha 😱",
+    "video_id": "z8n-e-wAqsE",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Pressure_cooker",
+      "https://en.wikipedia.org/wiki/Boiling_point"
+    ],
+    "news_url": "",
+    "style": "3d",
+    "third": "mummy"
   }
 ]
