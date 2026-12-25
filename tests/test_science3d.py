@@ -71,6 +71,7 @@ class Stories(unittest.TestCase):
             "they must match": lambda s: s["lines"][2].update(text="Sabzi hamla"),
             "only kabir and zoya": lambda s: s["lines"][5].update(who="mummy"),
             "exactly one emoji": lambda s: s.update(emoji="onion"),
+            "funny taunt": lambda s: s.update(hook_big="THAPPAD KYUN?"),
             "recap needs exactly 3": lambda s: s["recap"].pop(),
             "different steps": lambda s: [row.update(step="trap") for row in s["lines"]],
         }
