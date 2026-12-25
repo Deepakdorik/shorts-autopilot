@@ -127,9 +127,10 @@ class Stories(unittest.TestCase):
 
 
 class Flow(unittest.TestCase):
-    def go(self, scores, fact=True):
-        """Runs the whole writing loop with made-up answers; scores: the judge's marks, one per draft."""
-        asked, marks = [], iter(scores)
+    def go(self, scores, facts=()):
+        """Runs the whole writing loop with made-up answers; scores: the judge's marks, one per draft; facts: the
+        fact-checker's answers (True once they run out)."""
+        asked, marks, facts = [], iter(scores), iter(facts)
 
         def ask(_session, prompt, schema, max_tokens=8000):
             if schema is science3d.SCHEMA:
@@ -137,6 +138,7 @@ class Flow(unittest.TestCase):
                 third = re.search(r"^- (\w+): .* Speaks only outside", prompt, re.MULTILINE)[1]
                 return {key: value for key, value in draft(third).items() if key != "third"}
             if schema is brain.VERDICT_SCHEMA:
+                fact = next(facts, True)
                 return {"approved": fact, "problems": [] if fact else ["wrong"], "supporting_urls": [p["url"] for p in PACK]}
             mark = next(marks)
             return {**{field: mark for field in brain.VIRAL_FIELDS}, "fixes": ["make the hook louder"]}
@@ -157,7 +159,11 @@ class Flow(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             self.go([6, 6, 6])
         with self.assertRaises(RuntimeError):
-            self.go([9, 9, 9], fact=False)
+            self.go([9, 9, 9], facts=[False] * 99)
+
+    def test_a_claim_without_a_source_is_taken_out_and_checked_again(self):
+        self.assertEqual(self.go([9], facts=[False, True])[1], ["write", "revise"])
+        self.assertEqual(self.go([9], facts=[False, False, True])[1], ["write", "revise", "write"])  # only one second chance
 
     def test_upload_is_checked_and_remembered(self):
         story = science3d.finish({**science3d.tidy(draft()), "sources": ["https://x"], "format": "story", "style": "3d"},

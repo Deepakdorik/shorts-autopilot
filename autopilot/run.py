@@ -77,6 +77,13 @@ def create_short(session, youtube, entries: list[dict], strategy: dict | None = 
 STORY_FIXABLE = ("needs 7 to 10", "title must be", "the last scene must be", "scene ", "voice script should be",
                  "use at most", "cast must be", "the characters", "thumbnail_text must")
 STORY_REVISIONS = 2
+# A draft with at most this many claims the sources do not support gets them taken out once and is fact-checked again.
+# On 25 Dec 2026 one exaggerated line threw a good story away, and that slot stayed empty.
+FACT_FIXES = 3
+
+
+def supported(verdict: dict) -> bool:
+    return bool(verdict["approved"]) and len(verdict["supporting_urls"]) >= 2
 
 
 def story_revisable(issues: list[str]) -> bool:
@@ -157,13 +164,20 @@ def create_story_short(session, youtube, entries: list[dict], strategy: dict | N
                 print(f"Rejected by quality check: {feedback}")
                 continue
             verdict = brain.fact_check(session, view(short), pack)
+            if not supported(verdict) and 0 < len(verdict["problems"]) <= FACT_FIXES:
+                print(f"Taking out what the sources do not support: {'; '.join(verdict['problems'])}")
+                fixed = {**revise(session, pack, short, [
+                    "The sources do not support this. Take the claim out, or say only what the sources say: " + problem
+                    for problem in verdict["problems"]]), **extra}
+                if not check(fixed) and not history.repeat_problem(entries, fixed["title"]):
+                    short, verdict = fixed, brain.fact_check(session, view(fixed), pack)
         except brain.BadAnswer as error:
             feedback = f"The last answer was unusable: {error}"
             print(f"Rejected: {feedback}")
             continue
         print(f"Fact-check: {'approved' if verdict['approved'] else 'not approved'}, "
               f"{len(verdict['problems'])} problems, {len(verdict['supporting_urls'])} matching sources")
-        if not (verdict["approved"] and len(verdict["supporting_urls"]) >= 2):
+        if not supported(verdict):
             feedback = "; ".join(verdict["problems"]) or "Not enough sources support the script."
             print(f"Rejected by fact-check: {feedback}")
             continue
