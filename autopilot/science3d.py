@@ -133,12 +133,15 @@ How to write it:
 - style: how the voice actor says it, 3 to 7 English words, big and playful, different from line to line.
 - face: the speaker's face; others: everybody else's. act: the speaker's body; use the big ones often.
 - to: who it is said to; "danger" means the thing itself.
-- sticker: one or two loud Roman capital words (at most 13 letters) for 2 to 4 lines, else "".
+- sticker: one or two loud Hinglish words in Roman capitals (at most 13 letters) for 2 to 4 lines, the way people shout
+  ("BAAP RE!", "TAKK!"), never an English label like "CIRCUIT OPEN"; else "".
 - hook_top and hook_big: the two big text rows of the first seconds, Roman capitals, no emoji, at most 16 and 15
-  letters ("PYAAZ KE" / "ANDAR KAUN HAI?").
+  letters ("PYAAZ KE" / "ANDAR KAUN HAI?"). Read together they are one clear sentence about the mystery itself that
+  somebody understands without sound; never about a side joke.
 - question: the mystery in at most 24 Roman capitals with "?" ("AANSU KYUN AATE HAIN?"); it stays on screen.
 - recap: exactly 3 steps of the true answer, cause to effect. voice (Devanagari) and text (Roman): 2 to 4 words each,
-  the same words. card: at most 22 Roman capitals. icon: one emoji.
+  the same words. card: at most 22 Roman capitals in Hinglish ("GARMI SE PATTI MUDI"), never English like "STRIP BENDS".
+  icon: one emoji.
 - options: exactly 2 answers of an easy personal question about it that everybody can comment on, not a quiz. voice and
   text: 2 or 3 words that fit into "Sach batana, ... ya ...?"; card: at most 11 Roman capitals.
 - title: 35 to 58 characters in Roman Hinglish plus ONE emoji at the end: the question people really have, everyday thing
@@ -147,6 +150,7 @@ How to write it:
 - description: 2 short lines in Roman Hinglish that make people curious, then the comment question. No links.
 - tags: 6 to 10 search phrases people type, English and Hinglish.
 - hashtags: exactly 3, CamelCase, about this topic. Never #Shorts, #Viral, the channel, or another creator's name.
+Nobody hits, slaps or threatens anyone; taunts only.
 Every fact, number and movement must come from the sources. The jokes and the shrinking are imagination, the science
 never is. Never invent a number, a study or a danger, and never give health advice."""
 
@@ -195,6 +199,9 @@ write a stronger line, not the same one with a word changed. Never add a fact th
 
 # ---------- checks in plain code ----------
 LATIN_OR_DIGIT = re.compile(r"[A-Za-z0-9]")
+# family shouting is fun, hitting is not (the first trial, 25 Dec 2026, had a mother promising a slap)
+HITTING = re.compile(r"\b(thappad|thapad|chaanta|chanta|pitai|pitunga|pitungi|pitega|maarungi|maarunga|chappal|danda|slap)\b",
+                     re.IGNORECASE)
 FINAL = ("blocked", "title reads", "somebody else's")  # these need a new story, the rest can be repaired
 
 
@@ -297,6 +304,9 @@ def problems(story: dict) -> list[str]:
         found = pattern.search(shown)
         if found:
             issues.append(f"{label}: {found.group(0)}")
+    hitting = HITTING.search(shown)
+    if hitting:
+        issues.append(f"nobody hits or threatens to hit anyone: replace '{hitting.group(0)}' with a funny taunt")
     return issues
 
 
