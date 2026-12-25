@@ -858,5 +858,21 @@
     "news_url": "",
     "style": "3d",
     "third": "mummy"
+  },
+  {
+    "date": "2026-12-26",
+    "slot": "morning",
+    "topic": "An iron turns off automatically because a bimetallic strip expands at unequal rates, bending like a seesaw to break the electrical circuit when heated.",
+    "format": "story",
+    "title": "Press chalte-chalte band kyun ho jaati hai? 🤯",
+    "video_id": "oV08hk_fPqM",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Bimetallic_strip",
+      "https://en.wikipedia.org/wiki/Thermostat",
+      "https://en.wikipedia.org/wiki/Clothes_iron"
+    ],
+    "news_url": "",
+    "style": "3d",
+    "third": "mummy"
   }
 ]
