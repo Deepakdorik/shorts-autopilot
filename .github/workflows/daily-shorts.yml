@@ -241,7 +241,7 @@ jobs:
           git push
 
       - name: Save the trial video to look at
-        if: env.LIVE != 'true'
+        if: ${{ !cancelled() && env.LIVE != 'true' }}  # also when a check failed, to see why
         run: |
           mkdir -p preview
           cp output/video.mp4 preview/trial.mp4
