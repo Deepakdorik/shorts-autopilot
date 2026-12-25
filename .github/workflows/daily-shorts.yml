@@ -1,5 +1,10 @@
 name: Daily Shorts
 
+# One 3D science Short per slot (since 25 Dec 2026), drawn by the studio in the cartoon-autopilot project:
+#   write: the question, its sources, the fact-checked story and the voices
+#   draw:  12 computers each draw a part of the pictures, one more mixes the sound
+#   post:  joins everything, checks every part of the finished video and uploads it
+# On any other branch, or with "trial" ticked, nothing is uploaded or recorded: the video goes to "preview-frames".
 on:
   schedule:
     # GitHub uses UTC. These are 9:17 AM and 7:17 PM India time.
@@ -7,39 +12,68 @@ on:
     - cron: "47 13 * * *"
     # Backups at 2:17 PM and 9:47 PM India time, in case GitHub skips a run or the free AI limit was used up
     # (it resets at about 1:30 PM). A slot that already has its Short does nothing: it stops after a few seconds,
-    # before installing anything, to save the free GitHub minutes shared with the cartoon channel (14 Dec 2026).
+    # before installing anything.
     - cron: "47 8 * * *"
     - cron: "17 16 * * *"
   workflow_dispatch:
+    inputs:
+      trial:
+        description: "Only make a trial video, do not upload it"
+        type: boolean
+        default: false
+      studio:
+        description: "Branch of cartoon-autopilot to draw with"
+        type: string
+        default: main
 
 concurrency:
-  group: daily-shorts
+  group: daily-shorts-${{ github.ref_name }}
   cancel-in-progress: false
 
 permissions:
   contents: write
 
+env:
+  LIVE: ${{ github.ref_name == 'main' && inputs.trial != true }}
+  STUDIO: ${{ inputs.studio || 'main' }}
+  PYTHONUNBUFFERED: "1"  # show the log while it runs
+
 jobs:
-  make-and-upload:
+  write:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
+    outputs:
+      open: ${{ steps.slot.outputs.open }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
 
       - name: Is this slot still open? (only the computer's own Python, nothing installed)
         id: slot
         run: |
           python3 - <<'EOF'
           import os
-          try:
-              from autopilot import history
-              allowed, reason = history.can_upload(history.load(), history.now())
-          except Exception as error:  # never skip a post because this quick check broke
-              allowed, reason = True, f"check failed ({error}), running normally"
+          if os.environ["LIVE"] != "true":
+              allowed, reason = True, "trial video"
+          else:
+              try:
+                  from autopilot import history
+                  allowed, reason = history.can_upload(history.load(), history.now())
+              except Exception as error:  # never skip a post because this quick check broke
+                  allowed, reason = True, f"check failed ({error}), running normally"
           print(f"Slot open: {reason}" if allowed else f"Nothing to do: {reason}")
           with open(os.environ["GITHUB_OUTPUT"], "a") as out:
               out.write(f"open={'true' if allowed else 'false'}\n")
           EOF
+
+      - uses: actions/checkout@v4
+        if: steps.slot.outputs.open == 'true'
+        with:
+          repository: ${{ github.repository_owner }}/cartoon-autopilot
+          ref: ${{ env.STUDIO }}
+          path: studio-code
+          persist-credentials: false
 
       - uses: actions/setup-python@v5
         if: steps.slot.outputs.open == 'true'
@@ -47,34 +81,177 @@ jobs:
           python-version: "3.12"
           cache: pip
 
+      - uses: actions/cache@v4
+        if: steps.slot.outputs.open == 'true'
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-medium-1
+
       - name: Install tools
         if: steps.slot.outputs.open == 'true'
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg fonts-liberation
-          pip install -r requirements.txt
+          pip install -r requirements.txt "faster-whisper>=1.1,<2"
 
       - name: Run tests (nothing is posted if they fail)
         if: steps.slot.outputs.open == 'true'
         run: python -m unittest discover -s tests -t .
 
-      - name: Make and upload one Short
+      - name: Write and fact-check the story
         if: steps.slot.outputs.open == 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
-          PRIVACY_STATUS: ${{ vars.PRIVACY_STATUS || 'public' }}
-          # Cartoon "kyun / kaise" story Shorts (approved by the user on 30 Nov 2026). Set to "facts" for the old style.
-          SHORT_STYLE: story
-        run: python -m autopilot.run
+        run: |
+          if [ "$LIVE" = "true" ]; then
+            python -m autopilot.science3d write work
+          else
+            python -m autopilot.science3d write work --trial
+          fi
 
-      - name: Save upload history
-        if: always() && steps.slot.outputs.open == 'true'
+      - name: Save the daily numbers
+        if: always() && steps.slot.outputs.open == 'true' && env.LIVE == 'true'
         run: |
           git config user.name "shorts-autopilot"
           git config user.email "shorts-autopilot@users.noreply.github.com"
           git add state/ 2>/dev/null || exit 0
           git diff --cached --quiet && exit 0
-          git commit -m "Record uploaded Short and weekly stats"
+          git commit -m "Record weekly stats"
           git pull --rebase
           git push
+
+      - name: Record the voices
+        if: steps.slot.outputs.open == 'true'
+        working-directory: studio-code
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python -m autopilot.film voice ../work
+
+      - uses: actions/upload-artifact@v4
+        if: steps.slot.outputs.open == 'true'
+        with:
+          name: story
+          path: work
+          retention-days: 3
+
+  draw:
+    needs: write
+    if: needs.write.outputs.open == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    strategy:
+      matrix:
+        part: [sound, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/cartoon-autopilot
+          ref: ${{ env.STUDIO }}
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: story
+          path: work
+
+      - name: Install tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-color-emoji
+
+      - name: Draw this part (or mix the sound)
+        env:
+          PART: ${{ matrix.part }}
+        run: |
+          if [ "$PART" = "sound" ]; then
+            python3 -m autopilot.film sound work parts
+          else
+            python3 -m autopilot.film draw work "$PART" 12 parts
+          fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.part }}
+          path: parts
+          retention-days: 3
+
+  post:
+    needs: [write, draw]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/cartoon-autopilot
+          ref: ${{ env.STUDIO }}
+          path: studio-code
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          pip install -r requirements.txt
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: story
+          path: work
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: part-*
+          path: parts
+          merge-multiple: true
+
+      - name: Join and check everything
+        working-directory: studio-code
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}  # a second pair of eyes on the pictures
+        run: python -m autopilot.film finish ../work ../parts ../output
+
+      - name: Upload
+        if: env.LIVE == 'true'
+        env:
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          PRIVACY_STATUS: ${{ vars.PRIVACY_STATUS || 'public' }}
+        run: python -m autopilot.science3d send work output/video.mp4 output/thumb.jpg
+
+      - name: Save upload history
+        if: always() && env.LIVE == 'true'
+        run: |
+          git config user.name "shorts-autopilot"
+          git config user.email "shorts-autopilot@users.noreply.github.com"
+          git add state/ 2>/dev/null || exit 0
+          git diff --cached --quiet && exit 0
+          git commit -m "Record uploaded Short"
+          git pull --rebase
+          git push
+
+      - name: Save the trial video to look at
+        if: ${{ !cancelled() && env.LIVE != 'true' }}  # also when a check failed, to see why
+        run: |
+          mkdir -p preview
+          cp output/video.mp4 preview/trial.mp4
+          cp output/video.json preview/trial.json
+          cp output/thumb.jpg preview/trial-thumb.jpg
+          ffmpeg -y -loglevel error -i output/video.mp4 -vf "fps=1,scale=216:-1,tile=10x8" -frames:v 1 -q:v 3 preview/trial-sheet.jpg
+          git config user.name "shorts-autopilot"
+          git config user.email "shorts-autopilot@users.noreply.github.com"
+          git checkout --orphan preview-frames
+          git rm -rf --cached . > /dev/null
+          git add -f preview
+          git commit -m "Trial video"
+          git push -f origin HEAD:preview-frames

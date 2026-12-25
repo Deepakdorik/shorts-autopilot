@@ -94,6 +94,7 @@ def record(entries: list[dict], moment: datetime, short: dict, video_id: str,
         "sources": short["sources"],
         "news_url": short.get("news_url", ""),
         "style": short.get("style", "facts"),
+        **({"third": short["third"]} if short.get("third") else {}),
     })
     save(entries, path)
 
