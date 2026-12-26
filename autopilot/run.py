@@ -115,7 +115,12 @@ def create_story_short(session, youtube, entries: list[dict], strategy: dict | N
     repair = None  # (draft, its sources, its cast and series, fixes): the next attempt improves a draft that came close
     tried = []  # this run's own questions: on 24 Dec 2026 all 3 attempts asked about the same street light
     best, best_score = None, 0.0  # the best fact-checked Short, in case none reaches the viral bar
-    for attempt in range(1, config.MAX_ATTEMPTS + 1):
+    close = None  # the best draft again, with what to fix: improved further when every attempt is used up
+    for attempt in range(1, config.MAX_ATTEMPTS + config.EXTRA_REPAIRS + 1):
+        if attempt > config.MAX_ATTEMPTS:
+            if not close or best_score >= config.VIRAL_FALLBACK_AVERAGE:
+                break
+            repair = close
         try:
             if repair:
                 print(f"Attempt {attempt}: improving the last draft")
@@ -195,7 +200,7 @@ def create_story_short(session, youtube, entries: list[dict], strategy: dict | N
         if viral["average"] > best_score:
             best, best_score = short, viral["average"]
             if best_score >= config.VIRAL_REPAIR_AVERAGE and viral.get("fixes"):
-                repair = short, pack, extra, viral["fixes"]  # one that did not help is dropped for a new question
+                repair = close = short, pack, extra, viral["fixes"]  # no gain from it: then a new question
         feedback = ("A top Hindi curiosity creator says this would not go viral yet. Pick a question with more mass "
                     "curiosity or rewrite with these fixes: "
                     + "; ".join(viral.get("fixes") or ["make the hook, surprise and ending much stronger"]))

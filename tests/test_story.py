@@ -294,7 +294,7 @@ class StoryFlow(unittest.TestCase):
         strong = {**VIRAL, "average": 8.5, "lowest": 8}
         better = {key: STORY[key] for key in ("topic", "title", "thumbnail_text", "description", "tags", "hashtags",
                                               "cast", "scenes")}
-        for answers, posted in (([close, strong], True), ([close] * config.MAX_ATTEMPTS, False)):
+        for answers, posted in (([close, strong], True), ([close] * 5, False)):
             patches = self.patches(PACK)
             patches[5] = mock.patch.object(brain, "viral_check", side_effect=answers)
             patches.append(mock.patch.object(brain, "revise_story_short",
@@ -315,7 +315,8 @@ class StoryFlow(unittest.TestCase):
                     patch.stop()
             _, pack, draft, fixes = mocks[6].call_args.args
             self.assertEqual((pack, draft["title"], fixes), (PACK, STORY["title"], close["fixes"]))
-            self.assertEqual(mocks[6].call_count, 1)
+            # not posted: the best draft gets its extra rounds before the slot stays empty
+            self.assertEqual(mocks[6].call_count, 1 if posted else 1 + config.EXTRA_REPAIRS)
 
     def test_viral_qc_rewrites_weak_stories(self):
         weak = {**VIRAL, "hook": 5, "average": 5.5, "lowest": 5, "fixes": ["open on the cooker exploding"]}

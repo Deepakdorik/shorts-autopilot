@@ -78,6 +78,7 @@ VIRAL_PASS_AVERAGE = 8.0
 VIRAL_PASS_MIN = 7
 VIRAL_FALLBACK_AVERAGE = 7.0
 VIRAL_REPAIR_AVERAGE = 6.0  # the next attempt improves a draft this close; a weaker one is dropped for a new question
+EXTRA_REPAIRS = 2  # more rounds on the best close draft before a slot stays empty (26 Dec 2026: a 6.3 was given up)
 
 # Voice: "gemini" for real uploads, "dry" for silent local test renders
 TTS_PROVIDER = os.getenv("TTS_PROVIDER", "gemini")

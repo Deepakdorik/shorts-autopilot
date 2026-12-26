@@ -157,9 +157,17 @@ class Flow(unittest.TestCase):
     def test_a_close_one_is_improved_and_the_pass_mark_holds(self):
         self.assertEqual(self.go([6, 9])[1], ["write", "revise"])
         with self.assertRaises(RuntimeError):
-            self.go([6, 6, 6])
+            self.go([6] * 5)
         with self.assertRaises(RuntimeError):
             self.go([9, 9, 9], facts=[False] * 99)
+
+    def test_the_best_close_one_gets_extra_rounds_before_the_slot_stays_empty(self):
+        short, asked = self.go([5, 5, 6, 8])  # the close one came last: it is still improved
+        self.assertEqual((asked, short["style"]), (["write", "write", "write", "revise"], "3d"))
+        self.assertEqual(self.go([6, 5, 5, 5, 7])[1], ["write", "revise", "write", "revise", "revise"])
+        self.assertEqual(self.go([7, 5, 5])[1], ["write", "revise", "write"])  # good enough: no extra rounds
+        with self.assertRaises(RuntimeError):
+            self.go([5, 5, 5])  # nothing close: no extra rounds
 
     def test_a_claim_without_a_source_is_taken_out_and_checked_again(self):
         self.assertEqual(self.go([9], facts=[False, True])[1], ["write", "revise"])
