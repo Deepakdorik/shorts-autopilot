@@ -914,5 +914,22 @@
       "comments": 0,
       "checked": "2026-12-27T01:41+05:30"
     }
+  },
+  {
+    "date": "2026-12-27",
+    "slot": "morning",
+    "public": "2026-12-27T12:00+05:30",
+    "topic": "Why refrigerator condenser coils get hot while dissipating absorbed internal heat to the outside air.",
+    "format": "story",
+    "title": "Fridge ke peeche ki jali garam kyun hoti hai? ❄️",
+    "video_id": "Pn6GXHA4N5g",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Refrigerator",
+      "https://en.wikipedia.org/wiki/Vapor-compression_refrigeration",
+      "https://en.wikipedia.org/wiki/Condenser_(heat_transfer)"
+    ],
+    "news_url": "",
+    "style": "3d",
+    "third": "dadi"
   }
 ]
