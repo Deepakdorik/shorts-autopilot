@@ -1,19 +1,19 @@
-# Weekly review: 2026-12-26
+# Weekly review: 2026-12-27
 
 Made automatically from YouTube view counts. The plan below steers the next 7 days of Shorts.
 
 ## Why some Shorts did better
 
-- Topic area: Top-performing Shorts (800 to 1,164 views) consistently feature immediate, relatable household and tech items that viewers interact with daily (ceiling fans, WiFi routers, chai-biscuit, phone charging, mixer buttons), whereas the weakest videos focused on obscure, abstract trivia (deep Red Sea lakes at 27 views, Narwhal tusks at 22 views, gravity wall messaging at 20 views).
-- Title wording and Hook: The most viewed videos strictly used direct, natural Hinglish curiosity questions ending with 'kyun hota hai/karti hain/kyun hote hain?'. Weaker videos used dense, technical English terminology and arbitrary metrics (e.g., '72.8 mN/m tension', '1,770m Deep', '400 percent tail').
-- Format performance: All 24 videos exceeding 200 views were tagged as 'story'. In contrast, every tracked format (myth_buster, size_shock, countdown, discovery, how_it_works, true_or_false, what_if) received under 170 views.
-- Data limitation: There is too little data to reliably evaluate the official formats on their own merits, as each format has only 1 or 2 total uploads, all published during the channel's first five days when baseline viewership was negligible.
+- Everyday household tech and kitchen phenomena (pressure cookers, ceiling fans, WiFi routers, chai-biscuit physics) consistently drove the highest traffic, all crossing 1,000 views.
+- Titles following the conversational pattern '[Everyday item] [observable quirk] kyun hota/karti hai?' generated the strongest viewer interest, especially when paired with an immediate visual hook.
+- Abstract nature trivia and niche physics topics with metric units (e.g., 72.8 mN/m water striders, Red Sea underwater lakes, Narwhal tusks) failed to gain traction, each earning under 35 views.
+- Non-story format data is limited to only 1-2 videos each; however, myth_buster performed best among them (99 avg views), whereas what_if (20 views) and true_or_false (22 views) ranked lowest.
 
 ## Plan for the next 7 days
 
-Over the next 7 days, focus exclusively on domestic science and familiar household appliances (kitchen physics, home electronics, and common physical materials). Open every video in the first second with a high-clarity visual of the exact phenomenon or item in action. Maintain the high-performing title structure: '[Everyday object] [observable quirk] kyun hota/karti hai?'. Maintain format variety by adapting our required formats (such as how_it_works, myth_buster, and true_or_false) to everyday home phenomena instead of esoteric trivia. ONE NEW THING TO TEST THIS WEEK: Test delivering the core scientific answer within the first 12 seconds, followed by an everyday demonstration, to see if front-loading the core insight improves viewer retention over progressive reveal pacing.
+Focus entirely on everyday household appliances and daily kitchen physics that viewers encounter daily. Open every Short within the first second showing the exact physical quirk in real motion. Continue using direct, conversational Hinglish titles structured as '[Familiar object] [observable behavior] kyun hota hai?'. Adapt high-potential formats like myth_buster to common household misconceptions rather than deep space or exotic wildlife. ONE NEW THING TO TEST THIS WEEK: Test a two-part split visual showing a side-by-side comparison in the opening 3 seconds to measure if immediate visual contrast improves completion rates compared to single-frame openings.
 
-Shown more often: no change. Shown less often: none.
+Shown more often: myth_buster. Shown less often: what_if, true_or_false.
 
 ## Formats
 
@@ -31,8 +31,9 @@ Shown more often: no change. Shown less often: none.
 
 | Date | Views | Likes | Comments | Format | Title |
 |---|---|---|---|---|---|
+| 2026-12-25 | 1654 | 8 | 0 | story | Cooker seeti kyun maarta hai? Andar jaake dekha 😱 |
 | 2026-12-02 | 1164 | 3 | 0 | story | Ceiling fan ke blades hamesha tede kyun hote hain? |
-| 2026-12-20 | 1088 | 8 | 0 | story | WiFi router ki lights blink kyun karti hain? |
+| 2026-12-20 | 1090 | 8 | 0 | story | WiFi router ki lights blink kyun karti hain? |
 | 2026-12-16 | 1016 | 5 | 0 | story | Chai mein biscuit dubote hi tut kar kyun girta hai? |
 | 2026-12-15 | 1010 | 7 | 0 | story | Phone 80% ke baad slow charge kyun hota hai? |
 | 2026-12-04 | 946 | 3 | 0 | story | Seb kaatne ke baad brown kyun hota hai? |
@@ -42,16 +43,16 @@ Shown more often: no change. Shown less often: none.
 | 2026-12-03 | 703 | 4 | 0 | story | Phone charge hone par garam kyun hota hai? |
 | 2026-12-17 | 599 | 4 | 0 | story | Charger cable par ye mota sa cylinder kyun hota hai? |
 | 2026-12-21 | 502 | 2 | 0 | story | 3-pin plug mein upar wali pin lambi kyun hoti hai? |
+| 2026-12-25 | 477 | 1 | 0 | story | Bina battery ke kitchen lighter mein spark kaise aata hai? |
 | 2026-12-12 | 456 | 2 | 0 | story | Haldi ka daag sabun se laal kyun hota hai? |
 | 2026-12-04 | 441 | 5 | 0 | story | Microwave mein khana andar se thanda kyun reh jaata hai? |
-| 2026-12-25 | 410 | 1 | 0 | story | Bina battery ke kitchen lighter mein spark kaise aata hai? |
 | 2026-12-14 | 350 | 3 | 0 | story | Popcorn patakhe ki tarah kyun phat-ta hai? |
 | 2026-12-09 | 321 | 2 | 0 | story | Paani girne par kapda dark kyun hota hai? |
 | 2026-12-05 | 309 | 2 | 0 | story | Pressure cooker mein khana jaldi kyun pakta hai? |
 | 2026-12-06 | 291 | 2 | 0 | story | Induction chulha sirf bartan kyun garam karta hai? |
 | 2026-12-10 | 291 | 2 | 0 | story | Aluminium foil ek taraf shiny kyun hota hai? |
 | 2026-12-22 | 290 | 2 | 0 | story | Charger plug nikalte hi spark ka sachai jaano |
-| 2026-12-24 | 238 | 3 | 0 | story | Kyun Chipakti Hai Freezer Ki Barf Ungli Par? |
+| 2026-12-24 | 253 | 3 | 0 | story | Kyun Chipakti Hai Freezer Ki Barf Ungli Par? |
 | 2026-12-08 | 237 | 2 | 0 | story | Baraf ka tukda paani mein kyun tairta hai? |
 | 2026-12-19 | 221 | 4 | 0 | story | Naha kar phone ka touch freeze kyun hota hai? |
 | 2026-12-13 | 170 | 2 | 0 | story | Chammach mein chehra ulta kyun hota hai? |

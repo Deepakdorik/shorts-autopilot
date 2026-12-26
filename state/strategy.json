@@ -1,19 +1,29 @@
 {
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "diagnosis": [
-    "Topic area: Top-performing Shorts (800 to 1,164 views) consistently feature immediate, relatable household and tech items that viewers interact with daily (ceiling fans, WiFi routers, chai-biscuit, phone charging, mixer buttons), whereas the weakest videos focused on obscure, abstract trivia (deep Red Sea lakes at 27 views, Narwhal tusks at 22 views, gravity wall messaging at 20 views).",
-    "Title wording and Hook: The most viewed videos strictly used direct, natural Hinglish curiosity questions ending with 'kyun hota hai/karti hain/kyun hote hain?'. Weaker videos used dense, technical English terminology and arbitrary metrics (e.g., '72.8 mN/m tension', '1,770m Deep', '400 percent tail').",
-    "Format performance: All 24 videos exceeding 200 views were tagged as 'story'. In contrast, every tracked format (myth_buster, size_shock, countdown, discovery, how_it_works, true_or_false, what_if) received under 170 views.",
-    "Data limitation: There is too little data to reliably evaluate the official formats on their own merits, as each format has only 1 or 2 total uploads, all published during the channel's first five days when baseline viewership was negligible."
+    "Everyday household tech and kitchen phenomena (pressure cookers, ceiling fans, WiFi routers, chai-biscuit physics) consistently drove the highest traffic, all crossing 1,000 views.",
+    "Titles following the conversational pattern '[Everyday item] [observable quirk] kyun hota/karti hai?' generated the strongest viewer interest, especially when paired with an immediate visual hook.",
+    "Abstract nature trivia and niche physics topics with metric units (e.g., 72.8 mN/m water striders, Red Sea underwater lakes, Narwhal tusks) failed to gain traction, each earning under 35 views.",
+    "Non-story format data is limited to only 1-2 videos each; however, myth_buster performed best among them (99 avg views), whereas what_if (20 views) and true_or_false (22 views) ranked lowest."
   ],
-  "plan": "Over the next 7 days, focus exclusively on domestic science and familiar household appliances (kitchen physics, home electronics, and common physical materials). Open every video in the first second with a high-clarity visual of the exact phenomenon or item in action. Maintain the high-performing title structure: '[Everyday object] [observable quirk] kyun hota/karti hai?'. Maintain format variety by adapting our required formats (such as how_it_works, myth_buster, and true_or_false) to everyday home phenomena instead of esoteric trivia. ONE NEW THING TO TEST THIS WEEK: Test delivering the core scientific answer within the first 12 seconds, followed by an everyday demonstration, to see if front-loading the core insight improves viewer retention over progressive reveal pacing.",
-  "favour_formats": [],
-  "avoid_formats": [],
+  "plan": "Focus entirely on everyday household appliances and daily kitchen physics that viewers encounter daily. Open every Short within the first second showing the exact physical quirk in real motion. Continue using direct, conversational Hinglish titles structured as '[Familiar object] [observable behavior] kyun hota hai?'. Adapt high-potential formats like myth_buster to common household misconceptions rather than deep space or exotic wildlife. ONE NEW THING TO TEST THIS WEEK: Test a two-part split visual showing a side-by-side comparison in the opening 3 seconds to measure if immediate visual contrast improves completion rates compared to single-frame openings.",
+  "favour_formats": [
+    "myth_buster"
+  ],
+  "avoid_formats": [
+    "what_if",
+    "true_or_false"
+  ],
   "winners": [
+    {
+      "title": "Cooker seeti kyun maarta hai? Andar jaake dekha 😱",
+      "topic": "A pressure cooker whistles because trapped steam lifts the weight on its lid and escapes, which keeps the pressure safe.",
+      "views": 1654
+    },
     {
       "title": "WiFi router ki lights blink kyun karti hain?",
       "topic": "Wi-Fi router LEDs blink when network data packets are actively being transmitted or received through the device.",
-      "views": 1088
+      "views": 1090
     },
     {
       "title": "Mixer ke niche ye laal button kyun hota hai?",
