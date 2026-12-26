@@ -892,5 +892,21 @@
       "comments": 0,
       "checked": "2026-12-26T15:02+05:30"
     }
+  },
+  {
+    "date": "2026-12-26",
+    "slot": "evening",
+    "public": "2026-12-26T20:00+05:30",
+    "topic": "Electric kettles automatically switch off when boiling because steam travels through a tube to heat a bimetallic strip, which bends and cuts the power.",
+    "format": "story",
+    "title": "Electric kettle paani ubalte hi auto off kyun hoti hai? ⚡",
+    "video_id": "uRHO0t4Yb3A",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Kettle",
+      "https://en.wikipedia.org/wiki/Bimetallic_strip"
+    ],
+    "news_url": "",
+    "style": "3d",
+    "third": "papa"
   }
 ]
