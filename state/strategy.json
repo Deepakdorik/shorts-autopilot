@@ -1,30 +1,24 @@
 {
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "diagnosis": [
-    "Top performing videos focus on familiar everyday objects and gadgets like ceiling fans, WiFi routers, tea biscuits, and smartphone batteries.",
-    "Successful titles use simple, conversational Hinglish questions ending in 'kyun hota hai?' or 'kyun karti hain?' that spark immediate curiosity about daily life.",
-    "Weakest videos relied on obscure science topics, niche biology, or heavy technical jargon (such as mN/m tension or Narwhal tusks) with English-heavy titles.",
-    "There is very limited data for explicit format tags like myth_buster or what_if (only 1-2 videos each), so format comparisons have high uncertainty."
+    "Topic area: Top-performing Shorts (800 to 1,164 views) consistently feature immediate, relatable household and tech items that viewers interact with daily (ceiling fans, WiFi routers, chai-biscuit, phone charging, mixer buttons), whereas the weakest videos focused on obscure, abstract trivia (deep Red Sea lakes at 27 views, Narwhal tusks at 22 views, gravity wall messaging at 20 views).",
+    "Title wording and Hook: The most viewed videos strictly used direct, natural Hinglish curiosity questions ending with 'kyun hota hai/karti hain/kyun hote hain?'. Weaker videos used dense, technical English terminology and arbitrary metrics (e.g., '72.8 mN/m tension', '1,770m Deep', '400 percent tail').",
+    "Format performance: All 24 videos exceeding 200 views were tagged as 'story'. In contrast, every tracked format (myth_buster, size_shock, countdown, discovery, how_it_works, true_or_false, what_if) received under 170 views.",
+    "Data limitation: There is too little data to reliably evaluate the official formats on their own merits, as each format has only 1 or 2 total uploads, all published during the channel's first five days when baseline viewership was negligible."
   ],
-  "plan": "Over the next 7 days, we will focus on everyday tech and household phenomena that viewers interact with daily. Every video will open immediately with a clear visual of the item or scenario within the first second. Titles will strictly follow natural Hinglish question formats ending with 'kyun...' without technical jargon or clickbait. ONE NEW THING TO TEST THIS WEEK: We will test adding a 2-word high-contrast text overlay during the first 1.5 seconds of the hook to test if on-screen visual anchors reduce immediate drop-offs.",
-  "favour_formats": [
-    "myth_buster",
-    "size_shock"
-  ],
-  "avoid_formats": [
-    "what_if",
-    "true_or_false"
-  ],
+  "plan": "Over the next 7 days, focus exclusively on domestic science and familiar household appliances (kitchen physics, home electronics, and common physical materials). Open every video in the first second with a high-clarity visual of the exact phenomenon or item in action. Maintain the high-performing title structure: '[Everyday object] [observable quirk] kyun hota/karti hai?'. Maintain format variety by adapting our required formats (such as how_it_works, myth_buster, and true_or_false) to everyday home phenomena instead of esoteric trivia. ONE NEW THING TO TEST THIS WEEK: Test delivering the core scientific answer within the first 12 seconds, followed by an everyday demonstration, to see if front-loading the core insight improves viewer retention over progressive reveal pacing.",
+  "favour_formats": [],
+  "avoid_formats": [],
   "winners": [
     {
       "title": "WiFi router ki lights blink kyun karti hain?",
       "topic": "Wi-Fi router LEDs blink when network data packets are actively being transmitted or received through the device.",
-      "views": 1086
+      "views": 1088
     },
     {
       "title": "Mixer ke niche ye laal button kyun hota hai?",
       "topic": "The red button under a mixer grinder is a resettable circuit breaker that cuts off power to protect the motor from overcurrent and overheating.",
-      "views": 837
+      "views": 840
     }
   ]
 }
