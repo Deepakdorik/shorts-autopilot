@@ -310,12 +310,17 @@ class Upload(unittest.TestCase):
     def test_late_runs_are_scheduled_for_a_good_time(self):
         at = lambda day, hour, minute=0: datetime(2026, 12, day, hour, minute, tzinfo=config.TIMEZONE)  # noqa: E731
         with mock.patch.object(config, "PRIVACY_STATUS", "public"):
-            self.assertIsNone(youtube.go_live_time(at(7, 9, 17)))  # on time: public now
-            self.assertIsNone(youtube.go_live_time(at(7, 19, 17)))
-            self.assertEqual(youtube.go_live_time(at(7, 3, 10)), at(7, 9))  # a 3 AM run waits for 9 AM
-            self.assertEqual(youtube.go_live_time(at(7, 14, 17)), at(7, 18))
-            self.assertEqual(youtube.go_live_time(at(7, 23, 30)), at(8, 9))  # after the last window: next morning
-            self.assertIsNone(youtube.go_live_time(at(7, 17, 50)))  # 10 minutes away: just go live now
+            self.assertIsNone(youtube.go_live_time(at(7, 12, 17)))  # on time: public now
+            self.assertIsNone(youtube.go_live_time(at(7, 21, 17)))
+            self.assertEqual(youtube.go_live_time(at(7, 3, 10)), at(7, 12))  # a 3 AM run waits for noon
+            self.assertEqual(youtube.go_live_time(at(7, 15, 40)), at(7, 20))
+            self.assertEqual(youtube.go_live_time(at(7, 23, 30)), at(8, 12))  # after the last window: next noon
+            self.assertIsNone(youtube.go_live_time(at(7, 19, 50)))  # 10 minutes away: just go live now
+            self.assertEqual(youtube.go_live_time(at(8, 1), [at(8, 12)]), at(8, 13))  # noon is taken: an hour later
+            for hour in range(24):  # whatever GitHub does: never at night, and never two at once
+                public = youtube.go_live_time(at(8, hour, 25), [at(8, 20)]) or at(8, hour, 25)
+                self.assertTrue(12 <= public.hour < 15 or 20 <= public.hour < 23)
+                self.assertGreaterEqual(abs(public - at(8, 20)), config.LIVE_GAP)
         with mock.patch.object(config, "PRIVACY_STATUS", "private"):
             self.assertIsNone(youtube.go_live_time(at(7, 3, 10)))  # test uploads are never scheduled public
         short = {**SAMPLE, "sources": [p["url"] for p in PACK]}

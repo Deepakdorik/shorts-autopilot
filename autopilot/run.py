@@ -274,9 +274,9 @@ def main(argv=None) -> int:
     from . import youtube as youtube_api
 
     youtube = youtube or youtube_api.service()
-    publish_at = youtube_api.go_live_time(history.now())
+    publish_at = youtube_api.go_live_time(history.now(), history.public_times(entries))
     video_id = youtube_api.upload(youtube, short, video_path, publish_at)
-    history.record(entries, moment, short, video_id)
+    history.record(entries, moment, short, video_id, public=publish_at)
     print(f"Uploaded: https://www.youtube.com/shorts/{video_id}"
           + (f" (private until it goes public at {publish_at:%d %b %I:%M %p} India time)" if publish_at else ""))
     if thumb_path:

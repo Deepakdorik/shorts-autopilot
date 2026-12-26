@@ -174,19 +174,29 @@ def upload(youtube, short: dict, video_path: Path, publish_at: datetime | None =
     return response["id"]
 
 
-def go_live_time(moment: datetime) -> datetime | None:
+def go_live_time(moment: datetime, taken=()) -> datetime | None:
     """When the video should go public. None means right now (we are inside a good viewing window).
     GitHub sometimes starts the job hours late; a Short that goes live at 3 AM gets almost no first-hour views,
-    so outside the windows it is scheduled for the start of the next one instead."""
+    so outside the windows it is scheduled for the next one instead. It also keeps LIVE_GAP away from our other
+    Shorts (taken: when those went or go public), so that two of them never compete for the same viewers."""
     if config.PRIVACY_STATUS != "public":
         return None
-    if any(start <= moment.hour < end for start, end in config.LIVE_WINDOWS):
+
+    def free(when: datetime) -> bool:
+        return all(abs(when - other) >= config.LIVE_GAP for other in taken)
+
+    now_is_free = free(moment)
+    if now_is_free and any(start <= moment.hour < end for start, end in config.LIVE_WINDOWS):
         return None
-    day = moment.replace(minute=0, second=0, microsecond=0)
-    for offset in (0, 1):
-        for start, _ in sorted(config.LIVE_WINDOWS):
-            candidate = (day + timedelta(days=offset)).replace(hour=start)
-            if candidate > moment:
-                # Too close to schedule (the upload itself takes minutes): just go live now
-                return None if candidate - moment < timedelta(minutes=20) else candidate
+    midnight = moment.replace(hour=0, minute=0, second=0, microsecond=0)
+    for days in range(3):
+        for start, end in sorted(config.LIVE_WINDOWS):
+            for half_hour in range(2 * (end - start)):
+                candidate = midnight + timedelta(days=days, hours=start, minutes=30 * half_hour)
+                if candidate <= moment or not free(candidate):
+                    continue
+                if candidate - moment >= timedelta(minutes=20):
+                    return candidate
+                if now_is_free:  # too close to schedule (the upload itself takes minutes): just go live now
+                    return None
     return None

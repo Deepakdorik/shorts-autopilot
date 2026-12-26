@@ -82,11 +82,17 @@ def repeat_problem(entries: list[dict], text: str, url: str = "") -> str:
     return ""
 
 
+def public_times(entries: list[dict]) -> list[datetime]:
+    """When our latest Shorts went public or will go public (written down since 26 Dec 2026)."""
+    return [datetime.fromisoformat(entry["public"]) for entry in entries[-20:] if entry.get("public")]
+
+
 def record(entries: list[dict], moment: datetime, short: dict, video_id: str,
-           path: Path = config.HISTORY_FILE) -> None:
+           path: Path = config.HISTORY_FILE, public: datetime | None = None) -> None:
     entries.append({
         "date": moment.date().isoformat(),
         "slot": slot_for(moment),
+        "public": (public or moment).isoformat(timespec="minutes"),
         "topic": short["topic"],
         "format": short["format"],
         "title": short["title"],

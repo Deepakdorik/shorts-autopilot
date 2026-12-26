@@ -417,10 +417,10 @@ def send(work: Path, video: Path, thumb: Path) -> None:
         raise RuntimeError("The checked video is missing")
     youtube = youtube_api.service()
     youtube_api.check_channel(youtube)
-    publish_at = youtube_api.go_live_time(history.now())
+    publish_at = youtube_api.go_live_time(history.now(), history.public_times(entries))
     check_words(youtube_api.build_body(story, publish_at)["snippet"])
     video_id = youtube_api.upload(youtube, story, video, publish_at)
-    history.record(entries, moment, story, video_id)
+    history.record(entries, moment, story, video_id, public=publish_at)
     print(f"Uploaded: https://www.youtube.com/shorts/{video_id}"
           + (f" (private until it goes public at {publish_at:%d %b %I:%M %p} India time)" if publish_at else ""))
     youtube_api.set_thumbnail(youtube, video_id, thumb)
