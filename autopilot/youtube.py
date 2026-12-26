@@ -26,14 +26,20 @@ RETRY_STATUSES = {500, 502, 503, 504}
 
 def set_thumbnail(youtube, video_id: str, image_path: Path) -> bool:
     """Sets the custom thumbnail. Never fails the run: the video is already up."""
-    try:
-        youtube.thumbnails().set(videoId=video_id,
-                                 media_body=MediaFileUpload(str(image_path), mimetype="image/jpeg")).execute()
-        print("Custom thumbnail set")
-        return True
-    except Exception as error:  # noqa: BLE001
-        print(f"Custom thumbnail not set: {error}")
-        return False
+    for wait in (5, 20, 60, 0):  # right after an upload YouTube sometimes does not know the video yet
+        try:
+            youtube.thumbnails().set(videoId=video_id,
+                                     media_body=MediaFileUpload(str(image_path), mimetype="image/jpeg")).execute()
+            print("Custom thumbnail set")
+            return True
+        except Exception as error:  # noqa: BLE001
+            passing = (error.status_code in RETRY_STATUSES | {404} if isinstance(error, HttpError)
+                       else isinstance(error, (ConnectionError, TimeoutError, HTTPException, HttpLib2Error)))
+            if not wait or not passing:
+                print(f"Custom thumbnail not set: {error}")
+                return False
+            time.sleep(wait)
+    return False
 
 
 def service():
