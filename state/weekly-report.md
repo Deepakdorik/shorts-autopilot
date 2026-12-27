@@ -1,19 +1,19 @@
-# Weekly review: 2026-12-27
+# Weekly review: 2026-12-28
 
 Made automatically from YouTube view counts. The plan below steers the next 7 days of Shorts.
 
 ## Why some Shorts did better
 
-- Everyday household tech and kitchen phenomena (pressure cookers, ceiling fans, WiFi routers, chai-biscuit physics) consistently drove the highest traffic, all crossing 1,000 views.
-- Titles following the conversational pattern '[Everyday item] [observable quirk] kyun hota/karti hai?' generated the strongest viewer interest, especially when paired with an immediate visual hook.
-- Abstract nature trivia and niche physics topics with metric units (e.g., 72.8 mN/m water striders, Red Sea underwater lakes, Narwhal tusks) failed to gain traction, each earning under 35 views.
-- Non-story format data is limited to only 1-2 videos each; however, myth_buster performed best among them (99 avg views), whereas what_if (20 views) and true_or_false (22 views) ranked lowest.
+- Everyday household appliances and kitchen physics (cooker seeti, ceiling fan, press, router lights) dominated performance, consistently driving 1,000+ views.
+- Direct Hinglish question titles using '[Object] [behavior] kyun hota hai?' achieved the highest click-through rates.
+- Exotic science topics like deep-sea lakes, geckos, and black holes underperformed heavily (under 40 views).
+- Formats like what_if, how_it_works, and true_or_false suffered because they were paired with abstract academic subjects rather than relatable home objects.
 
 ## Plan for the next 7 days
 
-Focus entirely on everyday household appliances and daily kitchen physics that viewers encounter daily. Open every Short within the first second showing the exact physical quirk in real motion. Continue using direct, conversational Hinglish titles structured as '[Familiar object] [observable behavior] kyun hota hai?'. Adapt high-potential formats like myth_buster to common household misconceptions rather than deep space or exotic wildlife. ONE NEW THING TO TEST THIS WEEK: Test a two-part split visual showing a side-by-side comparison in the opening 3 seconds to measure if immediate visual contrast improves completion rates compared to single-frame openings.
+We will focus exclusively on everyday household devices, kitchen tools, and routine physical phenomena. Titles will continue using the high-performing hinge pattern '[Item] [observable behavior] kyun hota hai?'. Hooks will open immediately in second 1 with real visual action of the mechanism. We will test adapting myth_buster and size_shock formats to common domestic misconceptions. ONE NEW THING TO TEST THIS WEEK: Include a persistent text banner at the top of the screen displaying the main question for the entire video to measure if continuous visual context improves retention.
 
-Shown more often: myth_buster. Shown less often: what_if, true_or_false.
+Shown more often: myth_buster, size_shock. Shown less often: what_if, true_or_false.
 
 ## Formats
 
@@ -31,19 +31,21 @@ Shown more often: myth_buster. Shown less often: what_if, true_or_false.
 
 | Date | Views | Likes | Comments | Format | Title |
 |---|---|---|---|---|---|
-| 2026-12-25 | 1654 | 8 | 0 | story | Cooker seeti kyun maarta hai? Andar jaake dekha 😱 |
+| 2026-12-25 | 1662 | 9 | 0 | story | Cooker seeti kyun maarta hai? Andar jaake dekha 😱 |
 | 2026-12-02 | 1164 | 3 | 0 | story | Ceiling fan ke blades hamesha tede kyun hote hain? |
-| 2026-12-20 | 1090 | 8 | 0 | story | WiFi router ki lights blink kyun karti hain? |
+| 2026-12-26 | 1132 | 9 | 0 | story | Press chalte-chalte band kyun ho jaati hai? 🤯 |
+| 2026-12-20 | 1092 | 8 | 0 | story | WiFi router ki lights blink kyun karti hain? |
 | 2026-12-16 | 1016 | 5 | 0 | story | Chai mein biscuit dubote hi tut kar kyun girta hai? |
 | 2026-12-15 | 1010 | 7 | 0 | story | Phone 80% ke baad slow charge kyun hota hai? |
 | 2026-12-04 | 946 | 3 | 0 | story | Seb kaatne ke baad brown kyun hota hai? |
 | 2026-12-07 | 936 | 3 | 0 | story | Hot shower ke baad mirror dhundla kyun hota hai? |
 | 2026-12-22 | 840 | 8 | 0 | story | Mixer ke niche ye laal button kyun hota hai? |
 | 2026-12-05 | 834 | 2 | 0 | story | Sabun ka bulbula hamesha gol kyun hota hai? |
+| 2026-12-26 | 772 | 3 | 0 | story | Electric kettle paani ubalte hi auto off kyun hoti hai? ⚡ |
 | 2026-12-03 | 703 | 4 | 0 | story | Phone charge hone par garam kyun hota hai? |
 | 2026-12-17 | 599 | 4 | 0 | story | Charger cable par ye mota sa cylinder kyun hota hai? |
 | 2026-12-21 | 502 | 2 | 0 | story | 3-pin plug mein upar wali pin lambi kyun hoti hai? |
-| 2026-12-25 | 477 | 1 | 0 | story | Bina battery ke kitchen lighter mein spark kaise aata hai? |
+| 2026-12-25 | 488 | 1 | 0 | story | Bina battery ke kitchen lighter mein spark kaise aata hai? |
 | 2026-12-12 | 456 | 2 | 0 | story | Haldi ka daag sabun se laal kyun hota hai? |
 | 2026-12-04 | 441 | 5 | 0 | story | Microwave mein khana andar se thanda kyun reh jaata hai? |
 | 2026-12-14 | 350 | 3 | 0 | story | Popcorn patakhe ki tarah kyun phat-ta hai? |
@@ -51,7 +53,7 @@ Shown more often: myth_buster. Shown less often: what_if, true_or_false.
 | 2026-12-05 | 309 | 2 | 0 | story | Pressure cooker mein khana jaldi kyun pakta hai? |
 | 2026-12-06 | 291 | 2 | 0 | story | Induction chulha sirf bartan kyun garam karta hai? |
 | 2026-12-10 | 291 | 2 | 0 | story | Aluminium foil ek taraf shiny kyun hota hai? |
-| 2026-12-22 | 290 | 2 | 0 | story | Charger plug nikalte hi spark ka sachai jaano |
+| 2026-12-22 | 291 | 2 | 0 | story | Charger plug nikalte hi spark ka sachai jaano |
 | 2026-12-24 | 253 | 3 | 0 | story | Kyun Chipakti Hai Freezer Ki Barf Ungli Par? |
 | 2026-12-08 | 237 | 2 | 0 | story | Baraf ka tukda paani mein kyun tairta hai? |
 | 2026-12-19 | 221 | 4 | 0 | story | Naha kar phone ka touch freeze kyun hota hai? |

@@ -1,14 +1,15 @@
 {
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "diagnosis": [
-    "Everyday household tech and kitchen phenomena (pressure cookers, ceiling fans, WiFi routers, chai-biscuit physics) consistently drove the highest traffic, all crossing 1,000 views.",
-    "Titles following the conversational pattern '[Everyday item] [observable quirk] kyun hota/karti hai?' generated the strongest viewer interest, especially when paired with an immediate visual hook.",
-    "Abstract nature trivia and niche physics topics with metric units (e.g., 72.8 mN/m water striders, Red Sea underwater lakes, Narwhal tusks) failed to gain traction, each earning under 35 views.",
-    "Non-story format data is limited to only 1-2 videos each; however, myth_buster performed best among them (99 avg views), whereas what_if (20 views) and true_or_false (22 views) ranked lowest."
+    "Everyday household appliances and kitchen physics (cooker seeti, ceiling fan, press, router lights) dominated performance, consistently driving 1,000+ views.",
+    "Direct Hinglish question titles using '[Object] [behavior] kyun hota hai?' achieved the highest click-through rates.",
+    "Exotic science topics like deep-sea lakes, geckos, and black holes underperformed heavily (under 40 views).",
+    "Formats like what_if, how_it_works, and true_or_false suffered because they were paired with abstract academic subjects rather than relatable home objects."
   ],
-  "plan": "Focus entirely on everyday household appliances and daily kitchen physics that viewers encounter daily. Open every Short within the first second showing the exact physical quirk in real motion. Continue using direct, conversational Hinglish titles structured as '[Familiar object] [observable behavior] kyun hota hai?'. Adapt high-potential formats like myth_buster to common household misconceptions rather than deep space or exotic wildlife. ONE NEW THING TO TEST THIS WEEK: Test a two-part split visual showing a side-by-side comparison in the opening 3 seconds to measure if immediate visual contrast improves completion rates compared to single-frame openings.",
+  "plan": "We will focus exclusively on everyday household devices, kitchen tools, and routine physical phenomena. Titles will continue using the high-performing hinge pattern '[Item] [observable behavior] kyun hota hai?'. Hooks will open immediately in second 1 with real visual action of the mechanism. We will test adapting myth_buster and size_shock formats to common domestic misconceptions. ONE NEW THING TO TEST THIS WEEK: Include a persistent text banner at the top of the screen displaying the main question for the entire video to measure if continuous visual context improves retention.",
   "favour_formats": [
-    "myth_buster"
+    "myth_buster",
+    "size_shock"
   ],
   "avoid_formats": [
     "what_if",
@@ -18,17 +19,12 @@
     {
       "title": "Cooker seeti kyun maarta hai? Andar jaake dekha 😱",
       "topic": "A pressure cooker whistles because trapped steam lifts the weight on its lid and escapes, which keeps the pressure safe.",
-      "views": 1654
+      "views": 1662
     },
     {
-      "title": "WiFi router ki lights blink kyun karti hain?",
-      "topic": "Wi-Fi router LEDs blink when network data packets are actively being transmitted or received through the device.",
-      "views": 1090
-    },
-    {
-      "title": "Mixer ke niche ye laal button kyun hota hai?",
-      "topic": "The red button under a mixer grinder is a resettable circuit breaker that cuts off power to protect the motor from overcurrent and overheating.",
-      "views": 840
+      "title": "Press chalte-chalte band kyun ho jaati hai? 🤯",
+      "topic": "An iron turns off automatically because a bimetallic strip expands at unequal rates, bending like a seesaw to break the electrical circuit when heated.",
+      "views": 1132
     }
   ]
 }
