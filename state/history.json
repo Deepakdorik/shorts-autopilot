@@ -931,5 +931,21 @@
     "news_url": "",
     "style": "3d",
     "third": "dadi"
+  },
+  {
+    "date": "2026-12-27",
+    "slot": "evening",
+    "public": "2026-12-27T20:00+05:30",
+    "topic": "Teflon coating repels food because it has extremely low surface energy and weak London dispersion forces.",
+    "format": "story",
+    "title": "Non-stick tawa par khana kyun nahi chipakta hai? 🍳",
+    "video_id": "IBtqyqRsG80",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Polytetrafluoroethylene",
+      "https://en.wikipedia.org/wiki/Adhesion"
+    ],
+    "news_url": "",
+    "style": "3d",
+    "third": "pooja"
   }
 ]
