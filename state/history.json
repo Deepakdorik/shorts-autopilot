@@ -959,5 +959,21 @@
       "comments": 0,
       "checked": "2026-12-28T00:07+05:30"
     }
+  },
+  {
+    "date": "2026-12-28",
+    "slot": "morning",
+    "public": "2026-12-28T12:00+05:30",
+    "topic": "A vacuum flask keeps liquids hot by eliminating air between double walls to stop conduction and convection while reflective coating stops thermal radiation.",
+    "format": "story",
+    "title": "Thermos me chai ghanto tak garam kyun rehti hai? ☕",
+    "video_id": "f0rs_LLcfpg",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Vacuum_flask",
+      "https://en.wikipedia.org/wiki/Heat_transfer"
+    ],
+    "news_url": "",
+    "style": "3d",
+    "third": "aunty"
   }
 ]
