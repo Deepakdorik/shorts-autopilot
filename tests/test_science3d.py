@@ -24,14 +24,13 @@ def draft(third="mummy", **changes):
         "title": "Pyaaz kaatne par aansu kyun aate hain? 😭", "hook_top": "PYAAZ KE", "hook_big": "ANDAR KAUN HAI?",
         "emoji": "🧅", "place": "kitchen", "world": "box", "hue": "purple",
         "crowd": "gas", "crowd_name": "PYAAZ KI GAS", "rival": "water",
-        "rival_name": "AANSU", "description": "Pyaaz ka raaz andar se dekho.\nTum rote ho?",
+        "rival_name": "AANSU", "ask_top": "PYAAZ KAATTE WAQT", "ask_big": "ROTE HO YA NAHI?", "description": "Pyaaz ka raaz andar se dekho.\nTum rote ho?",
         "tags": ["pyaaz se aansu kyun aate hain", "onion science", "science facts hindi", "why onions make you cry",
                  "pyaaz ka raaz"],
         "hashtags": ["#Onion", "#KitchenScience", "#Pyaaz"], "third": third,
         "lines": [
-            line("hook", "kabir", "मम्मी! प्याज़ ने मुझे रुला दिया!", "Mummy! Pyaaz ne mujhe rula diya!"),
+            line("hook", "kabir", "मम्मी! प्याज़ मुझे क्यों रुला रहा है?", "Mummy! Pyaaz mujhe kyun rula raha hai?"),
             line("stop", "zoya", "रुको! ये हमला है!", "Ruko! Yeh hamla hai!"),
-            line("talk", "kabir", "सब्ज़ी भी हमला करती है क्या?", "Sabzi bhi hamla karti hai kya?"),
             line("talk", "zoya", "चलो, इसके अंदर कूदते हैं!", "Chalo, iske andar koodte hain!"),
             line("worse", "zoya", "देखो! कटते ही प्याज़ से गैस निकलती है!", "Dekho! Katte hi pyaaz se gas nikalti hai!", "trap"),
             line("talk", "kabir", "ये तो मेरी तरफ़ आ रही है!", "Yeh toh meri taraf aa rahi hai!", "rise"),
@@ -63,11 +62,14 @@ class Stories(unittest.TestCase):
             return science3d.problems(science3d.tidy(story))
 
         cases = {
-            "inside must be true": lambda s: s["lines"][6].update(inside=False),
+            "inside must be true": lambda s: s["lines"][5].update(inside=False),
             "beats must go": lambda s: s["lines"][1].update(beat="talk"),
-            "voice must be Devanagari": lambda s: s["lines"][2].update(voice="Sabzi भी हमला करती है क्या?"),
-            "they must match": lambda s: s["lines"][2].update(text="Sabzi hamla"),
-            "only kabir and zoya": lambda s: s["lines"][5].update(who="mummy"),
+            "voice must be Devanagari": lambda s: s["lines"][2].update(voice="Chalo इसके अंदर कूदते हैं!"),
+            "they must match": lambda s: s["lines"][2].update(text="Chalo andar"),
+            "only kabir and zoya": lambda s: s["lines"][4].update(who="mummy"),
+            "must be a question": lambda s: s["lines"][0].update(voice="प्याज़ ने रुला दिया!", text="Pyaaz ne rula diya!"),
+            "line 4 must already be inside": lambda s: s["lines"].insert(3, line("talk", "kabir", "मुझे डर लगता है!", "Mujhe darr lagta hai!")),
+            "joined by YA": lambda s: s.update(ask_big="KYUN ROTE HO?"),
             "exactly one emoji": lambda s: s.update(emoji="onion"),
             "funny taunt": lambda s: s.update(hook_big="THAPPAD KYUN?"),
             "recap needs exactly 3": lambda s: s["recap"].pop(),
@@ -97,6 +99,7 @@ class Stories(unittest.TestCase):
         self.assertEqual([row["id"] for row in story["lines"]], list(range(1, len(beats) + 1)))
         self.assertEqual((story["kind"], story["show"], story["cast"]), ("lens-kitchen", "inside", ["kabir", "zoya", "mummy"]))
         self.assertEqual(set(story["voices"]), set(story["cast"]))
+        self.assertEqual(story["ask"], ["PYAAZ KAATTE WAQT", "ROTE HO YA NAHI?"])
         recap = story["lines"][-3]
         self.assertFalse(re.search(r"[A-Za-z0-9]", recap["voice"]))
         spoken = recap["text"].split()

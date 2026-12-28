@@ -56,7 +56,7 @@ BEATS = ("hook", "stop", "talk", "worse", "climax", "twist", "end")
 FACES = ("neutral", "happy", "smug", "angry", "shocked", "scared", "worried", "firm", "laugh", "sly")
 ACTS = ("say", "explain", "point", "stop", "fear", "shout", "facepalm", "hips", "think", "laugh", "celebrate", "dance",
         "run", "jump", "hide", "fan", "cough", "faint", "angry")
-LINES, WORDS, INSIDE = (9, 13), (48, 86), (3, 6)
+LINES, WORDS, INSIDE = (8, 12), (48, 86), (3, 6)
 SECONDS = (18, 75)  # the finished video, checked by the studio's own checks
 REMEMBER = (("याद रखना!", "Yaad rakhna!"), ("तीन बातें!", "Teen baatein!"), ("मतलब समझे?", "Matlab samjhe?"))
 
@@ -83,7 +83,7 @@ SCHEMA = _object(
     topic=TEXT, title=TEXT, hook_top=TEXT, hook_big=TEXT, emoji=TEXT, place=_enum(("hall", "kitchen")),
     world=_enum(WORLDS), hue=_enum(HUES), crowd=_enum(CROWDS), crowd_name=TEXT,
     rival=_enum(("none", *CROWDS)), rival_name=TEXT, lines=_list(LINE),
-    recap=_list(_object(voice=TEXT, text=TEXT)), description=TEXT, tags=_list(TEXT), hashtags=_list(TEXT))
+    recap=_list(_object(voice=TEXT, text=TEXT)), ask_top=TEXT, ask_big=TEXT, description=TEXT, tags=_list(TEXT), hashtags=_list(TEXT))
 
 
 # ---------- the writer ----------
@@ -106,10 +106,11 @@ How to write it:
 - lines: {LINES[0] + 1} to {LINES[1] - 1} lines, {WORDS[0] + 7} to {WORDS[1] - 8} spoken words in total (count them). One line is one breath: 3 to 11
   words. Quick ping-pong. Every line either makes people laugh or shows something new; no textbook sentence.
 - beat, in this fixed order:
-  1. "hook" (exactly the first line, kabir, at most 8 words): something strange is happening to him RIGHT NOW because of
-     the mystery. No greeting. A viewer who heard only this line must want the reason.
+  1. "hook" (exactly the first line, kabir, at most 8 words): a QUESTION he shouts because something strange is happening
+     to him RIGHT NOW ("Cooker chilla raha! Yeh phatega kya?", "Fridge ke peeche heater kisne lagaya?"). It ends with a
+     question mark. Never only tell what happened: a question keeps people, a statement lets them go. No greeting.
   2. "stop" (exactly the second line, zoya or {third}, at most 7 words): a loud reaction.
-  3. "talk" (1 or 2 lines outside): kabir's obvious but wrong idea; then zoya says they jump inside.
+  3. "talk" (exactly 1 line outside, zoya): she says they jump inside, in at most 7 words. Kabir's wrong idea comes inside.
   4. "worse" and "talk" lines INSIDE: what really happens in there, step by step, each step bigger than the last, with
      kabir's funny panic in between.
   5. "climax" (exactly 1 line, inside): the moment the real reason is seen, loud and surprising.
@@ -123,7 +124,8 @@ How to write it:
 - hue: the colour of the walls there.
 - crowd: who lives there: {table(CROWDS)}. crowd_name: at most 14 Roman capitals.
 - rival: a second kind that works with or against the first one, or "none"; rival_name the same way, or "".
-- emoji: exactly one emoji of the everyday thing itself. place: where the family stands.
+- emoji: exactly one emoji that shows this very thing. If none exists, what the mystery is about (steam, water, fire),
+  never a similar other thing (a teapot is not an electric kettle). place: where the family stands.
 - number_big and number_label: for at most 2 inside lines where a number from the sources surprises ("120°C" with
   "ITNA GARAM"); number_big at most 11 characters, number_label at most 24. Otherwise both "".
 - voice: Devanagari, the way people really talk (Hinglish words written in Devanagari). No Latin letters, no digits:
@@ -142,8 +144,11 @@ How to write it:
 - title: 35 to 58 characters in Roman Hinglish plus ONE emoji at the end: the question people really have, everyday thing
   in the first words. No hashtags, no ALL CAPS words, no "shocking", "100%"; fully answered by the video.
 - topic: one English sentence naming the real answer.
-- description: 2 short lines in Roman Hinglish that make people curious, then one easy personal question that everybody can answer
-  in a comment ("Tum rote ho ya nahi? Comment mein likho!"). No links.
+- ask_top and ask_big: the question to the viewers, shown in place of the title during the last line. About their own home or
+  habit and this thing, with exactly two short answers that split people, joined by "YA". Everybody can answer it without
+  knowing the science. Roman capitals, at most 20 and 20 letters ("PYAAZ KAATTE WAQT" / "ROTE HO YA NAHI?").
+- description: 2 short lines in Roman Hinglish that make people curious, then the same question once more, ending with
+  "Comment mein likho!". No links.
 - tags: 6 to 10 search phrases people type, English and Hinglish.
 - hashtags: exactly 3, CamelCase, about this topic. Never #Shorts, #Viral, the channel, or another creator's name.
 Nobody hits, slaps or threatens anyone; taunts only.
@@ -224,7 +229,7 @@ def tidy(story: dict) -> dict:
     if story["rival"] == story["crowd"] or not story["rival_name"].strip():
         story = {**story, "rival": "none", "rival_name": ""}
     return {**story, "title": " ".join(story["title"].split()), "lines": lines,
-            **{key: _caps(story[key]) for key in ("hook_top", "hook_big", "crowd_name", "rival_name")}}
+            **{key: _caps(story[key]) for key in ("hook_top", "hook_big", "crowd_name", "rival_name", "ask_top", "ask_big")}}
 
 
 def _spoken(where: str, voice: str, text: str, most: int) -> list[str]:
@@ -257,6 +262,8 @@ def problems(story: dict) -> list[str]:
     if (not INSIDE[0] <= len(inside) <= INSIDE[1] or inside[-1] - inside[0] + 1 != len(inside) or inside[0] < 2
             or lines[inside[-1]]["beat"] != "climax"):
         issues.append(f"inside must be true for {INSIDE[0] + 1} or 5 lines in one block that ends with the climax line")
+    elif inside[0] > 3:  # people left while the family still stood there talking (own numbers, 28 Dec 2026)
+        issues.append("only one talk line outside before the jump: line 4 must already be inside")
     elif len({lines[spot]["step"] for spot in inside}) < 2:
         issues.append("inside lines need at least 3 different steps")
     if any(lines[spot]["who"] not in (HERO, SMART) for spot in inside):
@@ -265,6 +272,8 @@ def problems(story: dict) -> list[str]:
         issues.append(f"exactly these people must speak: kabir, zoya, {story['third']}")
     if lines[0]["who"] != HERO or lines[-1]["who"] != HERO:
         issues.append("the first and the last line belong to kabir")
+    if "?" not in lines[0]["text"]:  # own numbers of 28 Dec 2026: about 70% stayed after a question, 40-52% after a statement
+        issues.append("line 1 must be a question that ends with a question mark")
     for number, line in enumerate(lines, 1):
         issues += _spoken(f"line {number}", line["voice"], line["text"], 10 if number in (1, len(lines)) else 14)
         if len(line["number_big"]) > 12 or len(line["number_label"]) > 26:
@@ -278,6 +287,11 @@ def problems(story: dict) -> list[str]:
     for key, most in (("hook_top", 19), ("hook_big", 18), ("crowd_name", 17)):
         if not 2 <= len(story[key]) <= most:
             issues.append(f"{key} must be 2 to {most - 3} letters")
+    for key in ("ask_top", "ask_big"):
+        if not 3 <= len(story[key]) <= 24:
+            issues.append(f"{key} must be 3 to 20 letters")
+    if " YA " not in f" {story['ask_big']} " or not story["ask_big"].endswith("?"):
+        issues.append("ask_big must offer two short answers joined by YA and end with a question mark")
     if len(story["rival_name"]) > 17:
         issues.append("rival_name must be at most 14 letters")
     icon = story["emoji"].strip()
@@ -288,7 +302,7 @@ def problems(story: dict) -> list[str]:
     if quality.CLICKBAIT.search(title) or "#" in title:
         issues.append("title reads as clickbait or has a hashtag")
     shown = " ".join([story["topic"], title, story["description"], *(story[key] for key in (
-        "hook_top", "hook_big", "crowd_name", "rival_name")),
+        "hook_top", "hook_big", "crowd_name", "rival_name", "ask_top", "ask_big")),
         *(f"{line['text']} {line['sticker']} {line['number_label']}" for line in lines),
         *(step["text"] for step in story["recap"])])
     for pattern, label in ((quality.BLOCKED_TOPICS, "blocked topic word"),
@@ -354,7 +368,7 @@ def finish(story: dict, rng: random.Random) -> dict:
     return {
         **{key: value for key, value in story.items() if key not in SCHEMA["required"]},
         "kind": f"lens-{story['place']}", "show": "inside", "title": story["title"],
-        "hook": [story["hook_top"], story["hook_big"]],
+        "hook": [story["hook_top"], story["hook_big"]], "ask": [story["ask_top"], story["ask_big"]],
         "inside": {"emoji": story["emoji"].strip(), "world": story["world"], "hue": story["hue"],
                    "crowd": story["crowd"], "crowd_name": story["crowd_name"], "rival": story["rival"],
                    "rival_name": story["rival_name"]},
