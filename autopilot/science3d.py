@@ -13,7 +13,7 @@ import re
 import sys
 from pathlib import Path
 
-from . import brain, config, history, quality, trends
+from . import brain, history, quality, trends
 
 # What the studio can draw (studio/inside.js); tests/test_science3d.py compares the lists when the studio is there
 WORLDS = {
@@ -58,7 +58,6 @@ ACTS = ("say", "explain", "point", "stop", "fear", "shout", "facepalm", "hips", 
         "run", "jump", "hide", "fan", "cough", "faint", "angry")
 LINES, WORDS, INSIDE = (9, 13), (48, 86), (3, 6)
 SECONDS = (18, 75)  # the finished video, checked by the studio's own checks
-OPENERS = (("सच बताना,", "Sach batana,"), ("अब तुम बताओ,", "Ab tum batao,"), ("जल्दी बोलो,", "Jaldi bolo,"))
 REMEMBER = (("याद रखना!", "Yaad rakhna!"), ("तीन बातें!", "Teen baatein!"), ("मतलब समझे?", "Matlab samjhe?"))
 
 
@@ -81,11 +80,10 @@ LINE = _object(beat=_enum(BEATS), who=_enum(VOICES), voice=TEXT, text=TEXT, styl
                act=_enum(ACTS), to=_enum((*VOICES, "danger", "viewer")), others=_enum(FACES), sticker=TEXT,
                inside={"type": "boolean"}, step=_enum(STEPS), number_big=TEXT, number_label=TEXT)
 SCHEMA = _object(
-    topic=TEXT, title=TEXT, hook_top=TEXT, hook_big=TEXT, question=TEXT, emoji=TEXT, place=_enum(("hall", "kitchen")),
-    world=_enum(WORLDS), hue=_enum(HUES), world_name=TEXT, crowd=_enum(CROWDS), crowd_name=TEXT,
+    topic=TEXT, title=TEXT, hook_top=TEXT, hook_big=TEXT, emoji=TEXT, place=_enum(("hall", "kitchen")),
+    world=_enum(WORLDS), hue=_enum(HUES), crowd=_enum(CROWDS), crowd_name=TEXT,
     rival=_enum(("none", *CROWDS)), rival_name=TEXT, lines=_list(LINE),
-    recap=_list(_object(voice=TEXT, text=TEXT, card=TEXT, icon=TEXT)),
-    options=_list(_object(card=TEXT, voice=TEXT, text=TEXT)), description=TEXT, tags=_list(TEXT), hashtags=_list(TEXT))
+    recap=_list(_object(voice=TEXT, text=TEXT)), description=TEXT, tags=_list(TEXT), hashtags=_list(TEXT))
 
 
 # ---------- the writer ----------
@@ -122,7 +120,7 @@ How to write it:
 - The picture inside: a crowd of small living characters with faces. step says what they do during that line, and it must
   SHOW the science of that line, truthfully: {table(STEPS)}. Use at least 3 different steps. Outside lines: "wander".
 - world: where they land: {table(WORLDS)}.
-- hue: the colour of the walls there. world_name: at most 18 Roman capitals ("PYAAZ KE ANDAR").
+- hue: the colour of the walls there.
 - crowd: who lives there: {table(CROWDS)}. crowd_name: at most 14 Roman capitals.
 - rival: a second kind that works with or against the first one, or "none"; rival_name the same way, or "".
 - emoji: exactly one emoji of the everyday thing itself. place: where the family stands.
@@ -133,21 +131,19 @@ How to write it:
 - style: how the voice actor says it, 3 to 7 English words, big and playful, different from line to line.
 - face: the speaker's face; others: everybody else's. act: the speaker's body; use the big ones often.
 - to: who it is said to; "danger" means the thing itself.
-- sticker: one or two loud Hinglish words in Roman capitals (at most 13 letters) for 2 to 4 lines, the way people shout
-  ("BAAP RE!", "TAKK!"), never an English label like "CIRCUIT OPEN"; else "".
-- hook_top and hook_big: the two big text rows of the first seconds, Roman capitals, no emoji, at most 16 and 15
-  letters ("PYAAZ KE" / "ANDAR KAUN HAI?"). Read together they are one clear sentence about the mystery itself that
-  somebody understands without sound; never about a side joke.
-- question: the mystery in at most 24 Roman capitals with "?" ("AANSU KYUN AATE HAIN?"); it stays on screen.
-- recap: exactly 3 steps of the true answer, cause to effect. voice (Devanagari) and text (Roman): 2 to 4 words each,
-  the same words. card: at most 22 Roman capitals in Hinglish ("GARMI SE PATTI MUDI"), never English like "STRIP BENDS".
-  icon: one emoji.
-- options: exactly 2 answers of an easy personal question about it that everybody can comment on, not a quiz. voice and
-  text: 2 or 3 words that fit into "Sach batana, ... ya ...?"; card: at most 11 Roman capitals.
+- sticker: words for the thumbnail, not for the video: one or two loud Hinglish words in Roman capitals (at most 13
+  letters) for 2 to 4 lines, the way people shout ("BAAP RE!", "TAKK!"), never an English label; else "".
+- hook_top and hook_big: the one title on screen, big at the start and small at the top until the end. Roman capitals, no
+  emoji, at most 16 and 15 letters ("PYAAZ KE" / "ANDAR KAUN HAI?"). Read together they are one clear sentence about the
+  mystery itself that somebody understands without sound; never about a side joke.
+- recap: exactly 3 steps of the true answer, cause to effect. zoya says them inside, right after the climax, while the
+  picture shows it once more. voice (Devanagari) and text (Roman): 2 to 4 words each, the same words.
+- One hero, one mystery, one feeling: every line is about what is happening to kabir because of it. No second topic.
 - title: 35 to 58 characters in Roman Hinglish plus ONE emoji at the end: the question people really have, everyday thing
   in the first words. No hashtags, no ALL CAPS words, no "shocking", "100%"; fully answered by the video.
 - topic: one English sentence naming the real answer.
-- description: 2 short lines in Roman Hinglish that make people curious, then the comment question. No links.
+- description: 2 short lines in Roman Hinglish that make people curious, then one easy personal question that everybody can answer
+  in a comment ("Tum rote ho ya nahi? Comment mein likho!"). No links.
 - tags: 6 to 10 search phrases people type, English and Hinglish.
 - hashtags: exactly 3, CamelCase, about this topic. Never #Shorts, #Viral, the channel, or another creator's name.
 Nobody hits, slaps or threatens anyone; taunts only.
@@ -228,8 +224,7 @@ def tidy(story: dict) -> dict:
     if story["rival"] == story["crowd"] or not story["rival_name"].strip():
         story = {**story, "rival": "none", "rival_name": ""}
     return {**story, "title": " ".join(story["title"].split()), "lines": lines,
-            **{key: _caps(story[key]) for key in ("hook_top", "hook_big", "question", "world_name", "crowd_name",
-                                                  "rival_name")}}
+            **{key: _caps(story[key]) for key in ("hook_top", "hook_big", "crowd_name", "rival_name")}}
 
 
 def _spoken(where: str, voice: str, text: str, most: int) -> list[str]:
@@ -276,29 +271,26 @@ def problems(story: dict) -> list[str]:
             issues.append(f"line {number}: number_big at most 11 characters, number_label at most 24")
     if sum(bool(line["number_big"]) for line in lines) > 2:
         issues.append("use at most 2 numbers")
-    if len(story["recap"]) != 3 or len(story["options"]) != 2:
-        issues.append("recap needs exactly 3 steps and options exactly 2 answers")
-    for name, rows, most, card in (("recap", story["recap"], 6, 26), ("option", story["options"], 5, 14)):
-        for number, row in enumerate(rows, 1):
-            issues += _spoken(f"{name} {number}", row["voice"], row["text"], most)
-            if not 2 <= len(row["card"].strip()) <= card:
-                issues.append(f"{name} {number}: card must be 2 to {card - 4} letters")
-    for key, most in (("hook_top", 19), ("hook_big", 18), ("question", 28), ("world_name", 21), ("crowd_name", 17)):
+    if len(story["recap"]) != 3:
+        issues.append("recap needs exactly 3 steps")
+    for number, step in enumerate(story["recap"], 1):
+        issues += _spoken(f"recap {number}", step["voice"], step["text"], 6)
+    for key, most in (("hook_top", 19), ("hook_big", 18), ("crowd_name", 17)):
         if not 2 <= len(story[key]) <= most:
             issues.append(f"{key} must be 2 to {most - 3} letters")
     if len(story["rival_name"]) > 17:
         issues.append("rival_name must be at most 14 letters")
-    for icon in (story["emoji"], *(step["icon"] for step in story["recap"])):
-        if not icon.strip() or len(icon.strip()) > 8 or re.search(r"[\w ]", icon.strip()):
-            issues.append(f"emoji and icon must each be exactly one emoji, got {icon!r}")
+    icon = story["emoji"].strip()
+    if not icon or len(icon) > 8 or re.search(r"[\w ]", icon):
+        issues.append(f"emoji must be exactly one emoji, got {icon!r}")
     if not 20 <= len(title) <= 70:
         issues.append(f"the title must be 35 to 58 characters, got {len(title)}")
     if quality.CLICKBAIT.search(title) or "#" in title:
         issues.append("title reads as clickbait or has a hashtag")
     shown = " ".join([story["topic"], title, story["description"], *(story[key] for key in (
-        "hook_top", "hook_big", "question", "world_name", "crowd_name", "rival_name")),
+        "hook_top", "hook_big", "crowd_name", "rival_name")),
         *(f"{line['text']} {line['sticker']} {line['number_label']}" for line in lines),
-        *(f"{row['text']} {row['card']}" for row in (*story["recap"], *story["options"]))])
+        *(step["text"] for step in story["recap"])])
     for pattern, label in ((quality.BLOCKED_TOPICS, "blocked topic word"),
                            (trends.NOT_OURS, "somebody else's character or show")):
         found = pattern.search(shown)
@@ -310,9 +302,15 @@ def problems(story: dict) -> list[str]:
     return issues
 
 
+def _solved(lines: list[dict]) -> int:
+    """Where the three steps of the answer go: right after the climax, still inside. The video then ends on the joke;
+    viewers leave as soon as somebody starts to sum up."""
+    return [line["beat"] for line in lines].index("climax") + 1
+
+
 def view(story: dict) -> dict:
     """The story in the shape the fact-checker and the viral judge read: everything that is said AND shown."""
-    first = {"on screen": [story["hook_top"], story["hook_big"], story["question"]], "they land in": story["world_name"],
+    first = {"on screen": [story["hook_top"], story["hook_big"]],
              "characters there": [name for name in (story["crowd_name"], story["rival_name"]) if name]}
     scenes = []
     for line in story["lines"]:
@@ -323,9 +321,10 @@ def view(story: dict) -> dict:
                 card["number"] = f"{line['number_big']} {line['number_label']}"
         scenes.append({"speaker": line["who"], "caption": line["text"], "card": card})
     scenes[0]["card"] = first
-    recap = [{"speaker": SMART, "caption": step["text"], "card": {"on screen": step["card"]}} for step in story["recap"]]
+    recap = [{"speaker": SMART, "caption": step["text"], "card": {}} for step in story["recap"]]
+    solved = _solved(story["lines"])
     return {"title": story["title"], "thumbnail_text": f"{story['hook_top']} {story['hook_big']}",
-            "scenes": [*scenes[:-1], *recap, scenes[-1]]}
+            "scenes": [*scenes[:solved], *recap, *scenes[solved:]]}
 
 
 # ---------- the finished file for the studio ----------
@@ -340,30 +339,25 @@ def finish(story: dict, rng: random.Random) -> dict:
             if row["number_big"]:
                 line["number"] = {"big": row["number_big"].strip(), "label": row["number_label"].strip().upper()}
         lines.append(line)
-    end = lines.pop()
+    lines[-1]["to"] = "viewer"
+    solved = _solved(lines)
     voice, text = rng.choice(REMEMBER)
     recap = []
     for step in story["recap"]:
-        recap.append({"word": len(text.split()), "text": step["card"].strip().upper(), "icon": step["icon"].strip()})
+        recap.append({"word": len(text.split())})
         said, shown = (part.strip(" .!?।") for part in (step["voice"], step["text"]))
         voice, text = f"{voice} {said}!", f"{text} {shown}!"
-    lines.append({"beat": "recap", "who": SMART, "voice": voice, "text": text, "style": "warm, clear, brisk, to the viewer",
-                  "face": "firm", "act": "point", "to": "viewer", "others": "happy"})
-    voice, text = rng.choice(OPENERS)
-    (first, second) = ({key: value.strip(" .!?।") for key, value in option.items()} for option in story["options"])
-    lines.append({"beat": "ask", "who": SMART, "voice": f"{voice} {first['voice']}, या {second['voice']}?",
-                  "text": f"{text} {first['text']}, ya {second['text']}?", "style": "playful, teasing, curious",
-                  "face": "happy", "act": "explain", "to": "viewer", "others": "happy"})
-    lines.append({**end, "to": "viewer"})
+    lines.insert(solved, {"beat": "recap", "who": SMART, "voice": voice, "text": text, "face": "firm", "act": "point",
+                          "to": "viewer", "others": "happy", "style": "warm, clear, brisk, to the viewer",
+                          "show": "inside", "step": lines[solved - 1]["step"]})
     cast = [HERO, SMART, story["third"]]
     return {
         **{key: value for key, value in story.items() if key not in SCHEMA["required"]},
-        "kind": f"lens-{story['place']}", "show": "inside", "brand": config.CHANNEL_NAME.upper(), "done": "SAMJHE!",
-        "meter": "RAAZ", "title": story["title"], "hook": [story["hook_top"], story["hook_big"]],
-        "question": story["question"], "options": [option["card"].strip().upper() for option in story["options"]],
+        "kind": f"lens-{story['place']}", "show": "inside", "title": story["title"],
+        "hook": [story["hook_top"], story["hook_big"]],
         "inside": {"emoji": story["emoji"].strip(), "world": story["world"], "hue": story["hue"],
-                   "name": story["world_name"], "crowd": story["crowd"], "crowd_name": story["crowd_name"],
-                   "rival": story["rival"], "rival_name": story["rival_name"]},
+                   "crowd": story["crowd"], "crowd_name": story["crowd_name"], "rival": story["rival"],
+                   "rival_name": story["rival_name"]},
         "recap": recap, "cast": cast, "voices": {name: VOICES[name] for name in cast}, "seconds": list(SECONDS),
         "lines": [{"id": number, **line} for number, line in enumerate(lines, 1)],
         "topic": story["topic"], "description": story["description"], "tags": story["tags"],

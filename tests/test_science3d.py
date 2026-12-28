@@ -22,8 +22,8 @@ def draft(third="mummy", **changes):
     story = {
         "topic": "Cut onions release a gas that makes the eyes produce tears.",
         "title": "Pyaaz kaatne par aansu kyun aate hain? 😭", "hook_top": "PYAAZ KE", "hook_big": "ANDAR KAUN HAI?",
-        "question": "AANSU KYUN AATE HAIN?", "emoji": "🧅", "place": "kitchen", "world": "box", "hue": "purple",
-        "world_name": "PYAAZ KE ANDAR", "crowd": "gas", "crowd_name": "PYAAZ KI GAS", "rival": "water",
+        "emoji": "🧅", "place": "kitchen", "world": "box", "hue": "purple",
+        "crowd": "gas", "crowd_name": "PYAAZ KI GAS", "rival": "water",
         "rival_name": "AANSU", "description": "Pyaaz ka raaz andar se dekho.\nTum rote ho?",
         "tags": ["pyaaz se aansu kyun aate hain", "onion science", "science facts hindi", "why onions make you cry",
                  "pyaaz ka raaz"],
@@ -41,11 +41,9 @@ def draft(third="mummy", **changes):
             line("twist", third, "मतलब तू प्याज़ से हार गया?", "Matlab tu pyaaz se haar gaya?"),
             line("end", "kabir", "मैं रो नहीं रहा, प्याज़ है!", "Main ro nahi raha, pyaaz hai!"),
         ],
-        "recap": [{"voice": "काटो तो गैस", "text": "Kaato toh gas", "card": "KAATO = GAS", "icon": "💨"},
-                  {"voice": "गैस से जलन", "text": "Gas se jalan", "card": "GAS + AANKH = JALAN", "icon": "👁️"},
-                  {"voice": "आँसू से सफ़ाई", "text": "Aansu se safai", "card": "AANSU = SAFAI", "icon": "💧"}],
-        "options": [{"card": "ROTE HO", "voice": "तुम रोते हो", "text": "tum rote ho"},
-                    {"card": "NAHI ROTE", "voice": "नहीं रोते", "text": "nahi rote"}],
+        "recap": [{"voice": "काटो तो गैस", "text": "Kaato toh gas"},
+                  {"voice": "गैस से जलन", "text": "Gas se jalan"},
+                  {"voice": "आँसू से सफ़ाई", "text": "Aansu se safai"}],
     }
     return {**story, **changes}
 
@@ -86,13 +84,16 @@ class Stories(unittest.TestCase):
 
     def test_the_fact_checker_sees_everything_on_screen(self):
         seen = json.dumps(science3d.view(science3d.tidy(draft())), ensure_ascii=False)
-        for shown in ("2 CHEEZEIN", "PYAAZ KI GAS", "KAATO = GAS", "are locked in", "AANSU KYUN AATE HAIN?"):
+        for shown in ("2 CHEEZEIN", "PYAAZ KI GAS", "Kaato toh gas", "are locked in", "ANDAR KAUN HAI?"):
             self.assertIn(shown, seen)
 
     def test_the_finished_file_has_what_the_studio_needs(self):
         story = science3d.finish({**science3d.tidy(draft()), "sources": ["https://x"], "format": "story"}, random.Random(3))
         beats = [row["beat"] for row in story["lines"]]
-        self.assertEqual(beats[-3:], ["recap", "ask", "end"])
+        self.assertEqual(beats[-4:], ["climax", "recap", "twist", "end"])
+        inside = [row["beat"] for row in story["lines"] if row.get("show") == "inside"]
+        self.assertEqual(inside[-2:], ["climax", "recap"])  # the answer is seen once more, not told by a talking head
+        self.assertEqual(story["lines"][-1]["to"], "viewer")
         self.assertEqual([row["id"] for row in story["lines"]], list(range(1, len(beats) + 1)))
         self.assertEqual((story["kind"], story["show"], story["cast"]), ("lens-kitchen", "inside", ["kabir", "zoya", "mummy"]))
         self.assertEqual(set(story["voices"]), set(story["cast"]))
