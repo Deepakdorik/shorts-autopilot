@@ -975,5 +975,22 @@
     "news_url": "",
     "style": "3d",
     "third": "aunty"
+  },
+  {
+    "date": "2026-12-28",
+    "slot": "evening",
+    "public": "2026-12-28T20:00+05:30",
+    "topic": "Air friction creates a stationary boundary layer and static charge on fan blades that traps dust.",
+    "format": "story",
+    "title": "Chalte fan par dhool kyun jamti hai? 🌀",
+    "video_id": "WJ2nFS4I3x4",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Boundary_layer",
+      "https://en.wikipedia.org/wiki/Static_electricity",
+      "https://en.wikipedia.org/wiki/Aerodynamics"
+    ],
+    "news_url": "",
+    "style": "3d",
+    "third": "mummy"
   }
 ]
