@@ -1004,5 +1004,22 @@
       "comments": 0,
       "checked": "2026-12-29T01:16+05:30"
     }
+  },
+  {
+    "date": "2026-12-29",
+    "slot": "morning",
+    "public": "2026-12-29T12:00+05:30",
+    "topic": "LPG cylinder becomes cold at the bottom when used because liquid gas absorbs heat to vaporize.",
+    "format": "story",
+    "title": "Gas cylinder use karte waqt thanda kyun ho jata hai? 🥶",
+    "video_id": "HMXYCV1cYoM",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Liquefied_petroleum_gas",
+      "https://en.wikipedia.org/wiki/Enthalpy_of_vaporization",
+      "https://en.wikipedia.org/wiki/Gas_cylinder"
+    ],
+    "news_url": "",
+    "style": "3d",
+    "third": "papa"
   }
 ]
