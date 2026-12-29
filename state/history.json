@@ -1021,5 +1021,22 @@
     "news_url": "",
     "style": "3d",
     "third": "papa"
+  },
+  {
+    "date": "2026-12-29",
+    "slot": "evening",
+    "public": "2026-12-29T22:49+05:30",
+    "topic": "Spin dryers use high-speed rotation and inertia to throw water out through drum holes without heat.",
+    "format": "story",
+    "title": "Dryer bina garam kiye kapde kaise sukhaata hai? 🌀",
+    "video_id": "i24p-Sr_wx0",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Clothes_dryer",
+      "https://en.wikipedia.org/wiki/Centrifugal_force",
+      "https://en.wikipedia.org/wiki/Inertia"
+    ],
+    "news_url": "",
+    "style": "3d",
+    "third": "dadi"
   }
 ]
