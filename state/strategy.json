@@ -1,35 +1,29 @@
 {
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "diagnosis": [
-    "Everyday domestic appliances and kitchen physics (cooker seeti, fridge coils, ceiling fan blades) generated the highest viewership, peaking at 1,679 views.",
-    "Titles using the simple Hinglish question structure '[Item] [observable action] kyun hota hai?' performed consistently better than complex or abstract titles.",
-    "Abstract, niche science topics like underwater lakes, gecko tails, and gravity through walls performed poorest (all under 35 views).",
-    "Data for non-story formats is based on only 1-2 videos each, so format averages are not yet statistically conclusive."
+    "The best performing videos heavily focus on everyday household appliances and kitchen items with visible quirks, like pressure cookers, fridges, and ceiling fans.",
+    "Top titles strictly follow a direct Hinglish question format asking why a common domestic object behaves a certain way.",
+    "The weakest videos cover abstract or niche topics like deep sea lakes, animal facts, and theoretical physics, getting very low views.",
+    "Almost all top-performing videos are categorized under the story format style while other specific formats have very sparse data."
   ],
-  "plan": "We will double down on high-relatability household devices and everyday physical phenomena. Hooks will instantly trigger curiosity in second 1 by displaying the physical object undergoing its core action. Titles will strictly follow the high-performing Hinglish question pattern '[Item] [observable behavior] kyun/kaise hota hai?'. We will frame these domestic concepts across diverse formats such as myth_buster and how_it_works to maintain structural variety. ONE NEW THING TO TEST THIS WEEK: Add a 1.5-second high-speed visual teaser of the experiment outcome right before the main hook to measure if quick curiosity setup improves viewer retention.",
-  "favour_formats": [
-    "myth_buster",
-    "size_shock"
-  ],
-  "avoid_formats": [
-    "what_if",
-    "true_or_false"
-  ],
+  "plan": "We will lean fully into daily household science and kitchen physics, as these clearly drive the highest views. Hooks must instantly feature a common home device doing its familiar action. Titles will exclusively use direct Hinglish questions about everyday physical phenomena, avoiding any abstract or wildlife subjects. ONE NEW THING TO TEST THIS WEEK: We will introduce a split-screen comparison showing the normal appliance state versus its hidden internal reaction right at the start to measure if visual contrast boosts audience retention.",
+  "favour_formats": [],
+  "avoid_formats": [],
   "winners": [
     {
       "title": "Cooker seeti kyun maarta hai? Andar jaake dekha 😱",
       "topic": "A pressure cooker whistles because trapped steam lifts the weight on its lid and escapes, which keeps the pressure safe.",
-      "views": 1679
+      "views": 1684
     },
     {
       "title": "Fridge ke peeche ki jali garam kyun hoti hai? ❄️",
       "topic": "Why refrigerator condenser coils get hot while dissipating absorbed internal heat to the outside air.",
-      "views": 1267
+      "views": 1273
     },
     {
       "title": "Press chalte-chalte band kyun ho jaati hai? 🤯",
       "topic": "An iron turns off automatically because a bimetallic strip expands at unequal rates, bending like a seesaw to break the electrical circuit when heated.",
-      "views": 1135
+      "views": 1134
     }
   ]
 }
