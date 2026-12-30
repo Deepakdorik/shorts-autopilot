@@ -1067,5 +1067,22 @@
     "news_url": "",
     "style": "3d",
     "third": "pooja"
+  },
+  {
+    "date": "2026-12-30",
+    "slot": "evening",
+    "public": "2026-12-30T20:00+05:30",
+    "topic": "Reverse osmosis water purifiers use cross-flow filtration across a membrane, continuously flushing away trapped solutes so the membrane does not clog.",
+    "format": "story",
+    "title": "RO purifier itna saara paani waste kyun phekta hai? 🚰",
+    "video_id": "5_a_bQBe-zc",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Reverse_osmosis",
+      "https://en.wikipedia.org/wiki/Cross-flow_filtration",
+      "https://en.wikipedia.org/wiki/Membrane_fouling"
+    ],
+    "news_url": "",
+    "style": "3d",
+    "third": "aunty"
   }
 ]
