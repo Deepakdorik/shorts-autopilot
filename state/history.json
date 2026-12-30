@@ -1084,5 +1084,22 @@
     "news_url": "",
     "style": "3d",
     "third": "aunty"
+  },
+  {
+    "date": "2026-12-30",
+    "slot": "extra",
+    "public": "2026-12-30T21:00+05:30",
+    "topic": "A bulb's tungsten filament glows at about 2500 °C but does not burn, because the glass keeps oxygen out.",
+    "format": "how_it_works",
+    "title": "Bulb ka taar itna garam, phir bhi jalta kyun nahi? Andar jaake dekha 💡",
+    "video_id": "tN3j1DjBILw",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Incandescent_light_bulb",
+      "https://en.wikipedia.org/wiki/Tungsten",
+      "https://en.wikipedia.org/wiki/Iron"
+    ],
+    "news_url": "",
+    "style": "film",
+    "approved": "bulb-film"
   }
 ]
