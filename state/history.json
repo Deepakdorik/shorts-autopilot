@@ -1119,5 +1119,22 @@
       "comments": 0,
       "checked": "2026-12-31T01:58+05:30"
     }
+  },
+  {
+    "date": "2026-12-31",
+    "slot": "morning",
+    "public": "2026-12-31T12:00+05:30",
+    "topic": "Fan regulators reduce fan speed by varying voltage using capacitors or resistors without wasting excess energy.",
+    "format": "story",
+    "title": "Fan regulator speed kam kaise karta hai? 🎛️",
+    "video_id": "PiLC3eo5Vnc",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Computer_fan_control",
+      "https://en.wikipedia.org/wiki/Dimmer",
+      "https://en.wikipedia.org/wiki/Capacitor"
+    ],
+    "news_url": "",
+    "style": "3d",
+    "third": "mummy"
   }
 ]
