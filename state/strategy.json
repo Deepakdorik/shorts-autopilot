@@ -1,14 +1,20 @@
 {
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "diagnosis": [
-    "The best performing videos heavily focus on everyday household appliances and kitchen items with visible quirks, like pressure cookers, fridges, and ceiling fans.",
-    "Top titles strictly follow a direct Hinglish question format asking why a common domestic object behaves a certain way.",
-    "The weakest videos cover abstract or niche topics like deep sea lakes, animal facts, and theoretical physics, getting very low views.",
-    "Almost all top-performing videos are categorized under the story format style while other specific formats have very sparse data."
+    "Top-performing Shorts strictly focus on relatable household appliances and kitchen physics, such as pressure cookers, fridges, and ceiling fans.",
+    "Titles written as direct, casual Hinglish questions ('kyun hota hai?', 'kaise karta hai?') consistently achieved the highest view counts.",
+    "The weakest videos covered abstract astrophysics, deep ocean features, or niche wildlife concepts (e.g., Narwhal tusks, Red Sea lakes), which failed to hook casual viewers.",
+    "Format sample sizes outside of 'story' are small (1-2 videos per format), so format performance differences must be interpreted cautiously."
   ],
-  "plan": "We will lean fully into daily household science and kitchen physics, as these clearly drive the highest views. Hooks must instantly feature a common home device doing its familiar action. Titles will exclusively use direct Hinglish questions about everyday physical phenomena, avoiding any abstract or wildlife subjects. ONE NEW THING TO TEST THIS WEEK: We will introduce a split-screen comparison showing the normal appliance state versus its hidden internal reaction right at the start to measure if visual contrast boosts audience retention.",
-  "favour_formats": [],
-  "avoid_formats": [],
+  "plan": "We will continue focusing on daily household science, kitchen mechanics, and everyday tech devices that viewers interact with daily. Hooks will immediately open with a relatable problem or visual mystery involving a familiar household object in action. Titles will strictly follow direct Hinglish question templates ending with 'kyun hota/hoti hai?' or 'kaise kaam karta hai?'. Avoid abstract astronomy, marine biology, and complex numerical scientific jargon. ONE NEW THING TO TEST THIS WEEK: We will add a 2-second audio-visual sound effect and zoom on the key mechanical part right at second 1 to test if sound-driven hooks improve initial retention.",
+  "favour_formats": [
+    "myth_buster",
+    "size_shock"
+  ],
+  "avoid_formats": [
+    "what_if",
+    "true_or_false"
+  ],
   "winners": [
     {
       "title": "Cooker seeti kyun maarta hai? Andar jaake dekha 😱",
@@ -18,7 +24,7 @@
     {
       "title": "Fridge ke peeche ki jali garam kyun hoti hai? ❄️",
       "topic": "Why refrigerator condenser coils get hot while dissipating absorbed internal heat to the outside air.",
-      "views": 1273
+      "views": 1280
     },
     {
       "title": "Press chalte-chalte band kyun ho jaati hai? 🤯",

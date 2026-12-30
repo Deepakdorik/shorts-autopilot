@@ -1,19 +1,19 @@
-# Weekly review: 2026-12-30
+# Weekly review: 2026-12-31
 
 Made automatically from YouTube view counts. The plan below steers the next 7 days of Shorts.
 
 ## Why some Shorts did better
 
-- The best performing videos heavily focus on everyday household appliances and kitchen items with visible quirks, like pressure cookers, fridges, and ceiling fans.
-- Top titles strictly follow a direct Hinglish question format asking why a common domestic object behaves a certain way.
-- The weakest videos cover abstract or niche topics like deep sea lakes, animal facts, and theoretical physics, getting very low views.
-- Almost all top-performing videos are categorized under the story format style while other specific formats have very sparse data.
+- Top-performing Shorts strictly focus on relatable household appliances and kitchen physics, such as pressure cookers, fridges, and ceiling fans.
+- Titles written as direct, casual Hinglish questions ('kyun hota hai?', 'kaise karta hai?') consistently achieved the highest view counts.
+- The weakest videos covered abstract astrophysics, deep ocean features, or niche wildlife concepts (e.g., Narwhal tusks, Red Sea lakes), which failed to hook casual viewers.
+- Format sample sizes outside of 'story' are small (1-2 videos per format), so format performance differences must be interpreted cautiously.
 
 ## Plan for the next 7 days
 
-We will lean fully into daily household science and kitchen physics, as these clearly drive the highest views. Hooks must instantly feature a common home device doing its familiar action. Titles will exclusively use direct Hinglish questions about everyday physical phenomena, avoiding any abstract or wildlife subjects. ONE NEW THING TO TEST THIS WEEK: We will introduce a split-screen comparison showing the normal appliance state versus its hidden internal reaction right at the start to measure if visual contrast boosts audience retention.
+We will continue focusing on daily household science, kitchen mechanics, and everyday tech devices that viewers interact with daily. Hooks will immediately open with a relatable problem or visual mystery involving a familiar household object in action. Titles will strictly follow direct Hinglish question templates ending with 'kyun hota/hoti hai?' or 'kaise kaam karta hai?'. Avoid abstract astronomy, marine biology, and complex numerical scientific jargon. ONE NEW THING TO TEST THIS WEEK: We will add a 2-second audio-visual sound effect and zoom on the key mechanical part right at second 1 to test if sound-driven hooks improve initial retention.
 
-Shown more often: no change. Shown less often: none.
+Shown more often: myth_buster, size_shock. Shown less often: what_if, true_or_false.
 
 ## Formats
 
@@ -32,20 +32,22 @@ Shown more often: no change. Shown less often: none.
 | Date | Views | Likes | Comments | Format | Title |
 |---|---|---|---|---|---|
 | 2026-12-25 | 1684 | 9 | 0 | story | Cooker seeti kyun maarta hai? Andar jaake dekha 😱 |
-| 2026-12-27 | 1273 | 5 | 1 | story | Fridge ke peeche ki jali garam kyun hoti hai? ❄️ |
+| 2026-12-27 | 1280 | 5 | 1 | story | Fridge ke peeche ki jali garam kyun hoti hai? ❄️ |
 | 2026-12-02 | 1164 | 3 | 0 | story | Ceiling fan ke blades hamesha tede kyun hote hain? |
 | 2026-12-26 | 1134 | 9 | 0 | story | Press chalte-chalte band kyun ho jaati hai? 🤯 |
-| 2026-12-20 | 1092 | 8 | 0 | story | WiFi router ki lights blink kyun karti hain? |
-| 2026-12-16 | 1017 | 5 | 0 | story | Chai mein biscuit dubote hi tut kar kyun girta hai? |
+| 2026-12-20 | 1094 | 8 | 0 | story | WiFi router ki lights blink kyun karti hain? |
+| 2026-12-16 | 1018 | 5 | 0 | story | Chai mein biscuit dubote hi tut kar kyun girta hai? |
 | 2026-12-15 | 1010 | 7 | 0 | story | Phone 80% ke baad slow charge kyun hota hai? |
 | 2026-12-04 | 946 | 3 | 0 | story | Seb kaatne ke baad brown kyun hota hai? |
-| 2026-12-27 | 938 | 6 | 0 | story | Non-stick tawa par khana kyun nahi chipakta hai? 🍳 |
+| 2026-12-27 | 941 | 6 | 0 | story | Non-stick tawa par khana kyun nahi chipakta hai? 🍳 |
 | 2026-12-07 | 936 | 3 | 0 | story | Hot shower ke baad mirror dhundla kyun hota hai? |
+| 2026-12-29 | 936 | 10 | 0 | story | Dryer bina garam kiye kapde kaise sukhaata hai? 🌀 |
+| 2026-12-29 | 885 | 6 | 0 | story | Gas cylinder use karte waqt thanda kyun ho jata hai? 🥶 |
 | 2026-12-26 | 883 | 3 | 0 | story | Electric kettle paani ubalte hi auto off kyun hoti hai? ⚡ |
+| 2026-12-28 | 847 | 10 | 0 | story | Chalte fan par dhool kyun jamti hai? 🌀 |
 | 2026-12-22 | 840 | 8 | 0 | story | Mixer ke niche ye laal button kyun hota hai? |
 | 2026-12-05 | 834 | 2 | 0 | story | Sabun ka bulbula hamesha gol kyun hota hai? |
-| 2026-12-28 | 748 | 4 | 0 | story | Thermos me chai ghanto tak garam kyun rehti hai? ☕ |
-| 2026-12-28 | 707 | 8 | 0 | story | Chalte fan par dhool kyun jamti hai? 🌀 |
+| 2026-12-28 | 759 | 4 | 0 | story | Thermos me chai ghanto tak garam kyun rehti hai? ☕ |
 | 2026-12-03 | 703 | 4 | 0 | story | Phone charge hone par garam kyun hota hai? |
 | 2026-12-17 | 599 | 4 | 0 | story | Charger cable par ye mota sa cylinder kyun hota hai? |
 | 2026-12-21 | 502 | 2 | 0 | story | 3-pin plug mein upar wali pin lambi kyun hoti hai? |
