@@ -23,7 +23,7 @@ def load(path: Path = config.HISTORY_FILE) -> list[dict]:
 
 def can_upload(entries: list[dict], moment: datetime) -> tuple[bool, str]:
     today = moment.date().isoformat()
-    todays = [e for e in entries if e["date"] == today]
+    todays = [e for e in entries if e["date"] == today and e["slot"] != "extra"]  # an approved extra takes no place
     if len(todays) >= config.MAX_UPLOADS_PER_DAY:
         return False, f"daily limit of {config.MAX_UPLOADS_PER_DAY} already reached"
     slot = slot_for(moment)
@@ -91,7 +91,7 @@ def record(entries: list[dict], moment: datetime, short: dict, video_id: str,
            path: Path = config.HISTORY_FILE, public: datetime | None = None) -> None:
     entries.append({
         "date": moment.date().isoformat(),
-        "slot": slot_for(moment),
+        "slot": "extra" if short.get("approved") else slot_for(moment),
         "public": (public or moment).isoformat(timespec="minutes"),
         "topic": short["topic"],
         "format": short["format"],
@@ -100,7 +100,7 @@ def record(entries: list[dict], moment: datetime, short: dict, video_id: str,
         "sources": short["sources"],
         "news_url": short.get("news_url", ""),
         "style": short.get("style", "facts"),
-        **({"third": short["third"]} if short.get("third") else {}),
+        **{key: short[key] for key in ("third", "approved") if short.get(key)},
     })
     save(entries, path)
 
