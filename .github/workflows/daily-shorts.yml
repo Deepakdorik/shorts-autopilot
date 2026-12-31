@@ -90,8 +90,7 @@ jobs:
       - name: Install tools
         if: steps.slot.outputs.open == 'true'
         run: |
-          sudo apt-get update
-          sudo apt-get install -y ffmpeg fonts-liberation
+          bash tools/install.sh ffmpeg fonts-liberation
           pip install -r requirements.txt "faster-whisper>=1.1,<2"
 
       - name: Run tests (nothing is posted if they fail)
@@ -159,8 +158,7 @@ jobs:
 
       - name: Install tools
         run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-color-emoji
+          bash tools/install.sh ffmpeg fonts-noto-color-emoji
 
       - name: Draw this part (or mix the sound)
         env:
@@ -201,8 +199,7 @@ jobs:
 
       - name: Install tools
         run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends ffmpeg
+          bash tools/install.sh ffmpeg
           pip install -r requirements.txt
 
       - uses: actions/download-artifact@v4
