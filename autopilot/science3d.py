@@ -141,8 +141,11 @@ How to write it:
 - recap: exactly 3 steps of the true answer, cause to effect. zoya says them inside, right after the climax, while the
   picture shows it once more. voice (Devanagari) and text (Roman): 2 to 4 words each, the same words.
 - One hero, one mystery, one feeling: every line is about what is happening to kabir because of it. No second topic.
-- title: 35 to 58 characters in Roman Hinglish plus ONE emoji at the end: the question people really have, everyday thing
-  in the first words. No hashtags, no ALL CAPS words, no "shocking", "100%"; fully answered by the video.
+- If the thing is not found at home (a train, a bridge, a plane), it stands in the hall as zoya's magic model and works like
+  the real one; kabir is in trouble with it at once.
+- title: 35 to 58 characters in Roman Hinglish plus ONE emoji at the end: the thing in the first words, then its ONE odd
+  detail that people have noticed and never understood, as a question ("Train mein steering hi nahi, phir mudti kaise
+  hai?"). The odd detail matters more than the thing. Do not use this example. No hashtags, no ALL CAPS words, no "shocking", "100%"; fully answered by the video.
 - topic: one English sentence naming the real answer.
 - ask_top and ask_big: the question to the viewers, shown in place of the title during the last line. About their own home or
   habit and this thing, with exactly two short answers that split people, joined by "YA". Everybody can answer it without

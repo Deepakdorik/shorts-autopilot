@@ -303,10 +303,26 @@ def _story_schema():
     }
 
 
+QUESTION_KINDS = (
+    "a machine or vehicle that people in India use or see outside their home (train, lift, escalator, petrol pump, ATM, "
+    "metro, bus, bike, aeroplane, ship, crane, traffic signal, toll gate), and ONE odd detail of it that everybody has noticed "
+    "and nobody can explain: a sound, a hole, a missing part, something that stops by itself.",
+    "a thing people hold or use every day (pen, zip, lock, watch, ceiling fan, geyser, remote, helmet, tyre, cycle), and the ONE "
+    "odd detail of how it is made that nobody ever asked about.",
+    "a huge thing people cannot believe works (a bridge in the sea, a submarine deep down, a tunnel under a river, a "
+    "dam, a rocket, a tower in a storm), and why it does not break, sink, fall or get stuck.",
+)
+
+
 def pick_question(session, trending: list[str], past_topics: list[str], feedback: str = "", plan: str = "") -> dict:
     trend_block = "\n".join(f"- {title}" for title in trending) or "(none found today)"
     past_block = "\n".join(f"- {topic}" for topic in past_topics[-400:]) or "(none yet)"
+    # 31 Dec 2026: three small Hindi channels that explain machines got 10,000 to 2 million views with almost every Short;
+    # plain "why does this happen in the kitchen" questions stopped at about 1,000, on their channels and on ours
+    kind = QUESTION_KINDS[len(past_topics) % len(QUESTION_KINDS)]
     return ask(session, f"""Pick today's "kyun / kaise" question for a cartoon story Short about real science.
+
+Today's question must be of this kind: {kind}
 
 The best questions are about something ordinary people in India see or use but never thought about, with a
 surprising real answer: why a pressure cooker whistles, why the sky turns red at sunset, how an elevator knows

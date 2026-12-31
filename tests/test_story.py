@@ -357,5 +357,15 @@ class StoryFlow(unittest.TestCase):
                 patch.stop()
 
 
+class QuestionKinds(unittest.TestCase):
+    def test_the_kind_of_question_changes_with_every_video(self):
+        seen = []
+        with mock.patch.object(brain, "ask", lambda _session, prompt, _schema: seen.append(prompt)):
+            for number in range(3):
+                brain.pick_question(None, [], ["an old topic"] * number)
+        for kind, prompt in zip(brain.QUESTION_KINDS, seen):
+            self.assertIn(f"must be of this kind: {kind}", prompt)
+
+
 if __name__ == "__main__":
     unittest.main()
