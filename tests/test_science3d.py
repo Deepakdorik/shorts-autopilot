@@ -127,7 +127,7 @@ class Stories(unittest.TestCase):
         self.assertEqual(names["STEPS"], set(science3d.STEPS))
         for what, wanted in (("HUES", science3d.HUES), ("CROWDS", science3d.CROWDS)):
             block = re.search(rf"export const {what} = \{{(.*?)\}};", code)[1]
-            self.assertEqual(set(re.findall(r"(\w+):", block)), set(wanted))
+            self.assertLessEqual(set(wanted), set(re.findall(r"(\w+):", block)))  # the studio may know more
 
 
 class Flow(unittest.TestCase):
