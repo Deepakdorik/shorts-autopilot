@@ -1136,5 +1136,22 @@
     "news_url": "",
     "style": "3d",
     "third": "mummy"
+  },
+  {
+    "date": "2026-12-31",
+    "slot": "evening",
+    "public": "2026-12-31T22:59+05:30",
+    "topic": "Mosquito bats use high-voltage circuits and capacitors to deliver an electric discharge when an insect bridges the grid.",
+    "format": "story",
+    "title": "Mosquito bat me chota sa cell do hazaar volt kaise banata hai? ⚡",
+    "video_id": "d5DlO7PsI9o",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Voltage_multiplier",
+      "https://en.wikipedia.org/wiki/Capacitor",
+      "https://en.wikipedia.org/wiki/Bug_zapper"
+    ],
+    "news_url": "",
+    "style": "3d",
+    "third": "papa"
   }
 ]
