@@ -1,21 +1,25 @@
 {
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "diagnosis": [
-    "Top-performing Shorts strictly focus on relatable household appliances and kitchen physics, such as pressure cookers, fridges, and ceiling fans.",
-    "Titles written as direct, casual Hinglish questions ('kyun hota hai?', 'kaise karta hai?') consistently achieved the highest view counts.",
-    "The weakest videos covered abstract astrophysics, deep ocean features, or niche wildlife concepts (e.g., Narwhal tusks, Red Sea lakes), which failed to hook casual viewers.",
-    "Format sample sizes outside of 'story' are small (1-2 videos per format), so format performance differences must be interpreted cautiously."
+    "Everyday household appliances and immediate physical mechanics (bulb filament, cooker whistle, fridge coil) captured the highest views, peaking at 2,329 views.",
+    "Internal visual curiosity cues in titles and hooks, particularly 'Andar jaake dekha', drove top-tier viewer interest (2,329 and 1,684 views).",
+    "Format-wise, 'how_it_works' generated the highest average views (1,177 views), whereas abstract or niche formats like 'what_if' (20 views) and 'true_or_false' (22 views) struggled heavily.",
+    "Titles heavy with English technical jargon or obscure metric measurements (such as '72.8 mN/m tension' or '1,770m Deep') sank to the bottom with under 35 views."
   ],
-  "plan": "We will continue focusing on daily household science, kitchen mechanics, and everyday tech devices that viewers interact with daily. Hooks will immediately open with a relatable problem or visual mystery involving a familiar household object in action. Titles will strictly follow direct Hinglish question templates ending with 'kyun hota/hoti hai?' or 'kaise kaam karta hai?'. Avoid abstract astronomy, marine biology, and complex numerical scientific jargon. ONE NEW THING TO TEST THIS WEEK: We will add a 2-second audio-visual sound effect and zoom on the key mechanical part right at second 1 to test if sound-driven hooks improve initial retention.",
+  "plan": "Focus entirely on everyday household tech, kitchen gadgets, and home appliances viewers touch every day. Open hooks with an immediate visual peek into hidden mechanics or a tangible physical paradox, maintaining the successful 'Andar jaake dekha' reveal angle. Titles will use direct Hinglish everyday questions ending in 'kyun hota hai?' or 'kaise kaam karta hai?'. Avoid abstract physics, marine biology, and complex metric numbers. ONE NEW THING TO TEST THIS WEEK: Test framing the hook around an unexpected physical consequence (e.g., showing what breaks or fails if the mechanism stops) in the opening 2 seconds to test if consequence-driven stakes improve retention.",
   "favour_formats": [
-    "myth_buster",
-    "size_shock"
+    "how_it_works"
   ],
   "avoid_formats": [
     "what_if",
     "true_or_false"
   ],
   "winners": [
+    {
+      "title": "Bulb ka taar itna garam, phir bhi jalta kyun nahi? Andar jaake dekha 💡",
+      "topic": "A bulb's tungsten filament glows at about 2500 °C but does not burn, because the glass keeps oxygen out.",
+      "views": 2329
+    },
     {
       "title": "Cooker seeti kyun maarta hai? Andar jaake dekha 😱",
       "topic": "A pressure cooker whistles because trapped steam lifts the weight on its lid and escapes, which keeps the pressure safe.",
@@ -24,12 +28,7 @@
     {
       "title": "Fridge ke peeche ki jali garam kyun hoti hai? ❄️",
       "topic": "Why refrigerator condenser coils get hot while dissipating absorbed internal heat to the outside air.",
-      "views": 1280
-    },
-    {
-      "title": "Press chalte-chalte band kyun ho jaati hai? 🤯",
-      "topic": "An iron turns off automatically because a bimetallic strip expands at unequal rates, bending like a seesaw to break the electrical circuit when heated.",
-      "views": 1134
+      "views": 1281
     }
   ]
 }
