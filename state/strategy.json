@@ -1,12 +1,12 @@
 {
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "diagnosis": [
-    "Everyday household appliances and immediate physical mechanics (bulb filament, cooker whistle, fridge coil) captured the highest views, peaking at 2,329 views.",
-    "Internal visual curiosity cues in titles and hooks, particularly 'Andar jaake dekha', drove top-tier viewer interest (2,329 and 1,684 views).",
-    "Format-wise, 'how_it_works' generated the highest average views (1,177 views), whereas abstract or niche formats like 'what_if' (20 views) and 'true_or_false' (22 views) struggled heavily.",
-    "Titles heavy with English technical jargon or obscure metric measurements (such as '72.8 mN/m tension' or '1,770m Deep') sank to the bottom with under 35 views."
+    "Household appliances and immediate daily items (electric bulb, cooker, fridge, RO purifier, iron press) dominate all top spots, each securing over 1,100 views up to 2,436 views.",
+    "The internal physical reveal hook 'Andar jaake dekha' drove the top two most-viewed videos on the channel (2,436 and 1,684 views).",
+    "Abstract nature, deep-sea biology, and theoretical astrophysics (water strider surface tension, narwhal tusks, gravity messages, black holes) performed worst, all remaining below 40 views.",
+    "The 'how_it_works' format achieved the highest average views (1,230 views), whereas formats like 'what_if' (20 views) and 'true_or_false' (22 views) generated the lowest interest, though sample sizes for non-story formats remain very small (1-2 videos each)."
   ],
-  "plan": "Focus entirely on everyday household tech, kitchen gadgets, and home appliances viewers touch every day. Open hooks with an immediate visual peek into hidden mechanics or a tangible physical paradox, maintaining the successful 'Andar jaake dekha' reveal angle. Titles will use direct Hinglish everyday questions ending in 'kyun hota hai?' or 'kaise kaam karta hai?'. Avoid abstract physics, marine biology, and complex metric numbers. ONE NEW THING TO TEST THIS WEEK: Test framing the hook around an unexpected physical consequence (e.g., showing what breaks or fails if the mechanism stops) in the opening 2 seconds to test if consequence-driven stakes improve retention.",
+  "plan": "Double down on familiar home electronics and kitchen appliances viewers use daily, such as water geysers, induction stoves, and inverters. Open hooks instantly by showing the internal mechanism or unexpected physical paradox within the first second, retaining the proven 'Andar jaake dekha' reveal angle. Titles should continue following clear Hinglish question structures ending in 'kyun hota hai?' or 'kaise kaam karta hai?'. Completely avoid metric-heavy physics and niche wildlife facts. ONE NEW THING TO TEST THIS WEEK: Test a rapid split-screen visual in the opening two seconds contrasting normal external appliance behavior with the hidden internal mechanism to see if a dual-perspective visual hook increases viewer retention.",
   "favour_formats": [
     "how_it_works"
   ],
@@ -18,17 +18,7 @@
     {
       "title": "Bulb ka taar itna garam, phir bhi jalta kyun nahi? Andar jaake dekha 💡",
       "topic": "A bulb's tungsten filament glows at about 2500 °C but does not burn, because the glass keeps oxygen out.",
-      "views": 2329
-    },
-    {
-      "title": "Cooker seeti kyun maarta hai? Andar jaake dekha 😱",
-      "topic": "A pressure cooker whistles because trapped steam lifts the weight on its lid and escapes, which keeps the pressure safe.",
-      "views": 1684
-    },
-    {
-      "title": "Fridge ke peeche ki jali garam kyun hoti hai? ❄️",
-      "topic": "Why refrigerator condenser coils get hot while dissipating absorbed internal heat to the outside air.",
-      "views": 1281
+      "views": 2436
     }
   ]
 }
