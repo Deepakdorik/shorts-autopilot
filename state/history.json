@@ -1182,5 +1182,22 @@
     "news_url": "",
     "style": "3d",
     "third": "dadi"
+  },
+  {
+    "date": "2027-01-01",
+    "slot": "evening",
+    "public": "2027-01-01T20:00+05:30",
+    "topic": "The fuel nozzle automatically shuts off mechanically when liquid covers the sensing port, creating a vacuum that trips the shutoff latch without electronics.",
+    "format": "story",
+    "title": "Petrol nozzle tanki bharte hi apne aap kaise ruka? ⛽",
+    "video_id": "EcXxt2ct1yw",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Gasoline_pump",
+      "https://en.wikipedia.org/wiki/Venturi_effect",
+      "https://en.wikipedia.org/wiki/Diaphragm_(mechanical_device)"
+    ],
+    "news_url": "",
+    "style": "3d",
+    "third": "pooja"
   }
 ]
