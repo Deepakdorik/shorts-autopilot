@@ -1211,5 +1211,21 @@
       "comments": 0,
       "checked": "2027-01-02T02:33+05:30"
     }
+  },
+  {
+    "date": "2027-01-02",
+    "slot": "morning",
+    "public": "2027-01-02T12:00+05:30",
+    "topic": "Magnesium oxide powder in heating elements insulates electricity while conducting heat.",
+    "format": "story",
+    "title": "Lal heater chhoone par jhatka kyun nahi laga? ⚡",
+    "video_id": "xW4DC0II3D0",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Heating_element",
+      "https://en.wikipedia.org/wiki/Magnesium_oxide"
+    ],
+    "news_url": "",
+    "style": "3d",
+    "third": "aunty"
   }
 ]
